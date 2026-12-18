@@ -10,7 +10,9 @@
 		"start": "wrangler dev",
 		"cf-typegen": "wrangler types",
 		"type-check": "tsc --noEmit",
-		"test": "node test/repo-member.test.ts"
+		"test": "node test/repo-member.test.ts && node test/kb.test.ts",
+		"build:kb": "node ../backend/build.mjs",
+		"predeploy": "npm run build:kb"
 	},
 	"dependencies": {
 		"@cloudflare/workers-oauth-provider": "^1.5.0",

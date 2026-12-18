@@ -21,3 +21,4 @@ okf_version: "0.2"
 # Conocimiento
 
 * [knowledge/](knowledge/) - Conocimiento del dominio, agrupado por tema.
+* [Hackathon CChC 2026 y equipo JS Chile](/knowledge/equipo/hackathon.md) - Fechas del hackathon, el equipo y dónde vive su código.

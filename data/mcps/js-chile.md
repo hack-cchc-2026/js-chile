@@ -23,6 +23,7 @@ Gateway MCP del equipo (código en `mcp/` del repo). Solo entran miembros con pe
 | Tool | Qué hace | Ejemplo |
 |---|---|---|
 | `add` | Suma dos números (tool de ejemplo) | `add(2, 3)` → `5` |
+| `buscar_conocimiento` | Busca en la KB generada desde `data/` y devuelve fragmentos con su fuente | `buscar_conocimiento("fechas del hackathon")` |
 
 # Examples
 

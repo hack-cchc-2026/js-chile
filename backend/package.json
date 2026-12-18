@@ -1,0 +1,12 @@
+{
+	"name": "js-chile-backend",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node build.mjs",
+		"test": "node build.test.mjs"
+	},
+	"dependencies": {
+		"yaml": "^2.9.1"
+	}
+}

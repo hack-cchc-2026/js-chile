@@ -27,7 +27,7 @@ Un solo Worker (`js-chile-mcp`) es el **gateway MCP**: autentica, expone el cat�
    1. OAuth 2.1: /register · /authorize · /token → login GitHub
       → solo si tiene push en hack-cchc-2026/js-chile (si no, 403); tokens en KV
    2. /mcp: instructions (← data/agent/) + catálogo de tools
-        ├─ buscar_conocimiento ──▶ KB (D1/Vectorize) ◀── backend/ ◀── data/knowledge/
+        ├─ buscar_conocimiento ──▶ KB (kb.generated.json en el Worker) ◀── backend/ ◀── data/
         └─ tools de dominio ─────▶ APIs externas (data/apis/), con secrets del Worker
    3. Política por tool (confirmación en tools destructivas)
    4. Workers Logs (cada tools/call)
@@ -51,7 +51,6 @@ Un solo Worker (`js-chile-mcp`) es el **gateway MCP**: autentica, expone el cat�
 
 **Pendiente** (actualizar esta lista al avanzar):
 - Tools de dominio.
-- `buscar_conocimiento`, la KB y `backend/`.
 - `instructions` del MCP desde `data/agent/`.
 - Política por tool.
 
@@ -67,6 +66,16 @@ Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/ser
 - Flujo OAuth en `mcp/src/github-handler.ts`, copiado del template oficial de Cloudflare `remote-mcp-github-oauth`.
 - `cd mcp && npm run dev` (local) · `npm run type-check` · `npm test` · `npm run deploy` (a Cloudflare).
 - Conectar: `claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
+
+## Backend y KB (`backend/`)
+
+`backend/build.mjs` lee `data/` (bundle OKF), valida cada concepto y lo separa por encabezado. Con eso escribe `mcp/src/kb.generated.json`, que la tool `buscar_conocimiento` (`mcp/src/kb.ts`) consulta con un ranking TF-IDF en memoria.
+
+- **Qué entra:** `data/knowledge/`, `apis/` y `mcps/`.
+- **Qué no entra:** `agent/`, plantillas `_*`, `index.md`/`log.md` y conceptos con `status: deprecated`.
+- **Cuándo se regenera:** en cada `npm run deploy` (hook `predeploy`), o a mano con `cd mcp && npm run build:kb`. El JSON se comitea, así que si cambia `data/` hay que regenerarlo antes de comitear.
+- **Instalación:** `cd backend && npm i` la primera vez, por la dependencia `yaml`. Los tests se corren con `npm test`.
+- **Límite:** es búsqueda por palabras, no semántica ("conecto" no encuentra "conectar"). Si la KB crece, pasar a D1 FTS5 o Vectorize.
 
 ## Contexto del agente (`data/`)
 
