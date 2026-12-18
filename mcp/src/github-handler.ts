@@ -1,6 +1,8 @@
+import { env } from "cloudflare:workers";
 import type { AuthRequest, OAuthHelpers } from "@cloudflare/workers-oauth-provider";
 import { Hono } from "hono";
-import { fetchUpstreamAuthToken, getUpstreamAuthorizeUrl, isEmailAllowed, type Props } from "./utils";
+import { Octokit } from "octokit";
+import { fetchUpstreamAuthToken, getUpstreamAuthorizeUrl, isRepoMember, type Props } from "./utils";
 import {
 	addApprovedClient,
 	bindStateToSession,
@@ -23,13 +25,11 @@ app.get("/authorize", async (c) => {
 	}
 
 	// Check if client is already approved
-	if (await isClientApproved(c.req.raw, clientId, c.env.COOKIE_ENCRYPTION_KEY)) {
+	if (await isClientApproved(c.req.raw, clientId, env.COOKIE_ENCRYPTION_KEY)) {
 		// Skip approval dialog but still create secure state and bind to session
 		const { stateToken } = await createOAuthState(oauthReqInfo, c.env.OAUTH_KV);
 		const { setCookie: sessionBindingCookie } = await bindStateToSession(stateToken);
-		return redirectToGoogle(c.req.raw, c.env, stateToken, {
-			"Set-Cookie": sessionBindingCookie,
-		});
+		return redirectToGithub(c.req.raw, stateToken, { "Set-Cookie": sessionBindingCookie });
 	}
 
 	// Generate CSRF protection for the approval form
@@ -39,7 +39,8 @@ app.get("/authorize", async (c) => {
 		client: await c.env.OAUTH_PROVIDER.lookupClient(clientId),
 		csrfToken,
 		server: {
-			description: "Servidor MCP del equipo JS Chile (Hack CChC 2026).",
+			description: "Servidor MCP del equipo JS Chile (Hack CChC 2026). Solo miembros del repo.",
+			logo: "https://avatars.githubusercontent.com/u/314135?s=200&v=4",
 			name: "JS Chile MCP",
 		},
 		setCookie,
@@ -88,7 +89,7 @@ app.post("/authorize", async (c) => {
 		headers.append("Set-Cookie", approvedClientCookie);
 		headers.append("Set-Cookie", sessionBindingCookie);
 
-		return redirectToGoogle(c.req.raw, c.env, stateToken, Object.fromEntries(headers));
+		return redirectToGithub(c.req.raw, stateToken, Object.fromEntries(headers));
 	} catch (error: any) {
 		console.error("POST /authorize error:", error);
 		if (error instanceof OAuthError) {
@@ -99,9 +100,8 @@ app.post("/authorize", async (c) => {
 	}
 });
 
-async function redirectToGoogle(
+async function redirectToGithub(
 	request: Request,
-	env: Env,
 	stateToken: string,
 	headers: Record<string, string> = {},
 ) {
@@ -109,11 +109,11 @@ async function redirectToGoogle(
 		headers: {
 			...headers,
 			location: getUpstreamAuthorizeUrl({
-				clientId: env.GOOGLE_CLIENT_ID,
-				redirectUri: new URL("/callback", request.url).href,
-				scope: "email profile",
+				client_id: env.GITHUB_CLIENT_ID,
+				redirect_uri: new URL("/callback", request.url).href,
+				scope: "read:user",
 				state: stateToken,
-				upstreamUrl: "https://accounts.google.com/o/oauth2/v2/auth",
+				upstream_url: "https://github.com/login/oauth/authorize",
 			}),
 		},
 		status: 302,
@@ -123,12 +123,12 @@ async function redirectToGoogle(
 /**
  * OAuth Callback Endpoint
  *
- * This route handles the callback from Google after user authentication.
+ * This route handles the callback from GitHub after user authentication.
  * It exchanges the temporary code for an access token, then stores some
  * user metadata & the auth token as part of the 'props' on the token passed
  * down to the client. It ends by redirecting the client back to _its_ callback URL
  *
- * SECURITY: This endpoint validates that the state parameter from Google
+ * SECURITY: This endpoint validates that the state parameter from GitHub
  * matches both:
  * 1. A valid state token in KV (proves it was created by our server)
  * 2. The __Host-CONSENTED_STATE cookie (proves THIS browser consented to it)
@@ -159,42 +159,28 @@ app.get("/callback", async (c) => {
 	}
 
 	// Exchange the code for an access token
-	const code = c.req.query("code");
-	if (!code) {
-		return c.text("Missing code", 400);
-	}
-
-	const [accessToken, googleErrResponse] = await fetchUpstreamAuthToken({
-		clientId: c.env.GOOGLE_CLIENT_ID,
-		clientSecret: c.env.GOOGLE_CLIENT_SECRET,
-		code,
-		grantType: "authorization_code",
-		redirectUri: new URL("/callback", c.req.url).href,
-		upstreamUrl: "https://accounts.google.com/o/oauth2/token",
+	const [accessToken, errResponse] = await fetchUpstreamAuthToken({
+		client_id: c.env.GITHUB_CLIENT_ID,
+		client_secret: c.env.GITHUB_CLIENT_SECRET,
+		code: c.req.query("code"),
+		redirect_uri: new URL("/callback", c.req.url).href,
+		upstream_url: "https://github.com/login/oauth/access_token",
 	});
-	if (googleErrResponse) {
-		return googleErrResponse;
-	}
+	if (errResponse) return errResponse;
 
-	// Fetch the user info from Google
-	const userResponse = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
-		headers: {
-			Authorization: `Bearer ${accessToken}`,
-		},
-	});
-	if (!userResponse.ok) {
-		return c.text(`Failed to fetch user info: ${await userResponse.text()}`, 500);
-	}
+	// Fetch the user info from GitHub
+	const octokit = new Octokit({ auth: accessToken });
+	const user = await octokit.rest.users.getAuthenticated();
+	const { login, name, email } = user.data;
 
-	const { id, name, email, verified_email } = (await userResponse.json()) as {
-		id: string;
-		name: string;
-		email: string;
-		verified_email: boolean;
-	};
-
-	if (!isEmailAllowed(email, verified_email, c.env.ALLOWED_EMAILS)) {
-		return c.text(`Acceso denegado: ${email} no está autorizado.`, 403);
+	// Solo entran quienes tienen permiso de escritura en GITHUB_REPO (miembros del repo).
+	const [owner, repo] = c.env.GITHUB_REPO.split("/");
+	const permissions = await octokit.rest.repos
+		.get({ owner, repo })
+		.then((r) => r.data.permissions)
+		.catch(() => undefined);
+	if (!isRepoMember(permissions)) {
+		return c.text(`Acceso denegado: ${login} no es miembro de ${c.env.GITHUB_REPO}.`, 403);
 	}
 
 	// Return back to the MCP client a new token
@@ -202,14 +188,16 @@ app.get("/callback", async (c) => {
 		metadata: {
 			label: name,
 		},
+		// This will be available through getMcpAuthContext() in MCP handlers.
 		props: {
 			accessToken,
 			email,
+			login,
 			name,
 		} as Props,
 		request: oauthReqInfo,
 		scope: oauthReqInfo.scope,
-		userId: id,
+		userId: login,
 	});
 
 	// Clear the session binding cookie (one-time use) by creating response with headers
@@ -224,4 +212,4 @@ app.get("/callback", async (c) => {
 	});
 });
 
-export { app as GoogleHandler };
+export { app as GitHubHandler };

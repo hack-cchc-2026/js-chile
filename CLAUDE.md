@@ -56,14 +56,14 @@ Clientes MCP ──MCP──▶ GATEWAY ──▶ Targets
 
 ## MCP en Cloudflare (`mcp/`)
 
-Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/server`), protegido con **OAuth 2.1** (`@cloudflare/workers-oauth-provider`). El login es con **Google** (Gmail).
+Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/server`), protegido con **OAuth 2.1** (`@cloudflare/workers-oauth-provider`). El login es con **GitHub**.
 
 - URL: `https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
 - Tools en `mcp/src/index.ts` (`server.registerTool(...)`).
-- **Quién entra:** `ALLOWED_EMAILS` en `mcp/wrangler.jsonc` (correos separados por coma, solo correos verificados). Vacío = nadie. Para dar acceso, agregar el correo, comitear y hacer deploy.
-- **Secrets** (nunca en el repo): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `COOKIE_ENCRYPTION_KEY`, con `npx wrangler secret put <NOMBRE>`.
-- **Cliente OAuth de Google:** redirect URI `https://js-chile-mcp.samuel-angulo.workers.dev/callback`.
-- Flujo OAuth en `mcp/src/google-handler.ts`, copiado del template oficial de Cloudflare `remote-mcp-google-oauth`.
+- **Quién entra:** usuarios con permiso de escritura (push) en `GITHUB_REPO` (`hack-cchc-2026/js-chile`, en `mcp/wrangler.jsonc`). Para dar acceso, agregar a la persona como colaborador del repo en GitHub; no hay que tocar código.
+- **Secrets** (nunca en el repo): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `COOKIE_ENCRYPTION_KEY`, con `npx wrangler secret put <NOMBRE>`.
+- **GitHub OAuth App:** callback `https://js-chile-mcp.samuel-angulo.workers.dev/callback`. Si la organización restringe las OAuth Apps, un owner tiene que aprobarla.
+- Flujo OAuth en `mcp/src/github-handler.ts`, copiado del template oficial de Cloudflare `remote-mcp-github-oauth`.
 - `cd mcp && npm run dev` (local) · `npm run type-check` · `npm test` · `npm run deploy` (a Cloudflare).
 - Conectar: `claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
 

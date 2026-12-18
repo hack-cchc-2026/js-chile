@@ -3,7 +3,7 @@ import OAuthProvider from "@cloudflare/workers-oauth-provider";
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
-import { GoogleHandler } from "./google-handler";
+import { GitHubHandler } from "./github-handler";
 
 function createServer() {
 	const server = new McpServer({
@@ -27,7 +27,7 @@ function createServer() {
 
 const mcpHandler = createMcpHandler(createServer);
 
-// /mcp exige token OAuth; el login lo hace Google (google-handler.ts) y solo entran correos de ALLOWED_EMAILS.
+// /mcp exige token OAuth; el login lo hace GitHub (github-handler.ts) y solo entran miembros de GITHUB_REPO.
 export default new OAuthProvider<Env>({
 	apiHandler: {
 		fetch(request: Request, env: Env, ctx: ExecutionContext) {
@@ -37,7 +37,7 @@ export default new OAuthProvider<Env>({
 	apiRoute: "/mcp",
 	authorizeEndpoint: "/authorize",
 	clientRegistrationEndpoint: "/register",
-	defaultHandler: GoogleHandler as any,
+	defaultHandler: GitHubHandler as any,
 	tokenEndpoint: "/token",
 	resourceMetadata: { resource: env.MCP_RESOURCE },
 });
