@@ -54,6 +54,15 @@ Clientes MCP ──MCP──▶ GATEWAY ──▶ Targets
 - Nunca expongas secretos de backend al cliente.
 - Las tools destructivas tienen que quedar detrás de la política.
 
+## MCP en Cloudflare (`mcp/`)
+
+Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/server`), **sin auth por ahora**: público, no exponer datos ni acciones sensibles hasta agregar OAuth o Cloudflare Access.
+
+- URL: `https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
+- Tools en `mcp/src/index.ts` (`server.registerTool(...)`).
+- `cd mcp && npm run dev` (local) · `npx tsc --noEmit` · `npm run deploy` (a Cloudflare).
+- Conectar: `claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
+
 ## Contexto
 
 Repo del equipo **JS Chile** para el Hack 2026 CChC (18 al 20 de diciembre de 2026). Prioriza soluciones simples y rápidas.
