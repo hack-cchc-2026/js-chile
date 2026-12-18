@@ -1,6 +1,9 @@
+import { env } from "cloudflare:workers";
+import OAuthProvider from "@cloudflare/workers-oauth-provider";
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
+import { GoogleHandler } from "./google-handler";
 
 function createServer() {
 	const server = new McpServer({
@@ -10,7 +13,10 @@ function createServer() {
 
 	server.registerTool(
 		"add",
-		{ inputSchema: z.object({ a: z.number(), b: z.number() }) },
+		{
+			description: "Suma dos números. Tool de ejemplo.",
+			inputSchema: z.object({ a: z.number(), b: z.number() }),
+		},
 		async ({ a, b }) => ({
 			content: [{ type: "text", text: String(a + b) }],
 		}),
@@ -19,10 +25,19 @@ function createServer() {
 	return server;
 }
 
-const handler = createMcpHandler(createServer);
+const mcpHandler = createMcpHandler(createServer);
 
-export default {
-	fetch(request: Request, env: Env, ctx: ExecutionContext) {
-		return handler(request, env, ctx);
+// /mcp exige token OAuth; el login lo hace Google (google-handler.ts) y solo entran correos de ALLOWED_EMAILS.
+export default new OAuthProvider<Env>({
+	apiHandler: {
+		fetch(request: Request, env: Env, ctx: ExecutionContext) {
+			return mcpHandler(request, env, ctx);
+		},
 	},
-} satisfies ExportedHandler<Env>;
+	apiRoute: "/mcp",
+	authorizeEndpoint: "/authorize",
+	clientRegistrationEndpoint: "/register",
+	defaultHandler: GoogleHandler as any,
+	tokenEndpoint: "/token",
+	resourceMetadata: { resource: env.MCP_RESOURCE },
+});

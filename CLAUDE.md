@@ -56,11 +56,15 @@ Clientes MCP ──MCP──▶ GATEWAY ──▶ Targets
 
 ## MCP en Cloudflare (`mcp/`)
 
-Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/server`), **sin auth por ahora**: público, no exponer datos ni acciones sensibles hasta agregar OAuth o Cloudflare Access.
+Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/server`), protegido con **OAuth 2.1** (`@cloudflare/workers-oauth-provider`). El login es con **Google** (Gmail).
 
 - URL: `https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
 - Tools en `mcp/src/index.ts` (`server.registerTool(...)`).
-- `cd mcp && npm run dev` (local) · `npx tsc --noEmit` · `npm run deploy` (a Cloudflare).
+- **Quién entra:** `ALLOWED_EMAILS` en `mcp/wrangler.jsonc` (correos separados por coma, solo correos verificados). Vacío = nadie. Para dar acceso, agregar el correo, comitear y hacer deploy.
+- **Secrets** (nunca en el repo): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `COOKIE_ENCRYPTION_KEY`, con `npx wrangler secret put <NOMBRE>`.
+- **Cliente OAuth de Google:** redirect URI `https://js-chile-mcp.samuel-angulo.workers.dev/callback`.
+- Flujo OAuth en `mcp/src/google-handler.ts`, copiado del template oficial de Cloudflare `remote-mcp-google-oauth`.
+- `cd mcp && npm run dev` (local) · `npm run type-check` · `npm test` · `npm run deploy` (a Cloudflare).
 - Conectar: `claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
 
 ## Contexto
