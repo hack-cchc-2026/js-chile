@@ -67,6 +67,10 @@ Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/ser
 - `cd mcp && npm run dev` (local) · `npm run type-check` · `npm test` · `npm run deploy` (a Cloudflare).
 - Conectar: `claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
 
+## Contexto del agente (`data/`)
+
+Fuente de verdad del agente: instrucciones, MCPs, APIs y conocimiento en crudo (Markdown con frontmatter). El backend la consume desde otro directorio. Ver `data/README.md`. Al agregar una tool o una API, actualizar también su `.md` en `data/`.
+
 ## Contexto
 
 Repo del equipo **JS Chile** para el Hack 2026 CChC (18 al 20 de diciembre de 2026). Prioriza soluciones simples y rápidas.
