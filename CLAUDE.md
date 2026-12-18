@@ -5,15 +5,54 @@
 Cada cambio que hagas en este repo (código, docs, config) debe quedar **comiteado y pusheado a `main`** apenas esté listo. No dejes trabajo sin subir.
 
 ```bash
-git pull --rebase origin main   # traer lo del equipo primero
 git add <archivos>
 git commit -m "tipo: descripción corta"
+git pull --rebase origin main   # traer lo del equipo (después del commit: rebase no acepta cambios sin comitear)
 git push origin main
 ```
 
 - Un commit por cambio lógico, con Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
 - Si el push falla por cambios remotos: `git pull --rebase origin main`, resuelve los conflictos y vuelve a pushear. Nunca uses `--force`.
 - Nunca comitees secretos (`.env`, credenciales, tokens).
+
+## Arquitectura: MCP Gateway
+
+Los MCP no se construyen uno por uno: un **gateway** es el único punto de entrada para los clientes MCP. Cada backend se registra como **target** y el gateway lo expone como herramientas MCP.
+
+```
+Clientes MCP ──MCP──▶ GATEWAY ──▶ Targets
+(Claude, agentes,     1. Transporte (Streamable HTTP)      API REST (OpenAPI)
+ IDEs)                2. Auth de entrada (OAuth/JWT)       Funciones (Lambda)
+                      3. Catálogo de tools                 Servidores MCP existentes
+                      4. Política (quién usa qué tool)     SaaS / servicios internos
+                      5. Traducción MCP ⇄ backend
+                      6. Auth de salida (vault)
+                      7. Logs / auditoría
+```
+
+1. **Transporte:** atiende `initialize`, `tools/list` y `tools/call` por Streamable HTTP. El cliente ve un solo servidor.
+2. **Auth de entrada:** se valida al usuario una sola vez con OAuth 2.1 o un JWT del IdP.
+3. **Catálogo:** junta las tools de todos los targets con un prefijo por target (`billing__get_invoice`). Si hay muchas, conviene búsqueda semántica de tools.
+4. **Política:** filtra qué tools ve y ejecuta cada usuario o rol.
+5. **Traducción (aquí se "crea" el MCP):**
+   - **OpenAPI → tools:** cada operación pasa a ser una tool y los parámetros y el body forman el `inputSchema`.
+   - **Función → tool:** la función se expone con un schema.
+   - **MCP existente:** se reexpone como proxy.
+6. **Auth de salida:** el gateway guarda las credenciales de cada backend. El cliente nunca las ve.
+7. **Observabilidad:** se registra cada `tools/call` (usuario, tool, args, latencia, error) y se aplica rate limiting.
+
+**Flujo de una llamada:**
+1. El cliente obtiene un token y hace `tools/list`, que viene filtrado por sus permisos.
+2. Hace `tools/call`, y el gateway valida el token y la política.
+3. El gateway enruta al target, inyecta la credencial y traduce la llamada.
+4. Devuelve el resultado MCP y registra la auditoría.
+
+**Referencia:** Amazon Bedrock AgentCore Gateway implementa este patrón. Sus targets son Lambda, OpenAPI, Smithy y MCP; la entrada usa JWT/Cognito y la salida AgentCore Identity.
+
+**Reglas al trabajar en el gateway:**
+- Una tool nueva se agrega como target o spec, no como un servidor MCP aparte, salvo que la lógica lo justifique.
+- Nunca expongas secretos de backend al cliente.
+- Las tools destructivas tienen que quedar detrás de la política.
 
 ## Contexto
 
