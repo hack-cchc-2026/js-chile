@@ -15,44 +15,45 @@ git push origin main
 - Si el push falla por cambios remotos: `git pull --rebase origin main`, resuelve los conflictos y vuelve a pushear. Nunca uses `--force`.
 - Nunca comitees secretos (`.env`, credenciales, tokens).
 
-## Arquitectura: MCP Gateway
+## Arquitectura: MCP Gateway en Cloudflare (opción A)
 
-Los MCP no se construyen uno por uno: un **gateway** es el único punto de entrada para los clientes MCP. Cada backend se registra como **target** y el gateway lo expone como herramientas MCP.
+Un solo Worker (`js-chile-mcp`) es el **gateway MCP**: autentica, expone el catálogo de tools y llama a los backends. **El agente lo pone el cliente** (Claude, ChatGPT, Codex…), que es plug and play: se conecta por MCP y usa las tools. `data/` es la fuente de verdad del contexto del agente.
 
 ```
-Clientes MCP ──MCP──▶ GATEWAY ──▶ Targets
-(Claude, agentes,     1. Transporte (Streamable HTTP)      API REST (OpenAPI)
- IDEs)                2. Auth de entrada (OAuth/JWT)       Funciones (Lambda)
-                      3. Catálogo de tools                 Servidores MCP existentes
-                      4. Política (quién usa qué tool)     SaaS / servicios internos
-                      5. Traducción MCP ⇄ backend
-                      6. Auth de salida (vault)
-                      7. Logs / auditoría
+ Clientes MCP (agente = LLM + loop + UI): Claude Code · Claude.ai · ChatGPT · Codex · Cursor
+                     │ MCP (Streamable HTTP) + token OAuth
+                     ▼
+ Worker js-chile-mcp (GATEWAY) ─────────────────────────────────────────────
+   1. OAuth 2.1: /register · /authorize · /token → login GitHub
+      → solo si tiene push en hack-cchc-2026/js-chile (si no, 403); tokens en KV
+   2. /mcp: instructions (← data/agent/) + catálogo de tools
+        ├─ buscar_conocimiento ──▶ KB (D1/Vectorize) ◀── backend/ ◀── data/knowledge/
+        └─ tools de dominio ─────▶ APIs externas (data/apis/), con secrets del Worker
+   3. Política por tool (confirmación en tools destructivas)
+   4. Workers Logs (cada tools/call)
+ ───────────────────────────────────────────────────────────────────────────
+ Repo: mcp/ (Worker) · data/ (bundle OKF, fuente de verdad) · backend/ (data/ → KB y config)
 ```
 
-1. **Transporte:** atiende `initialize`, `tools/list` y `tools/call` por Streamable HTTP. El cliente ve un solo servidor.
-2. **Auth de entrada:** se valida al usuario una sola vez con OAuth 2.1 o un JWT del IdP.
-3. **Catálogo:** junta las tools de todos los targets con un prefijo por target (`billing__get_invoice`). Si hay muchas, conviene búsqueda semántica de tools.
-4. **Política:** filtra qué tools ve y ejecuta cada usuario o rol.
-5. **Traducción (aquí se "crea" el MCP):**
-   - **OpenAPI → tools:** cada operación pasa a ser una tool y los parámetros y el body forman el `inputSchema`.
-   - **Función → tool:** la función se expone con un schema.
-   - **MCP existente:** se reexpone como proxy.
-6. **Auth de salida:** el gateway guarda las credenciales de cada backend. El cliente nunca las ve.
-7. **Observabilidad:** se registra cada `tools/call` (usuario, tool, args, latencia, error) y se aplica rate limiting.
+**Flujo de una petición:**
+1. La primera vez, el cliente se registra solo (`/register`) y el usuario inicia sesión con GitHub.
+2. El cliente hace `tools/list` y recibe las tools junto con las instrucciones.
+3. El modelo elige una tool y el gateway la ejecuta: consulta la KB o llama a una API.
+4. El gateway devuelve el resultado y lo registra en los logs. El modelo repite hasta poder responder.
 
-**Flujo de una llamada:**
-1. El cliente obtiene un token y hace `tools/list`, que viene filtrado por sus permisos.
-2. Hace `tools/call`, y el gateway valida el token y la política.
-3. El gateway enruta al target, inyecta la credencial y traduce la llamada.
-4. Devuelve el resultado MCP y registra la auditoría.
-
-**Referencia:** Amazon Bedrock AgentCore Gateway implementa este patrón. Sus targets son Lambda, OpenAPI, Smithy y MCP; la entrada usa JWT/Cognito y la salida AgentCore Identity.
+**Para escalar (opción B):** varios Workers MCP detrás de Cloudflare MCP Server Portals. `js-chile-mcp` pasaría a ser uno de ellos, sin reescribirlo.
 
 **Reglas al trabajar en el gateway:**
-- Una tool nueva se agrega como target o spec, no como un servidor MCP aparte, salvo que la lógica lo justifique.
-- Nunca expongas secretos de backend al cliente.
-- Las tools destructivas tienen que quedar detrás de la política.
+- Las tools nuevas van en `mcp/src/index.ts`, con descripciones claras: el modelo elige la tool leyendo la descripción. No crees un MCP aparte salvo que haga falta.
+- Nunca expongas secretos al cliente: van como secrets del Worker.
+- Las tools que modifican datos piden confirmación.
+- Cada tool o API nueva se documenta en `data/`.
+
+**Pendiente** (actualizar esta lista al avanzar):
+- Tools de dominio.
+- `buscar_conocimiento`, la KB y `backend/`.
+- `instructions` del MCP desde `data/agent/`.
+- Política por tool.
 
 ## MCP en Cloudflare (`mcp/`)
 
