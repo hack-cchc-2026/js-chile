@@ -1,16 +1,22 @@
 ---
-id: tema-nombre-doc
-type: knowledge
+type: Reference          # o Playbook, Metric, Glossary, Process…
 title: Título del documento
-topic: tema           # carpeta: knowledge/<tema>/
-tags: [tag1, tag2]
-source: sources/archivo-original.pdf | URL
-updated: AAAA-MM-DD
+description: Qué responde este documento, en una frase.
+tags: [tema]
+status: draft
+generated: { by: human:<id>, at: AAAA-MM-DDT00:00:00Z }
+sources:
+  - { id: fuente1, resource: /sources/archivo-original.pdf, title: Nombre del original }
+stale_after: AAAA-MM-DDT00:00:00Z   # opcional: desde cuándo dejar de confiar en esto
 ---
 
-# Título del documento
+Va en `knowledge/<tema>/<doc>.md`. Un documento = un tema.
 
-Resumen en 2–3 líneas: qué responde este documento.
+# Sección
 
-## Sección
-Contenido. Un documento = un tema; usar encabezados claros porque la KB fragmenta por sección.
+Contenido estructurado (encabezados, listas, tablas); la KB fragmenta por sección.
+Cada afirmación importante cita su fuente.[^fuente1]
+
+Relacionado: [JS Chile MCP](/mcps/js-chile.md).
+
+[^fuente1]: Nombre del original

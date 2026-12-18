@@ -69,7 +69,10 @@ Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/ser
 
 ## Contexto del agente (`data/`)
 
-Fuente de verdad del agente: instrucciones, MCPs, APIs y conocimiento en crudo (Markdown con frontmatter). El backend la consume desde otro directorio. Ver `data/README.md`. Al agregar una tool o una API, actualizar también su `.md` en `data/`.
+Fuente de verdad del agente: instrucciones, MCPs, APIs y conocimiento en crudo. **Es un bundle [OKF v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)**: todo `.md` lleva frontmatter YAML con `type` (salvo `index.md`/`log.md`). El backend lo consume desde otro directorio. Ver `data/README.md`.
+
+- Al agregar una tool o una API, actualizar también su `.md` en `data/` y su entrada en `data/index.md`.
+- Antes de comitear cambios en `data/`: `node scripts/okf-check.mjs`.
 
 ## Contexto
 

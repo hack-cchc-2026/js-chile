@@ -1,24 +1,31 @@
 ---
-id: js-chile
-type: mcp
-url: https://js-chile-mcp.samuel-angulo.workers.dev/mcp
+type: MCP Server
+title: JS Chile MCP
+description: MCP gateway del equipo en Cloudflare Workers, con login GitHub.
+resource: https://js-chile-mcp.samuel-angulo.workers.dev/mcp
+tags: [mcp, gateway, cloudflare]
+generated: { by: human:js-chile, at: 2026-12-18T00:00:00Z }
+# Extensiones del equipo
 transport: streamable-http
 auth: oauth-github
 owner: equipo
-updated: 2026-12-18
+code: mcp/
 ---
 
-# JS Chile MCP
+Gateway MCP del equipo (código en `mcp/` del repo). Solo entran miembros con permiso de escritura en `hack-cchc-2026/js-chile`.
 
-MCP gateway del equipo, en Cloudflare Workers (código en `mcp/`). Solo entran miembros con permiso de escritura en `hack-cchc-2026/js-chile`.
+# Cuándo usarlo
 
-## Cuándo usarlo
 - Para todas las tools propias del equipo.
 
-## Tools
-| Tool | Qué hace | Ejemplo de uso |
+# Tools
+
+| Tool | Qué hace | Ejemplo |
 |---|---|---|
 | `add` | Suma dos números (tool de ejemplo) | `add(2, 3)` → `5` |
 
-## Notas
-- Conectar: `claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
+# Examples
+
+```bash
+claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp
+```
