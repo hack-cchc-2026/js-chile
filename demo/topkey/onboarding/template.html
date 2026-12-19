@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopKey · Onboarding de la inmobiliaria</title>
+<meta name="claude:search" content="Onboarding visual de TopKey para una inmobiliaria: empresa y equipo, proyecto con planos y presupuesto, propietarios, contratistas por partida, garantías y reglas, canales e integraciones (WhatsApp, correo, PlanOK, Calidad Cloud). Demo con datos ficticios de la CChC.">
+<style>
+:root{--bg:#0b1433;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--soft:#f8fafc;--b:#3b4fd8;--t:#0d9488;--y:#fde047;--r:#dc2626}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#0b1433,#14204d 55%,#1d3a6b);min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding:20px 20px 0;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--y);color:var(--bg);display:grid;place-items:center;font-style:normal}
+.top small{color:#ffffffa6}
+.shell{max-width:1180px;margin:18px auto 40px;padding:0 20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.steps{display:flex;overflow-x:auto}.steps li{flex:none}}
+.steps{list-style:none;margin:0;padding:14px;background:#ffffff10;border:1px solid #ffffff1f;border-radius:16px;align-self:start;position:sticky;top:16px}
+.steps li{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:#ffffffb3;cursor:pointer;font-size:14px}
+.steps li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1px solid #ffffff40;flex:none}
+.steps li.on{background:#ffffff1a;color:#fff;font-weight:600}
+.steps li.on b{background:var(--y);color:var(--bg);border-color:var(--y)}
+.steps li.ok b{background:#14b8a6;border-color:#14b8a6;color:#fff}
+.prog{height:6px;background:#ffffff1f;border-radius:9px;margin:4px 10px 12px;overflow:hidden}.prog div{height:100%;background:#14b8a6;transition:width .4s}
+.card{background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 60px #0007;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:17px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+input,select{width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:14px system-ui;color:var(--ink);background:#fff}
+input:focus,select:focus{outline:2px solid #c7d2fe;border-color:#818cf8}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:10px;padding:10px 18px;font:600 14px system-ui;cursor:pointer;background:var(--b);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.y{background:var(--y);color:var(--bg)}.btn.t{background:var(--t)}
+.btn:disabled{opacity:.45;cursor:default}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155}
+.pill.ok{background:#ccfbf1;color:#115e59}.pill.warn{background:#fef9c3;color:#854d0e}.pill.lock{background:#e0e7ff;color:#3730a3}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.hero ul{padding-left:0;list-style:none;margin:14px 0}.hero li{padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+.chain{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:14px;padding:16px}
+.chain div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}.chain div b{display:block}
+.chain span{color:var(--mute);font-size:13px}.chain i{text-align:center;color:#94a3b8;font-style:normal}
+.drop{border:2px dashed #cbd5e1;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;background:var(--soft);cursor:pointer;transition:.2s}
+.drop:hover{border-color:#818cf8;background:#eef2ff}.drop.ok{border-style:solid;border-color:#5eead4;background:#f0fdfa}
+.drop .ic{font-size:26px}.drop b{display:block;font-size:14px}.drop span{font-size:13px;color:var(--mute)}
+.drop .st{margin-left:auto;text-align:right;flex:none}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}.stat b{display:block;font-size:22px}.stat span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line);padding:7px 8px}td{border-bottom:1px solid #f1f5f9;padding:7px 8px;vertical-align:top}
+td select{margin:0;padding:5px 7px;font-size:13px}
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:700px){.tips{grid-template-columns:repeat(2,1fr)}}
+.tip{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}.tip svg{width:100%;height:120px;display:block}.tip p{margin:6px 2px 0;font-size:12px;color:var(--mute)}.tip p b{color:var(--ink)}
+.law{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:700px){.law{grid-template-columns:1fr}}
+.law div{border:1px solid var(--line);border-radius:12px;padding:14px}.law b{font-size:24px;display:block}.law span{font-size:13px;color:var(--mute)}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.tog p{margin:0;font-size:14px}.tog small{display:block;color:var(--mute)}
+.sw{position:relative;width:44px;height:24px;flex:none}.sw input{opacity:0;width:0;height:0;margin:0}.sw span{position:absolute;inset:0;background:#cbd5e1;border-radius:99px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:var(--t)}.sw input:checked+span:before{transform:translateX(20px)}
+.cx{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cx .h{display:flex;align-items:center;gap:10px}.cx .lg{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;color:#fff;flex:none}
+.cx b{font-size:15px}.cx p{margin:0;font-size:13px;color:var(--mute);flex:1}
+.note{font-size:13px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:14px}
+.sum li{padding:8px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:10px;font-size:14px}.sum{list-style:none;padding:0;margin:0}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #cbd5e1;border-top-color:var(--b);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+a.btn{text-decoration:none;display:inline-block}
+
+/* TopKey (brandbook v1) */
+:root{--bg:#0B1F3A;--b:#2356B2;--y:#FD884C;--t:#2356B2;--r:#F02E24;--nar:#FD884C;--gris:#D3DAE6}
+body{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;background:#0B1F3A}
+input,select,.btn{font-family:Helvetica,Arial,sans-serif}
+.brand .wm{height:30px;display:block}
+.btn.y{background:var(--nar);color:#0B1F3A}
+.toki{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#f8f3ef;flex:none}
+</style></head><body>
+<div class="top"><div class="brand"><img class="wm" src="__WM__" alt="TopKey"><small style="font-weight:500">· Configuración de la inmobiliaria</small></div><small>Demo con datos ficticios de la CChC</small></div>
+<div class="shell">
+  <nav><ol class="steps" id="steps"></ol></nav>
+  <section id="main"></section>
+</div>
+<script type="application/json" id="datos">__DATOS__</script>
+<script type="application/json" id="planos">__PLANOS__</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const D = JSON.parse($("datos").textContent);
+const PLANOS = JSON.parse($("planos").textContent);
+const CHAT_URL = "https://claude.ai/artifact/Sgip9S6WsnymrgssytMuMa";
+const limpio = (t) => String(t || "").replace(/ \(ficticia\)| \(ficticio\)/g, "");
+const fCorta = (f) => f ? new Date(f + "T12:00:00").toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "-";
+
+const C = {
+  empresa: { nombre: limpio(D.proyecto.mandante), rut: "76.543.210-K", sitio: "aromos.cl" },
+  equipo: [
+    { rol: "Encargado de postventa", nombre: "Camila Soto", correo: "postventa@aromos.cl", recibe: "Casos para aprobar" },
+    { rol: "Gerente de postventa", nombre: "Rodrigo Fuentes", correo: "gerencia.postventa@aromos.cl", recibe: "Alertas e informe de cierre" },
+  ],
+  proyecto: { nombre: D.proyecto.nombre, direccion: limpio(D.proyecto.direccion), constructora: limpio(D.proyecto.constructora), recepcion: D.proyecto.recepcion_final, meses: D.proyecto.postventa_constructora_meses },
+  docs: {}, propietarios: false, subs: Object.fromEntries(D.subs.map((s) => [s.id, s.id])),
+  reglas: { mant: true, mant7: true, mantTec: true, mantFicha: true, aprobar: true, umbral: 50, nota: true, reapertura: true, emergencia: true, semanal: true, horario: "Lun a vie, 9:00 a 18:00" },
+  conex: {},
+};
+const PASOS = [
+  ["Bienvenida", bienvenida], ["Empresa y equipo", empresa], ["Proyecto y planos", proyecto], ["Propietarios", propietarios],
+  ["Contratistas", contratistas], ["Garantías y reglas", reglas], ["Canales", canales], ["Listo", listo],
+];
+let paso = 0; const hechos = new Set();
+
+function el(tag, attrs = {}, ...hijos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v); }
+  for (const h of hijos.flat()) if (h != null && h !== false) e.append(h.nodeType ? h : document.createTextNode(String(h)));
+  return e;
+}
+function nav() {
+  const ol = $("steps"); ol.replaceChildren();
+  ol.append(el("div", { class: "prog" }, el("div", { style: `width:${Math.round((hechos.size / (PASOS.length - 1)) * 100)}%` })));
+  PASOS.forEach(([n], i) => ol.append(el("li", { class: (i === paso ? "on " : "") + (hechos.has(i) ? "ok" : ""), onclick: () => ir(i) }, el("b", {}, hechos.has(i) ? "✓" : String(i + 1)), n)));
+}
+function ir(i) { paso = i; nav(); const m = $("main"); m.replaceChildren(PASOS[i][1]()); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function pie(extra) {
+  return el("div", { class: "foot" },
+    paso > 0 ? el("button", { class: "btn sec", onclick: () => ir(paso - 1) }, "← Atrás") : el("span"),
+    el("div", { style: "display:flex;gap:8px" }, extra || null, paso < PASOS.length - 1 ? el("button", { class: "btn", onclick: () => { hechos.add(paso); ir(paso + 1); } }, paso === 0 ? "Comenzar" : "Guardar y seguir →") : null));
+}
+function card(titulo, sub, ...hijos) { return el("div", { class: "card" }, el("h1", {}, titulo), sub ? el("p", { class: "sub" }, sub) : null, ...hijos); }
+function campo(lbl, obj, key, tipo = "text") { return el("label", {}, lbl, el("input", { type: tipo, value: obj[key] ?? "", oninput: (e) => (obj[key] = tipo === "number" ? Number(e.target.value) : e.target.value) })); }
+function sw(obj, key) { const i = el("input", { type: "checkbox" }); i.checked = !!obj[key]; i.addEventListener("change", () => (obj[key] = i.checked)); return el("label", { class: "sw" }, i, el("span")); }
+
+/* 0 */ function bienvenida() {
+  return card("Configura TopKey para tu inmobiliaria", "En unos 15 minutos TopKey queda listo para atender la postventa de tus proyectos por WhatsApp. Tú subes lo que ya tienes; TopKey arma la ficha de cada depto y decide quién responde en cada caso.",
+    el("div", { style: "display:flex;gap:12px;align-items:center;margin:0 0 14px" }, el("img", { class: "toki", src: "__TOKI__", alt: "Toki, la mascota de TopKey" }), el("p", { style: "margin:0" }, el("b", {}, "Hola, soy Toki. "), "Reporta, agenda, repara: yo atiendo a tus propietarios por WhatsApp, les recuerdo sus mantenciones y te dejo cada caso listo para aprobar.")),
+    el("div", { class: "hero" },
+      el("div", {}, el("b", {}, "Vas a necesitar:"),
+        el("ul", {}, ...[["🏢", "Datos de la empresa y quién aprueba los casos"], ["📐", "Planos (DXF), presupuesto y Carta Gantt del proyecto"], ["👥", "Planilla de propietarios con teléfono y fechas de escritura"], ["🧰", "Contratistas que ejecutaron cada partida"], ["💬", "Un número de WhatsApp Business y un correo"]].map(([i, t]) => el("li", {}, el("span", {}, i), t)))),
+      el("div", { class: "chain" }, el("b", { style: "font-size:13px;color:#64748b" }, "Así funciona la cadena"),
+        el("div", {}, el("b", {}, "👤 Propietario"), el("span", {}, "Escribe por WhatsApp con fotos")), el("i", {}, "↓"),
+        el("div", {}, el("b", {}, "🔑 TopKey + tu postventa"), el("span", {}, "Plano, garantía legal y responsable; tú solo apruebas")), el("i", {}, "↓"),
+        el("div", {}, el("b", {}, "🏗️ Constructora o contratista"), el("span", {}, "Repara según quién corresponda; el costo se recupera")))),
+    pie());
+}
+/* 1 */ function empresa() {
+  const filas = C.equipo.map((p) => el("tr", {}, el("td", {}, el("b", {}, p.rol)), el("td", {}, el("input", { value: p.nombre, oninput: (e) => (p.nombre = e.target.value) })), el("td", {}, el("input", { value: p.correo, oninput: (e) => (p.correo = e.target.value) })), el("td", {}, el("span", { class: "pill" }, p.recibe))));
+  return card("Empresa y equipo", "Quiénes reciben los casos. TopKey les escribe solo cuando hay algo que aprobar o una alerta.",
+    el("div", { class: "grid3" }, campo("Razón social", C.empresa, "nombre"), campo("RUT", C.empresa, "rut"), campo("Sitio web", C.empresa, "sitio")),
+    el("h2", {}, "Equipo de postventa"),
+    el("table", {}, el("tr", {}, el("th", {}, "Rol"), el("th", {}, "Nombre"), el("th", {}, "Correo"), el("th", {}, "Recibe")), ...filas),
+    el("p", { class: "note" }, "Puedes agregar más personas después (por ejemplo, un encargado por proyecto)."),
+    pie());
+}
+/* 2 */ const DOCS = [
+  ["planos", "📐", "Planos de arquitectura e instalaciones", "DXF por capas (ARQ, SAN, ELE, EST)", () => `${D.tip.length} tipologías · ${D.tip.reduce((a, t) => a + t.recintos, 0)} recintos`],
+  ["presupuesto", "📊", "Presupuesto de construcción", "Excel con partidas y precios unitarios", () => `${D.partidas} partidas clasificadas por garantía`],
+  ["gantt", "📅", "Carta Gantt", "Excel o MS Project", () => `${D.pisos} pisos con fechas de término`],
+  ["memorias", "📄", "Ficha y memorias técnicas", "PDF o Word", () => "Materiales y manual del propietario"],
+];
+function proyecto() {
+  const wrap = el("div");
+  const res = el("div");
+  const pintarRes = () => {
+    res.replaceChildren();
+    if (!Object.keys(C.docs).length) return;
+    const listos = DOCS.filter(([k]) => C.docs[k] === "ok").length;
+    if (listos < DOCS.length) return;
+    res.append(el("h2", {}, "Lo que TopKey entendió del proyecto"),
+      el("div", { class: "grid3" }, ...[[D.unidades, "departamentos"], [D.tip.length, "tipologías con plano"], [D.partidas, "partidas del presupuesto"]].map(([n, t]) => el("div", { class: "stat" }, el("b", {}, n), el("span", {}, t)))),
+      el("h2", {}, "Tipologías detectadas en los planos"),
+      el("div", { class: "tips" }, ...D.tip.map((t) => el("div", { class: "tip" }, miniPlano(t.codigo), el("p", {}, el("b", {}, t.codigo), " · " + t.tipologia + " · " + t.m2 + " m² · " + t.fachada)))),
+      el("h2", {}, "Partidas por tipo de garantía"),
+      el("div", { style: "display:flex;flex-wrap:wrap;gap:8px" }, ...Object.entries({ estructura: "Estructura · 10 años", instalaciones: "Instalaciones · 5 años", elementos_constructivos: "Elementos constructivos · 5 años", terminaciones: "Terminaciones · 3 años", no_aplica: "Sin garantía (faenas)" }).map(([k, t]) => el("span", { class: "pill" + (k === "no_aplica" ? "" : " ok") }, t + ": " + (D.cat[k] || 0)))),
+      el("p", { class: "note" }, "⚠️ " + D.validar.length + " partidas quedan marcadas para que un abogado valide su clasificación: " + D.validar.join("; ") + "."));
+  };
+  const drops = DOCS.map(([k, ic, t, s, det]) => {
+    const st = el("div", { class: "st" });
+    const box = el("div", { class: "drop" + (C.docs[k] === "ok" ? " ok" : "") }, el("div", { class: "ic" }, ic), el("div", {}, el("b", {}, t), el("span", {}, s)), st);
+    const file = el("input", { type: "file", hidden: "" });
+    const pintar = () => { st.replaceChildren(C.docs[k] === "ok" ? el("div", {}, el("span", { class: "pill ok" }, "✓ Procesado"), el("div", { style: "font-size:12px;color:#64748b;margin-top:3px" }, det())) : C.docs[k] === "run" ? el("span", {}, el("span", { class: "spin" }), " Leyendo…") : el("span", { class: "pill" }, "Subir")); box.className = "drop" + (C.docs[k] === "ok" ? " ok" : ""); };
+    const procesar = () => { C.docs[k] = "run"; pintar(); setTimeout(() => { C.docs[k] = "ok"; pintar(); pintarRes(); }, 900 + Math.random() * 700); };
+    box.addEventListener("click", () => file.click());
+    file.addEventListener("change", () => { if (file.files[0]) procesar(); });
+    pintar(); box.append(file); box._procesar = procesar; return box;
+  });
+  wrap.append(
+    el("div", { class: "grid2" }, campo("Nombre del proyecto", C.proyecto, "nombre"), campo("Dirección", C.proyecto, "direccion"), campo("Constructora", C.proyecto, "constructora"), campo("Recepción final municipal", C.proyecto, "recepcion", "date")),
+    el("h2", {}, "Documentos del proyecto"),
+    el("div", { style: "display:flex;flex-direction:column;gap:10px" }, ...drops),
+    el("div", { style: "margin-top:12px" }, el("button", { class: "btn sec", onclick: () => drops.forEach((d, i) => setTimeout(() => C.docs[DOCS[i][0]] !== "ok" && d._procesar(), i * 350)) }, "⚡ Usar el paquete de ejemplo de la Cámara")),
+    res);
+  pintarRes();
+  return card("Proyecto y planos", "Sube lo que ya tienes del proyecto. TopKey lee los planos por capas y arma la ficha digital de cada depto: recintos, elementos, partida y quién la ejecutó.", wrap, pie());
+}
+function miniPlano(cod) {
+  const P = PLANOS[cod]; const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", `0 0 ${P.w} ${P.h}`);
+  let h = `<rect width="${P.w}" height="${P.h}" fill="#fff"/>`;
+  P.recintos.forEach((r) => { const c = /cocina|baño/i.test(r.nombre) ? "#e0f2fe" : /logia/i.test(r.nombre) ? "#fef3c7" : "#f8fafc"; h += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${c}" stroke="#94a3b8" stroke-width="0.05"/>`; });
+  s.innerHTML = h + `<clipPath id="k${cod}"><rect width="${P.w}" height="${P.h}"/></clipPath><g clip-path="url(#k${cod})">${P.trazos}</g>`;
+  return s;
+}
+/* 3 */ function propietarios() {
+  const cont = el("div");
+  const pintar = () => {
+    cont.replaceChildren();
+    if (!C.propietarios) return;
+    cont.append(
+      el("div", { class: "grid3", style: "margin-top:16px" }, el("div", { class: "stat" }, el("b", {}, D.unidades), el("span", {}, "deptos con propietario")), el("div", { class: "stat" }, el("b", {}, D.unidades - D.sinCbr), el("span", {}, "con inscripción en el CBR")), el("div", { class: "stat" }, el("b", {}, D.casos), el("span", {}, "casos anteriores importados"))),
+      el("h2", {}, "Vista previa"),
+      el("table", {}, el("tr", {}, ...["Depto", "Tipología", "Propietario", "WhatsApp", "Escritura", "Inscripción CBR"].map((t) => el("th", {}, t))),
+        ...D.muestra.map((u) => el("tr", {}, el("td", {}, u.depto), el("td", {}, u.tip), el("td", {}, limpio(u.nombre)), el("td", {}, u.tel), el("td", {}, fCorta(u.escritura)), el("td", {}, fCorta(u.cbr))))),
+      el("p", { class: "note" }, "La fecha de inscripción en el Conservador importa: desde ahí corren los 3 años de garantía de las terminaciones. El teléfono es la llave para reconocer al propietario cuando escribe."));
+  };
+  const file = el("input", { type: "file", accept: ".csv,.xlsx,.xls", hidden: "" });
+  const st = el("div", { class: "st" });
+  const box = el("div", { class: "drop" }, el("div", { class: "ic" }, "👥"), el("div", {}, el("b", {}, "Planilla de propietarios"), el("span", {}, "Excel o CSV: depto, nombre, teléfono, fecha de escritura e inscripción CBR")), st, file);
+  const listo = () => { st.replaceChildren(el("span", {}, el("span", { class: "spin" }), " Importando…")); setTimeout(() => { C.propietarios = true; box.classList.add("ok"); st.replaceChildren(el("span", { class: "pill ok" }, "✓ " + D.unidades + " deptos")); pintar(); }, 1000); };
+  box.addEventListener("click", () => file.click()); file.addEventListener("change", () => file.files[0] && listo());
+  if (C.propietarios) { box.classList.add("ok"); st.append(el("span", { class: "pill ok" }, "✓ " + D.unidades + " deptos")); } else st.append(el("span", { class: "pill" }, "Subir"));
+  pintar();
+  return card("Propietarios", "Conecta tu planilla de entregas o tu CRM. TopKey reconoce al propietario por su número cuando escribe y recuerda sus casos anteriores.",
+    box, el("div", { style: "display:flex;gap:8px;margin-top:12px;flex-wrap:wrap" }, el("button", { class: "btn sec", onclick: () => !C.propietarios && listo() }, "⚡ Usar propietarios de ejemplo"), el("button", { class: "btn sec", onclick: () => conectarDesde("planok") }, "Importar desde PlanOK")), cont, pie());
+}
+function conectarDesde(k) { C.conex[k] = "ok"; if (!C.propietarios) { C.propietarios = true; } ir(paso); }
+/* 4 */ function contratistas() {
+  const opts = D.subs.map((s) => [s.id, limpio(s.nombre)]);
+  const filas = D.subs.map((s) => {
+    const sel = el("select", { onchange: (e) => (C.subs[s.id] = e.target.value) }, ...opts.map(([v, n]) => { const o = el("option", { value: v }, n); if (C.subs[s.id] === v) o.selected = true; return o; }));
+    return el("tr", {}, el("td", {}, el("b", {}, s.especialidad), el("div", { style: "font-size:12px;color:#64748b" }, s.partidas.slice(0, 3).join(" · ") + (s.partidas.length > 3 ? ` y ${s.partidas.length - 3} más` : ""))), el("td", {}, sel), el("td", {}, el("span", { class: "pill" }, s.partidas.length + " partidas")));
+  });
+  return card("Contratistas por partida", "Quién ejecutó cada parte de la obra. Cuando algo falla, TopKey sabe a quién mandar y a quién cobrarle la reparación.",
+    el("table", {}, el("tr", {}, el("th", {}, "Especialidad y partidas"), el("th", {}, "Contratista"), el("th", {}, "")), ...filas),
+    el("p", { class: "note" }, "TopKey lo propone leyendo el presupuesto y los contratos; tú solo corriges lo que no calce. Los datos de contacto se piden a cada contratista por correo."),
+    pie());
+}
+/* 5 */ function reglas() {
+  const fin = (() => { const d = new Date(C.proyecto.recepcion + "T12:00:00"); d.setMonth(d.getMonth() + Number(C.proyecto.meses || 12)); return d.toISOString().slice(0, 10); })();
+  const t = (k, titulo, sub) => el("div", { class: "tog" }, el("p", {}, titulo, el("small", {}, sub)), sw(C.reglas, k));
+  return card("Garantías y reglas", "Los plazos legales vienen de la Ley (art. 18 LGUC) y no se pueden cambiar. Tú defines la postventa de la constructora y cuándo te avisa TopKey.",
+    el("div", { class: "law" },
+      el("div", {}, el("span", { class: "pill lock" }, "🔒 Ley"), el("b", {}, "10 años"), el("span", {}, "Estructura · desde la recepción final")),
+      el("div", {}, el("span", { class: "pill lock" }, "🔒 Ley"), el("b", {}, "5 años"), el("span", {}, "Instalaciones y elementos constructivos · desde la recepción final")),
+      el("div", {}, el("span", { class: "pill lock" }, "🔒 Ley"), el("b", {}, "3 años"), el("span", {}, "Terminaciones · desde la inscripción en el CBR"))),
+    el("h2", {}, "Postventa de la constructora"),
+    el("div", { class: "grid2" }, campo("Meses de postventa en el contrato", C.proyecto, "meses", "number"), el("label", {}, "Termina el", el("input", { value: fCorta(fin), disabled: "" }))),
+    el("p", { class: "note" }, "Mientras esté vigente, la constructora repara. Después, tu postventa coordina y le cobra la reparación a la constructora o al contratista."),
+    el("h2", {}, "Mantenciones del propietario"),
+    el("p", { class: "note" }, "TopKey arma el plan de mantención de cada depto desde el manual del propietario (sifones, sellos, calefont, ventanas, extractor, diferencial…) y se lo recuerda por WhatsApp. Si el propietario mantiene, hay menos reclamos y la revisión de garantía es más clara."),
+    t("mant", "Recordar al propietario sus mantenciones", "Un aviso por WhatsApp con botones: Ya lo hice, Recordar en 7 días, ¿Cómo se hace?"),
+    t("mant7", "Avisar 7 días antes de cada fecha", "Y de nuevo el día que corresponde si no la registró"),
+    t("mantFicha", "Entregar la ficha «Mi depto al día»", "Garantías vigentes, mantenciones con respaldo e historial del depto"),
+    t("mantTec", "Avisarte si una mantención con técnico se atrasa", "Por ejemplo el calefont (técnico SEC): te llega en el resumen semanal"),
+    el("h2", {}, "Cuándo te avisa TopKey"),
+    t("aprobar", "Aprobar cada visita antes de enviar la orden", "Recibes un correo con todo el caso y un botón para aprobar"),
+    el("div", { class: "tog" }, el("p", {}, "Monto que requiere aprobación del gerente", el("small", {}, "Reparaciones sobre este valor van también al gerente")), el("div", { style: "display:flex;align-items:center;gap:6px;width:130px" }, el("input", { type: "number", value: C.reglas.umbral, style: "margin:0", oninput: (e) => (C.reglas.umbral = Number(e.target.value)) }), "UF")),
+    t("emergencia", "Alerta inmediata por emergencias", "Agua, gas o electricidad: aviso al instante al encargado y al gerente"),
+    t("nota", "Alerta si el propietario evalúa con nota 1 o 2", "Una persona lo llama el mismo día"),
+    t("reapertura", "Alerta si un caso se reabre", "Segunda reapertura pasa al gerente"),
+    t("semanal", "Resumen semanal para gerencia", "Casos, tiempos, costos recuperados y contratistas con más fallas"),
+    el("div", { class: "grid2", style: "margin-top:12px" }, campo("Horario de visitas", C.reglas, "horario")),
+    pie());
+}
+/* 6 */ const CONEX = [
+  ["whatsapp", "#25d366", "💬", "WhatsApp Business", "Número donde escriben los propietarios (API oficial de Meta)."],
+  ["correo", "#ea4335", "✉️", "Correo", "Gmail u Outlook para los casos, aprobaciones e informes."],
+  ["planok", "#2563eb", "🧩", "PlanOK", "Trae propietarios, entregas y casos de postventa existentes."],
+  ["calidad", "#7c3aed", "✅", "Calidad Cloud", "Trae el historial constructivo y protocolos por unidad."],
+  ["drive", "#f59e0b", "📁", "Google Drive / SharePoint", "Carpeta con planos y documentos del proyecto."],
+  ["calendario", "#0ea5e9", "📅", "Calendario de contratistas", "Para ofrecer horarios reales de visita."],
+];
+function canales() {
+  const cards = CONEX.map(([k, col, ic, n, d]) => {
+    const btn = el("button", { class: "btn " + (C.conex[k] === "ok" ? "sec" : "t") }, C.conex[k] === "ok" ? "✓ Conectado" : "Conectar");
+    btn.addEventListener("click", () => { if (C.conex[k] === "ok") return; btn.disabled = true; btn.replaceChildren(el("span", { class: "spin" }), " Conectando…"); setTimeout(() => { C.conex[k] = "ok"; btn.disabled = false; btn.className = "btn sec"; btn.textContent = "✓ Conectado"; }, 1100); });
+    return el("div", { class: "cx" }, el("div", { class: "h" }, el("div", { class: "lg", style: `background:${col}` }, ic), el("b", {}, n), ["whatsapp", "correo"].includes(k) ? el("span", { class: "pill warn", style: "margin-left:auto" }, "Necesario") : el("span", { class: "pill", style: "margin-left:auto" }, "Opcional")), el("p", {}, d), btn);
+  });
+  return card("Canales e integraciones", "TopKey trabaja sobre lo que ya usas. No reemplaza tu sistema de postventa: se conecta a él.",
+    el("div", { class: "grid2" }, ...cards),
+    el("p", { class: "note" }, "En esta demo las conexiones son simuladas. En producción, WhatsApp se conecta con la API oficial de Meta y cada integración pide permiso con la cuenta de la inmobiliaria."),
+    pie());
+}
+/* 7 */ function listo() {
+  hechos.add(PASOS.length - 1); nav();
+  const item = (t, ok, det) => el("li", {}, el("span", {}, (ok ? "✅ " : "⬜ ") + t), el("span", { style: "color:#64748b" }, det));
+  const docsOk = DOCS.every(([k]) => C.docs[k] === "ok");
+  return card("¡TopKey está listo!", "Este es el resumen de tu configuración. Puedes cambiar cualquier paso cuando quieras.",
+    el("ul", { class: "sum" },
+      item("Empresa", true, C.empresa.nombre),
+      item("Equipo", true, C.equipo.map((p) => p.nombre).join(", ")),
+      item("Proyecto y planos", docsOk, docsOk ? `${C.proyecto.nombre} · ${D.unidades} deptos · ${D.partidas} partidas` : "Faltan documentos"),
+      item("Propietarios", C.propietarios, C.propietarios ? `${D.unidades} propietarios` : "Falta la planilla"),
+      item("Contratistas", true, `${D.subs.length} contratistas asignados`),
+      item("Garantías y reglas", true, `Constructora ${C.proyecto.meses} meses · aprobación ${C.reglas.aprobar ? "activa" : "no"} · umbral ${C.reglas.umbral} UF`),
+      item("WhatsApp y correo", C.conex.whatsapp === "ok" && C.conex.correo === "ok", C.conex.whatsapp === "ok" && C.conex.correo === "ok" ? "Conectados" : "Faltan por conectar"),
+      item("Integraciones", true, Object.keys(C.conex).filter((k) => !["whatsapp", "correo"].includes(k)).map((k) => CONEX.find((c) => c[0] === k)[3]).join(", ") || "Ninguna por ahora")),
+    el("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin-top:20px" },
+      el("a", { class: "btn y", href: CHAT_URL, target: "_blank", rel: "noopener" }, "💬 Probar TopKey como propietario"),
+      el("button", { class: "btn sec", onclick: () => ir(1) }, "Revisar configuración")),
+    el("p", { class: "note" }, "Prueba con el depto 804: escribe que te gotea el agua bajo el lavaplatos y sigue el caso hasta la aprobación."),
+    pie());
+}
+ir(0);
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+import fs from "node:fs"; import { stripTypeScriptTypes } from "node:module";
+const R = process.env.REPO || "../../..";
+const eng = stripTypeScriptTypes(fs.readFileSync(R+"/mcps/postventa/src/postventa.ts","utf8")).replace(/^\s*import[^\n]*\n/gm,"").replace(/\bexport\s+/g,"");
+const ed = fs.readFileSync(R+"/mcps/postventa/src/edificio.generated.json","utf8");
+const esc = (x)=>x.replace(/</g,"\\u003c");
+let h = fs.readFileSync("template.html","utf8");
+h = h.replace("__EDIFICIO__",()=>esc(JSON.stringify(JSON.parse(ed)))).replace("__ENGINE__",()=>eng.replace(/<\/script/gi,"<\\/script"));
+h = h.replaceAll("__WM__","data:image/png;base64,"+fs.readFileSync("../compartido/wordmark-claro.png").toString("base64")).replaceAll("__TOKI__","data:image/jpeg;base64,"+fs.readFileSync("../compartido/toki.jpg").toString("base64"));
+h = h.replace("__MOTION__",()=>fs.readFileSync("../compartido/motion.js","utf8")).replace("__ANIM__",()=>fs.readFileSync("anim.js","utf8"));
+fs.writeFileSync("../dist/panel.html",h); console.log(h.length);

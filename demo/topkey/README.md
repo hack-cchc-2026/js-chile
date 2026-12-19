@@ -1,0 +1,81 @@
+# TopKey · demo de postventa con agentes
+
+> Reporta, agenda, repara. El propietario escribe por WhatsApp, TopKey resuelve la garantía legal y le avisa sus mantenciones, y la inmobiliaria solo aprueba.
+
+Equipo JS Chile · Hack 2026 CChC · Track 03 "Agentes para la cadena de valor". Todos los datos (edificio, propietarios, contratistas, casos) son **ficticios** y vienen del set de documentación tipo de la Cámara.
+
+## Qué hay en esta carpeta
+
+| Pieza | Para quién | Fuente | HTML listo |
+|---|---|---|---|
+| **Chat TopKey** (WhatsApp simulado + consola de agentes + demo automática) | Propietario | `chat/` | `dist/chat.html` |
+| **Panel de postventa** (multi-edificio, mapa por piso, aprobación en 1 clic) | Inmobiliaria | `panel/` | `dist/panel.html` |
+| **Onboarding de la inmobiliaria** (empresa, proyecto y planos, propietarios, contratistas, garantías, canales) | Inmobiliaria | `onboarding/` | `dist/onboarding.html` |
+| **Mapa de punta a punta** (flujo en 4 carriles, qué existe hoy, referencias de UI) | Jurado / equipo | `mapa/` | `dist/mapa.html` |
+
+`compartido/` tiene lo que usan varias piezas: la librería [Motion](https://motion.dev) (MIT) incrustada, los planos por tipología sacados del DXF ARQ-01 (`planos.json`), la foto de ejemplo, el logo y a Toki.
+
+Las cuatro piezas se ejecutan como **artifacts de Claude** (el chat usa el plan de Claude del usuario y el conector MCP del equipo). Abiertas fuera de Claude se ven, pero el chat avisa que necesita Claude para responder.
+
+## Cómo funcionan los agentes
+
+```
+Propietario (WhatsApp)
+   │ mensaje / foto
+   ▼
+Orquestador ── estado del caso: recibido → diagnosticado → cobertura → agendado → aprobado → en visita → cerrado → encuestado
+   │
+   ├─ Recepción    identifica al cliente por su teléfono           → MCP postventa_proyecto, postventa_buscar_vivienda
+   ├─ Diagnóstico  plano del depto con el recinto marcado + manual → MCP postventa_ficha_depto, conocimiento_buscar
+   ├─ Garantía     Art. 18 LGUC (10/5/3 años) + postventa 12 meses
+   │               de la constructora + mantención relacionada     → MCP postventa_consultar_cobertura, postventa_buscar_responsable
+   ├─ Agenda       3 bloques del contratista que repara            → MCP postventa_horarios_disponibles
+   ├─ Caso         arma el caso y el correo para aprobar           → MCP postventa_preparar_caso
+   └─ Mantención   ficha "Mi depto al día", avisos y registro      (en la página)
+   ▼
+Inmobiliaria (correo al encargado y gerente) ── aprueba en 1 clic ──► Contratista ──► informe de cierre + recupero
+```
+
+- **El razonamiento es Claude real**: cada turno es una llamada a Claude con las herramientas de arriba; Claude decide qué herramienta usar.
+- **Los datos vienen del MCP del repo**: las herramientas `postventa_*` se piden al gateway `js-chile-mcp` (Worker de dominio `mcps/postventa`). Si el conector no está disponible, el chat usa una copia local del mismo motor (`mcps/postventa/src/postventa.ts`, incrustado en el build) con los mismos datos.
+- **La consola de agentes** muestra en vivo qué agente toma el caso, cada llamada real (`callTool «Samuel-angulo MCP» → postventa_…` o `copia local`), su latencia y su entrada/salida, el tiempo de respuesta de Claude y el estado del caso. Arriba indica **MCP en vivo** o **copia local**.
+- **Principio de diseño**: los agentes no le agregan trabajo al equipo de postventa; la inmobiliaria solo aprueba.
+
+## Demo en vivo
+
+1. Abrir el chat dentro de Claude.
+2. Apretar **▶ Demo automática**. Corre sola: la clienta (depto 804) reporta una gotera con foto, elige el elemento en el plano, ve su garantía, toma un horario; la inmobiliaria aprueba desde el correo; el técnico cierra la visita; la clienta evalúa; sale el informe de cierre; llega un aviso de mantención y se abre la ficha "Mi depto al día".
+3. Mirar la **consola de agentes** al lado del teléfono. Se puede detener en cualquier momento.
+
+## Cómo se construye
+
+Desde la raíz del repo (Node 22+):
+
+```bash
+cd demo/topkey/chat && node build.mjs        # → dist/chat.html
+cd ../panel && node build.mjs                # → dist/panel.html
+cd ../onboarding && node build.mjs           # → dist/onboarding.html
+cd ../mapa && python3 gen.py                 # regenera flujo.svg del mapa
+```
+
+Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcps/postventa/src/` y la base de conocimiento desde `data/knowledge/postventa/`, así que siempre usan los mismos datos que el MCP. Prueba automatizada del chat (Playwright, con Claude simulado): `node chat/test-auto.cjs`.
+
+## Registro de cambios (19 dic 2026)
+
+- **Marca TopKey** (antes "Llave"): colores y tipografía del brandbook, logo y mascota Toki en chat, panel y onboarding.
+- **Plano del depto en el chat**: se manda el plano de la tipología (DXF ARQ-01) con el recinto marcado y opciones de elementos.
+- **Cadena de garantía por pilares**: cliente → postventa de la inmobiliaria → constructora o contratista, con plazos del Art. 18 LGUC (estructura 10 años e instalaciones 5 desde la recepción final; terminaciones 3 desde la inscripción en el CBR).
+- **Mantenciones del propietario**: plan de 9 mantenciones sacado del manual, avisos proactivos ("Ya lo hice / Recordar en 7 días / ¿Cómo se hace?") y ficha "Mi depto al día" con garantías, mantenciones e historial. La garantía revisa si la falla tiene una mantención relacionada.
+- **Correo e informe a la inmobiliaria**: correo por caso al encargado y gerente de postventa para aprobar, e informe de cierre con recupero sugerido.
+- **Onboarding de la inmobiliaria** (la inmobiliaria es el cliente de TopKey).
+- **Panel de la inmobiliaria**: multi-edificio, bandeja de casos con la conversación, mapa por piso, contratistas y "qué falla más" desde 60 casos históricos.
+- **Mapa de punta a punta** y referencias de UI de startups (Duolingo, Upkept, Clixifix, Fixflo, Plentific, Polygrade).
+- **Animaciones con Motion** en chat y panel.
+- **Demo automática y consola de agentes** con trazas de cada llamada al MCP.
+- **Decisión**: se evaluó WhatsApp real con Kapso (sandbox gratis); no se logró conectar a tiempo y se usa el chat simulado para la demo.
+
+## Limitaciones conocidas
+
+- No se envía nada real: ni WhatsApp ni correos. El rol de administrador del edificio (áreas comunes) está diseñado pero no construido.
+- Las herramientas de tarjetas (plano, garantía, ficha, mantenciones) corren en la página; las de datos van al MCP.
+- El panel usa casos de ejemplo y todavía no lee los casos creados en el chat.

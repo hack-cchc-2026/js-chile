@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopKey · Panel de postventa de la inmobiliaria</title>
+<meta name="claude:search" content="Panel de postventa de TopKey para la inmobiliaria: casos que llegan por WhatsApp con su chat, por edificio y depto, aprobación en un clic, mapa de casos por piso, contratistas, patrones de fallas y mantenciones de los propietarios. Datos ficticios CChC.">
+<style>
+:root{--navy:#0B1F3A;--nar:#FD884C;--azul:#2356B2;--rojo:#F02E24;--gris:#D3DAE6;--ink:#0f172a;--mute:#64748b;--soft:#f4f6fa;--line:#e6eaf2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.5 Helvetica,"Helvetica Neue",Arial,sans-serif}
+button{font-family:inherit}
+header{background:var(--navy);color:#fff}
+.hd{max-width:1320px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hd img{height:30px;display:block}.hd .who{color:var(--gris);font-size:14px}
+.hd .me{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gris)}
+.hd .me i{width:34px;height:34px;border-radius:50%;background:var(--nar);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:800}
+.seg{max-width:1320px;margin:0 auto;padding:0 20px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1px solid #ffffff33;background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+.seg button small{opacity:.7;margin-left:6px}
+main{max-width:1320px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h2{font:800 19px Helvetica,Arial,sans-serif;color:var(--navy);margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 1px 2px #0b1f3a0d}
+.kpi b{display:block;font:800 30px/1.1 Helvetica,Arial,sans-serif;color:var(--navy)}
+.kpi span{color:var(--mute);font-size:13.5px}
+.kpi.hot{background:var(--nar)}.kpi.hot span{color:var(--navy)}
+.panel{background:#fff;border-radius:24px;padding:20px;box-shadow:0 1px 2px #0b1f3a0d}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:980px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:0;background:var(--soft);color:var(--navy);border-radius:999px;padding:7px 13px;font-size:13.5px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;font-weight:700}
+.tabs button b{margin-left:4px}
+.filtro{font-size:13px;color:var(--mute);margin:-4px 0 8px}.filtro button{border:0;background:none;color:var(--azul);cursor:pointer;font-size:13px;padding:0}
+.lista{display:flex;flex-direction:column}
+.caso{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 8px;border-top:1px solid var(--line);cursor:pointer;border-radius:12px;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;color:inherit;font-size:14px}
+.caso:hover{background:var(--soft)}
+.caso .dp{width:44px;height:44px;border-radius:14px;background:#e3ecfb;color:var(--azul);display:grid;place-items:center;font-weight:800;font-size:13px}
+.caso b{display:block;color:var(--navy)}.caso small{color:var(--mute);font-size:12.5px}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-ok{background:#dcfce7;color:#166534}.c-pv{background:#ffe7da;color:#9a3d0d}.c-at{background:#fde2e1;color:#b42318}.c-in{background:#e3ecfb;color:#173d80}.c-gr{background:#eef2f7;color:#475569}
+.vacio{color:var(--mute);font-size:14px;padding:18px 8px;display:flex;gap:12px;align-items:center}.vacio img{width:54px;height:54px;border-radius:50%}
+.mapa{display:flex;flex-direction:column;gap:4px}
+.fila{display:grid;grid-template-columns:34px repeat(8,minmax(0,1fr));gap:4px;align-items:center}
+.fila span{font-size:11.5px;color:var(--mute);text-align:right;padding-right:4px}
+.cel{height:26px;border-radius:7px;border:0;cursor:pointer;font-size:10.5px;color:var(--navy);background:#eef2f7}
+.cel.n1{background:#ffe7da}.cel.n2{background:#fdbf9c}.cel.n3{background:var(--nar)}.cel.ab{outline:2px solid var(--rojo);outline-offset:-2px}
+.cel.sel{box-shadow:0 0 0 2px var(--navy)}.cel[disabled]{visibility:hidden}
+.ley{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px;align-items:center}.ley i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;border-top:0;font-size:13px}
+td.n{text-align:right}th.n{text-align:right}
+.bar{height:8px;background:#eef2f7;border-radius:4px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--nar)}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.paso{background:var(--soft);border-radius:20px;padding:16px}
+.paso em{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13px;margin-bottom:6px}
+.paso b{display:block;color:var(--navy)}.paso p{margin:4px 0 0;font-size:14px;color:#334155}
+/* drawer */
+.velo{position:fixed;inset:0;background:#0b1f3a66;display:none;z-index:10}
+.velo.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(980px,100%);background:#fff;z-index:11;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.dh h3{margin:0;font:800 18px Helvetica,Arial,sans-serif;color:var(--navy)}.dh small{color:var(--mute)}
+.dh .x{margin-left:auto;border:0;background:var(--soft);border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+.db{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+@media(max-width:760px){.db{grid-template-columns:1fr}}
+.wa{background:#efeae2;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:100%}
+.wa .t{align-self:center;font-size:12px;background:#ffffffcc;color:#54656f;border-radius:7px;padding:3px 10px;margin-bottom:4px}
+.m{max-width:86%;padding:7px 10px;border-radius:9px;font-size:13.5px;line-height:1.4;white-space:pre-wrap;box-shadow:0 1px 1px #0002}
+.m.c{background:#d9fdd3;align-self:flex-end}.m.a{background:#fff;align-self:flex-start}
+.m.f{background:#fff;align-self:flex-end;color:#54656f;font-style:italic}
+.m.b{background:#fff;align-self:flex-start;color:#027eb5;font-weight:600}
+.info{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.info h4{margin:0 0 6px;font:800 14px Helvetica,Arial,sans-serif;color:var(--navy)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}dt{color:var(--mute)}dd{margin:0}
+.cad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.cad span{background:var(--soft);border-radius:8px;padding:4px 8px}
+.acc{display:flex;gap:10px;flex-wrap:wrap}
+.b3d{border:0;border-radius:16px;padding:11px 18px;font-weight:800;font-size:14.5px;cursor:pointer;background:var(--nar);color:var(--navy);box-shadow:0 4px 0 #c9602b;transition:transform .08s,box-shadow .08s}
+.b3d:active{transform:translateY(3px);box-shadow:0 1px 0 #c9602b}
+.b3d.sec{background:#fff;color:var(--navy);box-shadow:0 0 0 1.5px var(--navy) inset,0 4px 0 var(--navy)}
+.b3d[disabled]{opacity:.5;cursor:default}
+.aviso{background:#fff4ec;border-radius:14px;padding:10px 12px;font-size:13.5px;color:#7a3410}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;z-index:20;transition:transform .25s;display:flex;gap:10px;align-items:center}
+.toast{visibility:hidden}.toast.on{transform:translateX(-50%);visibility:visible}.toast img{width:26px;height:26px;border-radius:50%}
+.nota{font-size:12.5px;color:var(--mute)}
+</style></head><body>
+<header>
+  <div class="hd"><h1 class="sr">TopKey · Panel de postventa</h1><img src="__WM__" alt="TopKey"><span class="who">Panel de postventa · Inmobiliaria Aromos SpA (ficticia)</span>
+    <div class="me"><span>Camila Soto · encargada de postventa</span><i>CS</i></div></div>
+  <nav class="seg" id="seg"></nav>
+</header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <div class="two">
+    <section class="panel">
+      <h2>Casos</h2><p class="sub">Cada caso llega por WhatsApp con el chat, la foto y la garantía ya revisada. Ábrelo para ver todo y aprobar.</p>
+      <div class="tabs" id="tabs"></div><div class="filtro" id="filtro"></div>
+      <div class="lista" id="lista"></div>
+    </section>
+    <section class="panel" id="lado"></section>
+  </div>
+  <div class="two">
+    <section class="panel"><h2>Contratistas</h2><p class="sub">Quién repara y cómo le va. Sirve para el cobro y para decidir a quién volver a contratar.</p><div id="contr"></div></section>
+    <section class="panel"><h2>Qué falla más</h2><p class="sub">Partidas con más reclamos en el edificio. Úsalo para corregir el próximo proyecto.</p><div id="patron"></div></section>
+  </div>
+  <section class="panel"><h2>Cómo se conecta la inmobiliaria</h2><p class="sub">La inmobiliaria no instala nada en los celulares de sus clientes: usa su número de WhatsApp y este panel.</p>
+    <div class="pasos">
+      <div class="paso"><em>1</em><b>Onboarding</b><p>Sube por edificio los planos, la planilla de propietarios y los contratistas. TopKey arma la ficha de cada depto.</p></div>
+      <div class="paso"><em>2</em><b>Su WhatsApp</b><p>Los propietarios escriben al número de la inmobiliaria (vía Kapso o Meta). TopKey los reconoce por su teléfono y sabe de qué edificio y depto son.</p></div>
+      <div class="paso"><em>3</em><b>Este panel + correo</b><p>Cada caso cae aquí, separado por edificio, con su chat. El encargado y el gerente reciben un correo con un link directo al caso.</p></div>
+      <div class="paso"><em>4</em><b>Aprobar y cerrar</b><p>Aprueba en un clic, el contratista recibe la orden y el informe de cierre queda listo para cobrarle.</p></div>
+    </div>
+  </section>
+  <p class="nota">Datos ficticios de la CChC. «Hoy» en la demo es el 8 de junio de 2030. Los casos históricos vienen de la ficha del Edificio Mirador Los Aromos del repo; los casos abiertos y sus chats son de ejemplo.</p>
+</main>
+<div class="velo" id="velo"></div>
+<aside class="drawer" id="drawer" aria-label="Detalle del caso"><div class="dh" id="dh"></div><div class="db"><div class="wa" id="wa"></div><div class="info" id="info"></div></div></aside>
+<div class="toast" id="toast"><img src="__TOKI__" alt=""><span id="toastT"></span></div>
+<script>__MOTION__</script>
+<script type="application/json" id="edificio">__EDIFICIO__</script>
+<script>
+__ENGINE__
+</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const ED = JSON.parse($("edificio").textContent), PV = crearPostventa(ED), HOY = ED.proyecto.fecha_demo;
+const TOKI = "__TOKI__";
+const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sept","oct","nov","dic"];
+const f = (iso) => { if (!iso) return "-"; const [y, m, d] = iso.split("-").map(Number); return `${d} ${MES[m - 1]} ${y}`; };
+const sinF = (s) => String(s || "").replace(/\s*\(fictici[oa]\)/g, "");
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+const U = Object.fromEntries(ED.unidades.map((u) => [u.depto, u]));
+const SUB = Object.fromEntries(ED.subcontratos.map((s) => [s.id, s]));
+
+/* ---------- edificios ---------- */
+const EDIFICIOS = [
+  { id: "A", nombre: "Mirador Los Aromos", comuna: "Ñuñoa", deptos: 108, estado: "activo" },
+  { id: "B", nombre: "Parque Los Boldos", comuna: "San Pedro de la Paz", deptos: 12, estado: "onboarding" },
+];
+let edSel = "A";
+
+/* ---------- casos abiertos de ejemplo (con su chat) ---------- */
+const ABIERTOS = [
+  { id: "C0061", depto: "804", partida: "5.1", recinto: "Cocina", descripcion: "Filtración bajo el lavaplatos", estado: "por_aprobar", horario: "lun 10 jun, 15:00-17:00", hace: "hace 6 min",
+    chat: [["c", "Hola, me gotea el agua bajo el lavaplatos"], ["a", "Hola Francisca 👋 Lamento lo del lavaplatos. ¿Me mandas una foto y me cuentas desde cuándo pasa?"], ["f", "📷 Foto"], ["c", "Desde ayer en la noche"], ["a", "📐 Plano de tu depto 804 · Cocina"], ["b", "☰ ¿Qué está fallando? → Alimentación agua fría/caliente"], ["a", "🛡️ Revisión de tu garantía: instalaciones vigente hasta el 26 sept 2033. Tu mantención de llaves de paso está al día."], ["a", "Va Sanitarias del Sur. ¿Qué horario te acomoda?"], ["b", "lun 10 jun, 15:00"], ["a", "Listo, dejé tu visita reservada. La inmobiliaria la confirma en minutos."]] },
+  { id: "C0062", depto: "305", partida: "3.8", recinto: "Estar-Comedor", descripcion: "Grieta diagonal en muro de hormigón", estado: "por_aprobar", horario: "mar 11 jun, 09:00-11:00", hace: "hace 40 min", alerta: "Muro de hormigón: va a estructura. Conviene que lo vea el calculista además del contratista.",
+    chat: [["c", "Me apareció una grieta en el muro del living"], ["a", "Hola Francisca. ¿Me mandas una foto de cerca, con algo para comparar el tamaño?"], ["f", "📷 Foto"], ["a", "📐 Plano de tu depto 305 · Estar-Comedor"], ["b", "☰ Muro de hormigón"], ["a", "🛡️ Estructura: garantía de 10 años, vigente hasta el 26 sept 2038. Lo revisará un técnico."], ["b", "mar 11 jun, 09:00"], ["a", "Listo, la inmobiliaria confirma la visita en minutos."]] },
+  { id: "C0063", depto: "1102", partida: "4.2", recinto: "Baño", descripcion: "Pintura soplada en cielo del baño", estado: "en_curso", horario: "mié 12 jun, 11:00-13:00", hace: "ayer", mant: "Limpiar rejilla del extractor: atrasada",
+    chat: [["c", "Se está soplando la pintura del techo del baño"], ["a", "Hola Tomás. ¿Me mandas una foto? ¿Usas el extractor al ducharte?"], ["f", "📷 Foto"], ["c", "A veces"], ["a", "🛡️ Terminaciones: vigente hasta el 10 nov 2031. Ojo: la limpieza del extractor está atrasada; el técnico revisará si tiene relación."], ["b", "mié 12 jun, 11:00"], ["a", "¡Confirmado! ✅ Pinturas Litoral irá el mié 12 jun entre 11:00 y 13:00."]] },
+  { id: "C0064", depto: "1203", partida: "4.10", recinto: "Dorm. Principal", descripcion: "Gotas por dentro de la ventana en las mañanas", estado: "resuelto_manual", hace: "hoy 08:12",
+    chat: [["c", "Me sale agua por dentro de la ventana en las mañanas"], ["a", "Hola Diego. Si las gotas aparecen por dentro y en la mañana, es condensación, no una falla. Ventila 10 min cada mañana, no seques ropa adentro y seca los rieles."], ["c", "Ah ok, voy a probar"], ["a", "Perfecto. Si el agua entra desde afuera o con lluvia, me escribes y lo vemos."]] },
+  { id: "C0065", depto: "607", partida: "5.5", recinto: "Acceso/Logia", descripcion: "Calefont no enciende", estado: "en_curso", horario: "lun 10 jun, 09:00-11:00", hace: "ayer", mant: "Mantención del calefont: atrasada (técnico SEC)",
+    chat: [["c", "El calefont no prende"], ["a", "¿Está enchufado y la llave de gas abierta?"], ["c", "Sí, todo"], ["a", "🛡️ Instalaciones: vigente hasta el 26 sept 2033. La mantención anual del calefont está atrasada; el técnico revisará si tiene relación."], ["b", "lun 10 jun, 09:00"], ["a", "¡Confirmado! ✅ Gas y Calefont Andino irá el lun 10 jun."]] },
+];
+const ESTADOS = { por_aprobar: ["Por aprobar", "c-pv"], en_curso: ["Visita agendada", "c-in"], resuelto_manual: ["Resuelto sin visita", "c-ok"], cerrado: ["Cerrado", "c-gr"] };
+function enriquecer(c) {
+  const u = U[c.depto]; const cob = c.partida ? PV.consultarCobertura(c.depto, c.partida, HOY) : null; const r = c.partida ? PV.buscarResponsable(c.partida) : null;
+  return { ...c, edificio: "A", propietario: sinF(u?.propietario?.nombre), piso: u?.piso, cob, sub: r?.subcontrato || SUB[c.subcontrato] || null };
+}
+let CASOS = [
+  ...ABIERTOS.map(enriquecer),
+  ...ED.casos_previos.map((c) => enriquecer({ ...c, estado: "cerrado", hace: f(c.fecha), chat: [["c", c.descripcion], ["a", "Revisé tu garantía y coordiné la visita."], ["a", c.resultado === "reparado" ? "La reparación quedó lista ✅" : "Caso cerrado: " + c.resultado], ["b", "Nota: " + c.nota]] })),
+];
+
+/* ---------- mantenciones por depto (simuladas, estables) ---------- */
+const hash = (s) => [...s].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+const atrasadas = (d) => d === "804" ? 1 : [0, 0, 0, 1, 0, 2, 0, 1][hash(d) % 8];
+
+/* ---------- vistas ---------- */
+let tab = "por_aprobar", deptoSel = null;
+function seg() {
+  $("seg").replaceChildren(...[{ id: "todos", nombre: "Todos los edificios" }, ...EDIFICIOS].map((e) => {
+    const b = el("button", edSel === e.id ? "on" : "", e.nombre); if (e.estado === "onboarding") b.append(el("small", null, "en onboarding"));
+    b.onclick = () => { edSel = e.id; deptoSel = null; todo(); }; return b;
+  }));
+}
+const visibles = () => CASOS.filter((c) => (edSel === "todos" || c.edificio === edSel) && (!deptoSel || c.depto === deptoSel));
+function kpis() {
+  const cs = CASOS.filter((c) => edSel === "todos" || c.edificio === edSel);
+  const cer = cs.filter((c) => c.estado === "cerrado");
+  const prom = (a) => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1).replace(".", ",") : "-");
+  const deptos = ED.unidades.map((u) => u.depto); const alDia = edSel === "B" ? null : Math.round(100 - (deptos.reduce((a, d) => a + atrasadas(d), 0) * 100) / (deptos.length * 9));
+  const k = [
+    ["Por aprobar", cs.filter((c) => c.estado === "por_aprobar").length, true],
+    ["Casos abiertos", cs.filter((c) => c.estado !== "cerrado" && c.estado !== "resuelto_manual").length],
+    ["Resueltos sin visita hoy", cs.filter((c) => c.estado === "resuelto_manual").length],
+    ["Días promedio de solución", prom(cer.map((c) => c.dias_solucion).filter(Number.isFinite))],
+    ["Nota de los propietarios", prom(cer.map((c) => c.nota).filter(Number.isFinite))],
+    ["Mantenciones al día", alDia == null ? "-" : alDia + "%"],
+  ];
+  $("kpis").replaceChildren(...k.map(([t, v, hot]) => { const d = el("div", "kpi" + (hot && v ? " hot" : "")); d.append(el("b", null, String(v)), el("span", null, t)); return d; }));
+}
+function lista() {
+  const vs = visibles();
+  const T = [["por_aprobar", "Por aprobar"], ["en_curso", "En curso"], ["resuelto_manual", "Sin visita"], ["cerrado", "Históricos"]];
+  $("tabs").replaceChildren(...T.map(([id, n]) => { const b = el("button", tab === id ? "on" : "", n); b.append(el("b", null, String(vs.filter((c) => c.estado === id).length))); b.onclick = () => { tab = id; lista(); }; return b; }));
+  $("filtro").replaceChildren(); if (deptoSel) { $("filtro").append("Filtrando depto " + deptoSel + " · "); const q = el("button", null, "quitar filtro"); q.onclick = () => { deptoSel = null; todo(); }; $("filtro").append(q); }
+  const xs = vs.filter((c) => c.estado === tab).slice(0, tab === "cerrado" ? 40 : 99);
+  if (!xs.length) { const v = el("div", "vacio"); const i = el("img"); i.src = TOKI; i.alt = ""; v.append(i, el("span", null, edSel === "B" ? "Parque Los Boldos todavía está en onboarding: falta importar la planilla de propietarios. Cuando esté, sus casos aparecen aquí." : "Nada por aquí. ¡Buen trabajo!")); $("lista").replaceChildren(v); return; }
+  $("lista").replaceChildren(...xs.map((c) => {
+    const b = el("button", "caso"); b.append(el("div", "dp", c.depto));
+    const t = el("div"); t.append(el("b", null, c.descripcion), el("small", null, `${c.propietario} · ${EDIFICIOS.find((e) => e.id === c.edificio).nombre} · ${c.recinto || ""} · ${c.hace}`)); b.append(t);
+    const r = el("div"); r.style.textAlign = "right"; const [n, cl] = ESTADOS[c.estado]; r.append(el("span", "chip " + cl, n)); if (c.mant || c.alerta) { r.append(el("br")); r.append(el("span", "chip c-at", c.alerta ? "Revisar" : "Mantención atrasada")); } b.append(r);
+    b.onclick = () => abrir(c); return b;
+  }));
+}
+function lado() {
+  const L = $("lado"); L.replaceChildren();
+  if (edSel === "B") {
+    L.append(el("h2", null, "Parque Los Boldos"), el("p", "sub", "San Pedro de la Paz · 12 deptos · 3 pisos"));
+    [["Proyecto y planos", true], ["Propietarios", false], ["Contratistas por partida", false], ["Garantías y reglas", true], ["WhatsApp y correo", true]].forEach(([n, ok]) => { const d = el("div", "caso"); d.style.cursor = "default"; d.append(el("div", "dp", ok ? "✓" : "…"), el("div", null, n), el("span", "chip " + (ok ? "c-ok" : "c-pv"), ok ? "Listo" : "Pendiente")); L.append(d); });
+    L.append(el("p", "nota", "Así se ve un edificio que la inmobiliaria acaba de sumar: entra al panel apenas termina el onboarding."));
+    return;
+  }
+  L.append(el("h2", null, "Mirador Los Aromos · casos por depto"), el("p", "sub", "Piso 14 arriba. Toca un depto para ver sus casos."));
+  const cuenta = {}; const abiertos = new Set();
+  CASOS.forEach((c) => { cuenta[c.depto] = (cuenta[c.depto] || 0) + 1; if (c.estado === "por_aprobar" || c.estado === "en_curso") abiertos.add(c.depto); });
+  const m = el("div", "mapa");
+  for (let p = 14; p >= 1; p--) {
+    const row = el("div", "fila"); row.append(el("span", null, "P" + p));
+    for (let k = 1; k <= 8; k++) {
+      const d = String(p * 100 + k); const b = el("button", "cel");
+      if (!U[d]) { b.disabled = true; row.append(b); continue; }
+      const n = cuenta[d] || 0; if (n) b.classList.add("n" + Math.min(3, n)); if (abiertos.has(d)) b.classList.add("ab"); if (deptoSel === d) b.classList.add("sel");
+      b.textContent = n ? n : ""; b.title = `Depto ${d} · ${n} caso(s)` + (abiertos.has(d) ? " · abierto" : ""); b.setAttribute("aria-label", b.title);
+      b.onclick = () => { deptoSel = deptoSel === d ? null : d; const c = CASOS.find((x) => x.depto === d && x.estado !== "cerrado"); if (c) tab = c.estado; else tab = "cerrado"; todo(); };
+      row.append(b);
+    }
+    m.append(row);
+  }
+  L.append(m);
+  const ley = el("div", "ley"); [["#eef2f7", "sin casos"], ["#ffe7da", "1"], ["#fdbf9c", "2"], ["#FD884C", "3 o más"]].forEach(([c, t]) => { const s = el("span"); const i = el("i"); i.style.background = c; s.append(i, t); ley.append(s); });
+  const s = el("span"); const i = el("i"); i.style.outline = "2px solid #F02E24"; i.style.background = "#fff"; s.append(i, "caso abierto"); ley.append(s); L.append(ley);
+}
+function contratistas() {
+  if (edSel === "B") { $("contr").replaceChildren(el("p", "nota", "Se completa al importar los contratistas de Parque Los Boldos.")); $("patron").replaceChildren(el("p", "nota", "Sin casos todavía.")); return; }
+  const g = {}; CASOS.filter((c) => c.sub).forEach((c) => { const k = c.sub.id; (g[k] ||= { s: c.sub, n: 0, ab: 0, dias: [], notas: [] }); g[k].n++; if (c.estado === "por_aprobar" || c.estado === "en_curso") g[k].ab++; if (Number.isFinite(c.dias_solucion)) g[k].dias.push(c.dias_solucion); if (Number.isFinite(c.nota)) g[k].notas.push(c.nota); });
+  const prom = (a) => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1).replace(".", ",") : "-");
+  const t = el("table"); const h = t.createTHead().insertRow(); ["Contratista", "Casos", "Abiertos", "Días prom.", "Nota"].forEach((x, i) => { const th = el("th", i ? "n" : "", x); h.append(th); });
+  const tb = t.createTBody();
+  Object.values(g).sort((a, b) => b.n - a.n).forEach((x) => { const r = tb.insertRow(); const c0 = r.insertCell(); c0.append(el("b", null, sinF(x.s.nombre)), el("br"), el("small", "nota", x.s.especialidad || "")); [x.n, x.ab || "", prom(x.dias), prom(x.notas)].forEach((v) => { const c = r.insertCell(); c.className = "n"; c.textContent = v; }); });
+  $("contr").replaceChildren(t);
+  const pt = PV.patrones(); const top = (pt.fallas_por_partida || pt.por_partida || []).slice(0, 6); const max = Math.max(1, ...top.map((x) => x.casos));
+  const w = el("div"); top.forEach((x) => { const d = el("div"); d.style.margin = "0 0 10px"; const l = el("div"); l.style.display = "flex"; l.style.justifyContent = "space-between"; l.style.fontSize = "14px"; l.append(el("span", null, x.clave.replace(/^\S+\s/, "")), el("b", null, String(x.casos))); const bar = el("div", "bar"); const i = el("i"); i.style.width = (x.casos * 100) / max + "%"; bar.append(i); d.append(l, bar); w.append(d); });
+  const v = pt.ventanas_por_fachada_y_altura; if (v?.length) w.append(el("p", "nota", "Ventanas: más reclamos en " + v[0].clave + " (" + v[0].casos + "). Revisar sellos en esa fachada."));
+  $("patron").replaceChildren(w);
+}
+function abrir(c) {
+  const cob = c.cob;
+  const dh = $("dh"); dh.replaceChildren();
+  const t = el("div"); t.append(el("h3", null, `${c.descripcion}`), el("small", null, `${c.id} · Depto ${c.depto} · ${c.propietario} · ${EDIFICIOS.find((e) => e.id === c.edificio).nombre}`));
+  const [n, cl] = ESTADOS[c.estado]; const x = el("button", "x", "✕"); x.setAttribute("aria-label", "Cerrar"); x.onclick = cerrar;
+  dh.append(t, el("span", "chip " + cl, n), x);
+  const wa = $("wa"); wa.replaceChildren(el("div", "t", "Chat de WhatsApp · " + c.hace));
+  c.chat.forEach(([lado, tx]) => wa.append(el("div", "m " + lado, tx)));
+  const info = $("info"); info.replaceChildren();
+  if (c.alerta) info.append(el("div", "aviso", "⚠️ " + c.alerta));
+  if (c.mant) info.append(el("div", "aviso", "🔧 " + c.mant + ". No pierde la garantía: el técnico revisa si tiene relación."));
+  if (cob && !cob.error) {
+    const s = el("div"); s.append(el("h4", null, "Garantía")); const dl = el("dl");
+    [["Elemento", `${c.recinto || ""} · ${cob.descripcion}`], ["Cobertura", cob.plazo], ["Vence", f(cob.vence) + (cob.cubierto ? " · vigente" : " · vencida")], ["Responde", sinF(cob.responde_ante_el_cliente)]].forEach(([k, v]) => dl.append(el("dt", null, k), el("dd", null, v)));
+    s.append(dl); info.append(s);
+    const ch = el("div"); ch.append(el("h4", null, "Cadena"));
+    const cad = el("div", "cad"); [["Propietario"], [sinF(ED.proyecto.mandante)], [sinF(ED.proyecto.constructora)], [sinF(c.sub?.nombre || "Contratista")]].forEach(([n], i) => { if (i) cad.append("→"); cad.append(el("span", null, n)); }); ch.append(cad); info.append(ch);
+  }
+  const val = c.partida ? PV.valorizar(c.partida, 1) : null;
+  const s2 = el("div"); s2.append(el("h4", null, "Visita y cobro")); const dl2 = el("dl");
+  [["Contratista", sinF(c.sub?.nombre || "-")], ["Horario elegido", c.horario || "-"], ["Recupero", val ? `${val.pu_uf} UF por ${val.unidad === "un" ? "unidad" : val.unidad} (se ajusta con lo que informe el técnico)` : "-"], ...(c.nota ? [["Nota del cliente", String(c.nota)]] : []), ...(c.dias_solucion ? [["Días de solución", String(c.dias_solucion)]] : [])].forEach(([k, v]) => dl2.append(el("dt", null, k), el("dd", null, v)));
+  s2.append(dl2); info.append(s2);
+  if (c.estado === "por_aprobar") {
+    const a = el("div", "acc"); const ok = el("button", "b3d", "Aprobar y enviar orden"); const no = el("button", "b3d sec", "Pedir revisión");
+    ok.onclick = () => { c.estado = "en_curso"; c.chat.push(["a", `¡Confirmado! ✅ ${sinF(c.sub?.nombre || "El técnico")} irá el ${c.horario}.`]); toast(`Orden enviada a ${sinF(c.sub?.nombre)}. Le avisé a ${c.propietario.split(" ")[0]} por WhatsApp.`); todo(); abrir(c); };
+    no.onclick = () => { toast("Dejé el caso marcado para revisión. Le dije al cliente que lo llaman hoy."); no.disabled = ok.disabled = true; };
+    a.append(ok, no); info.append(a);
+  }
+  $("velo").classList.add("open"); $("drawer").classList.add("open"); wa.scrollTop = wa.scrollHeight;
+}
+function cerrar() { $("velo").classList.remove("open"); $("drawer").classList.remove("open"); }
+$("velo").onclick = cerrar; document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+let tt; function toast(m) { $("toastT").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 3200); }
+function todo() { seg(); kpis(); lista(); lado(); contratistas(); }
+todo();
+</script>
+<script>
+__ANIM__
+</script>
+</body></html>
