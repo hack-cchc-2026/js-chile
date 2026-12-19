@@ -18,7 +18,7 @@ const fecha = z
 	.describe("Fecha AAAA-MM-DD. Si se omite, se usa la fecha de la demo.");
 
 function createServer() {
-	const server = new McpServer({ name: "JS Chile · Postventa", version: "1.0.0" });
+	const server = new McpServer({ name: "Toki · Postventa", version: "1.0.0" });
 
 	// En el gateway cada tool aparece con el prefijo `postventa_`.
 	server.registerTool(

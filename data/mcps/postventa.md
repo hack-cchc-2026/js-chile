@@ -13,7 +13,7 @@ owner: equipo
 code: mcps/postventa/
 ---
 
-Servidor de dominio detrás del [JS Chile MCP Gateway](/mcps/gateway.md). No tiene URL pública. Usa la ficha digital del [Edificio Mirador Los Aromos](/knowledge/postventa/edificio-mirador-los-aromos.md), generada por `scripts/postventa/generar_edificio.py` desde los planos DXF, el presupuesto, la carta Gantt y la evaluación de la CChC, más datos simulados.
+Servidor de dominio detrás del [Toki MCP](/mcps/gateway.md). No tiene URL pública. Usa la ficha digital del [Edificio Mirador Los Aromos](/knowledge/postventa/edificio-mirador-los-aromos.md), generada por `scripts/postventa/generar_edificio.py` desde los planos DXF, el presupuesto, la carta Gantt y la evaluación de la CChC, más datos simulados.
 
 # Cuándo usarlo
 

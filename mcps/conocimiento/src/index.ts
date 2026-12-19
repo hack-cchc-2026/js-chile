@@ -9,7 +9,7 @@ const searchKb = createIndex(kb.chunks as KbChunk[]);
 
 function createServer() {
 	const server = new McpServer({
-		name: "JS Chile · Conocimiento",
+		name: "Toki · Conocimiento",
 		version: "1.0.0",
 	});
 

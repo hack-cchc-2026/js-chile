@@ -1,10 +1,10 @@
-# mcps/conocimiento · Worker de dominio "Conocimiento"
+# mcps/conocimiento · Toki · Conocimiento
 
 Worker MCP de JS Chile que busca en la base de conocimiento del agente TopKey : documentos del dominio (como el manual del propietario del Edificio Mirador Los Aromos), APIs y MCPs disponibles.
 
 - **Tool**: `buscar`. A través del gateway se ve como `conocimiento_buscar`.
 - **Datos**: `src/kb.generated.json`, que genera `backend/build.mjs` a partir de `data/knowledge/`. No se edita a mano: se cambia `data/` y se regenera.
-- **Acceso**: solo por Service Binding desde el gateway (`mcps/gateway`). No tiene URL pública (`workers_dev: false`).
+- **Acceso**: solo por Service Binding desde el MCP Toki (gateway, `mcps/gateway`). No tiene URL pública (`workers_dev: false`).
 
 ## Desarrollo
 

@@ -12,7 +12,7 @@ owner: equipo
 code: mcps/conocimiento/
 ---
 
-Servidor de dominio detrás del [JS Chile MCP Gateway](/mcps/gateway.md). No tiene URL pública: solo lo llama el gateway por Service Binding. Los clientes se conectan al gateway.
+Servidor de dominio detrás del [Toki MCP](/mcps/gateway.md). No tiene URL pública: solo lo llama el gateway por Service Binding. Los clientes se conectan al gateway.
 
 # Cuándo usarlo
 

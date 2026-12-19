@@ -12,7 +12,7 @@ okf_version: "0.2"
 
 # MCPs
 
-* [JS Chile MCP Gateway](/mcps/gateway.md) - Punto de entrada único: login GitHub y tools de todos los MCP de dominio.
+* [Toki MCP](/mcps/gateway.md) - Punto de entrada único: login GitHub y tools de todos los MCP de dominio.
 * [MCP Conocimiento](/mcps/conocimiento.md) - Servidor de dominio que busca en la base de conocimiento.
 * [MCP Postventa](/mcps/postventa.md) - Ficha digital del edificio y tools de postventa: cliente, cobertura legal, responsable, agenda, valorización y calidad.
 

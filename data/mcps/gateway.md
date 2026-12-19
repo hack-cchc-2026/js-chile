@@ -1,6 +1,6 @@
 ---
 type: MCP Server
-title: JS Chile MCP Gateway
+title: Toki MCP
 description: Punto de entrada único que hace login con GitHub y junta las tools de todos los MCP de dominio del equipo.
 resource: https://js-chile-mcp.samuel-angulo.workers.dev/mcp
 tags: [mcp, gateway, cloudflare]

@@ -15,7 +15,7 @@ Equipo JS Chile · Hack 2026 CChC · Track 03 "Agentes para la cadena de valor".
 
 `compartido/` tiene lo que usan varias piezas: la librería [Motion](https://motion.dev) (MIT) incrustada, los planos por tipología sacados del DXF ARQ-01 (`planos.json`), la foto de ejemplo, el logo y a Toki.
 
-Las cuatro piezas se ejecutan como **artifacts de Claude** (el chat usa el plan de Claude del usuario y el conector MCP del equipo). Abiertas fuera de Claude se ven, pero el chat avisa que necesita Claude para responder.
+Las cuatro piezas se ejecutan como **artifacts de Claude** (el chat usa el plan de Claude del usuario y el conector del MCP Toki). Abiertas fuera de Claude se ven, pero el chat avisa que necesita Claude para responder.
 
 ## Cómo funcionan los agentes
 
@@ -37,7 +37,7 @@ Inmobiliaria (correo al encargado y gerente) ── aprueba en 1 clic ──► 
 ```
 
 - **El razonamiento es Claude real**: cada turno es una llamada a Claude con las herramientas de arriba; Claude decide qué herramienta usar.
-- **Los datos vienen del MCP del repo**: las herramientas `postventa_*` se piden al gateway `js-chile-mcp` (Worker de dominio `mcps/postventa`). Si el conector no está disponible, el chat usa una copia local del mismo motor (`mcps/postventa/src/postventa.ts`, incrustado en el build) con los mismos datos.
+- **Los datos vienen del MCP del repo**: las herramientas `postventa_*` se piden al **MCP Toki** (gateway `js-chile-mcp`, dominio `mcps/postventa`). Si el conector no está disponible, el chat usa una copia local del mismo motor (`mcps/postventa/src/postventa.ts`, incrustado en el build) con los mismos datos.
 - **La consola de agentes** muestra en vivo qué agente toma el caso, cada llamada real (`callTool «Samuel-angulo MCP» → postventa_…` o `copia local`), su latencia y su entrada/salida, el tiempo de respuesta de Claude y el estado del caso. Arriba indica **MCP en vivo** o **copia local**.
 - **Principio de diseño**: los agentes no le agregan trabajo al equipo de postventa; la inmobiliaria solo aprueba.
 

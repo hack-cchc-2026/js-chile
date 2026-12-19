@@ -30,15 +30,15 @@ Principio de diseño: **los agentes no le agregan trabajo al equipo de postventa
 |---|---|---|
 | **Demo principal**: chat de WhatsApp con consola de agentes y demo automática, panel de la inmobiliaria, onboarding y mapa de punta a punta | [`demo/topkey/`](demo/topkey/README.md) | Se ejecuta como artifact dentro de Claude (usa el plan del usuario y el conector MCP del equipo). Las versiones listas están en `demo/topkey/dist/`. |
 | Versión app web (Next.js + Tailwind) | [`demo/whatsapp/`](demo/whatsapp/README.md) | `npm install && npm run dev` con `ANTHROPIC_API_KEY` en `.env.local` (o `ant auth login`). |
-| Las tools del agente desde cualquier cliente MCP | Gateway `https://js-chile-mcp.samuel-angulo.workers.dev/mcp` | Login con GitHub; solo miembros con push en este repo. |
+| Las tools del agente desde cualquier cliente MCP | **MCP Toki** (gateway) en `https://js-chile-mcp.samuel-angulo.workers.dev/mcp` | Login con GitHub; solo miembros con push en este repo. |
 
 **Camino feliz** (el mismo en las dos demos): Francisca Rodríguez, depto 804, escribe "me gotea el agua bajo el lavaplatos" → manda foto → TopKey le muestra el plano de su cocina y ella elige el elemento → garantía de instalaciones vigente hasta 26-09-2033, repara Sanitarias del Sur → elige horario → la inmobiliaria aprueba desde el correo → el técnico cierra la visita → Francisca evalúa → informe de cierre con recupero → aviso de mantención y ficha "Mi depto al día".
 
 ### Qué pasa por el MCP y qué no
 
-- **Demo principal (`demo/topkey`)**: cada respuesta es Claude real. Las tools de datos (`postventa_*`, `conocimiento_buscar`) se piden al gateway MCP por el conector del equipo; si el conector no está disponible, usa una copia local del mismo motor. La consola de agentes muestra en cada llamada si fue **MCP en vivo** o **copia local**.
-- **App Next.js (`demo/whatsapp`)**: llama a la API de Claude desde su servidor y ejecuta la lógica de postventa del repo directamente (copiada de `mcps/postventa` al arrancar). **No pasa por el gateway.**
-- **Gateway MCP**: expone las mismas tools a Claude, ChatGPT, Codex o Cursor.
+- **Demo principal (`demo/topkey`)**: cada respuesta es Claude real. Las tools de datos (`postventa_*`, `conocimiento_buscar`) se piden al **MCP Toki** (el gateway) por el conector del equipo; si el conector no está disponible, usa una copia local del mismo motor. La consola de agentes muestra en cada llamada si fue **MCP en vivo** o **copia local**.
+- **App Next.js (`demo/whatsapp`)**: llama a la API de Claude desde su servidor y ejecuta la lógica de postventa del repo directamente (copiada de `mcps/postventa` al arrancar). **No pasa por el MCP Toki.**
+- **MCP Toki** (gateway): expone las mismas tools a Claude, ChatGPT, Codex o Cursor.
 
 ## Las piezas
 
@@ -49,7 +49,7 @@ Principio de diseño: **los agentes no le agregan trabajo al equipo de postventa
    Agente TopKey (Claude, claude-opus-5-5) · orquestador por estados
             │ tools MCP
             ▼
-   GATEWAY  mcps/gateway  (Worker js-chile-mcp, login GitHub, Service Bindings)
+   MCP TOKI  mcps/gateway  (gateway; Worker js-chile-mcp, login GitHub, Service Bindings)
         ├── mcps/postventa     9 tools de solo lectura: vivienda, ficha, cobertura,
         │                      responsable, horarios, preparar caso, valorizar, patrones, proyecto
         └── mcps/conocimiento  búsqueda en la base de conocimiento (manual del propietario)
@@ -61,14 +61,13 @@ Principio de diseño: **los agentes no le agregan trabajo al equipo de postventa
 
 | Carpeta | Qué es |
 |---|---|
-| `mcps/gateway/` | Worker gateway: OAuth con GitHub, junta las tools de cada dominio con prefijo y las reenvía por Service Binding. |
-| `mcps/postventa/` | Worker de dominio con el motor de garantía (`src/postventa.ts`) y sus tests (`test/postventa.test.ts`: vencimientos, constructora vs. inmobiliaria, ventanas "a validar"). Sin URL pública. |
-| `mcps/conocimiento/` | Worker de dominio con la búsqueda en la base de conocimiento. |
+| `mcps/gateway/` | **MCP Toki**, el gateway: OAuth con GitHub, junta las tools de cada dominio con prefijo y las reenvía por Service Binding. |
+| `mcps/postventa/` | Dominio "Toki · Postventa": Worker con el motor de garantía (`src/postventa.ts`) y sus tests (`test/postventa.test.ts`: vencimientos, constructora vs. inmobiliaria, ventanas "a validar"). Sin URL pública. |
+| `mcps/conocimiento/` | Dominio "Toki · Conocimiento": Worker con la búsqueda en la base de conocimiento. |
 | `data/` | Fuente de verdad del contexto del agente (formato OKF v0.2): `agent/instructions.md`, `mcps/`, `knowledge/postventa/`. |
 | `backend/` | Genera la KB de `mcps/conocimiento` desde `data/`. |
 | `scripts/postventa/` | `generar_edificio.py` arma la ficha del edificio desde el paquete de la CChC. |
 | `demo/` | Las demos (ver arriba). |
-| `.github/workflows/deploy.yml` | En cada push a `main`: chequeo OKF, tests, type-check y deploy (primero dominios, después gateway). |
 
 **Modelo**: Claude Opus 5.5 (`claude-opus-5-5`) en la app Next.js; en la demo principal, el modelo del plan de Claude del usuario.
 
@@ -84,11 +83,11 @@ Principio de diseño: **los agentes no le agregan trabajo al equipo de postventa
 
 | Funciona | Pendiente |
 |---|---|
-| Gateway MCP desplegado con login GitHub y tools de postventa y conocimiento | Worker de canales: webhook de WhatsApp, correo real a la inmobiliaria, D1 para casos y R2 para fotos |
+| MCP Toki desplegado con login GitHub y tools de postventa y conocimiento | Worker de canales: webhook de WhatsApp, correo real a la inmobiliaria, D1 para casos y R2 para fotos |
 | Motor de garantía con tests | Rol de administrador del edificio (áreas comunes) |
 | Demo completa del caso (chat, consola de agentes, correo, informe, mantenciones) | Que el panel lea los casos creados en el chat |
 | Panel, onboarding y mapa de la inmobiliaria | Pasar `data/agent/instructions.md` al campo `instructions` del gateway |
-| CI/CD a Cloudflare | Envío real de mensajes (hoy nada sale a WhatsApp ni a correos) |
+|  | Envío real de mensajes (hoy nada sale a WhatsApp ni a correos) |
 
 ## Qué es propio y qué viene de terceros
 

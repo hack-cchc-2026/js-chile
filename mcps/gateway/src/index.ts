@@ -8,7 +8,7 @@ import { DOMINIOS, listTools, prefixName, rpc } from "./upstream";
 // Gateway MCP: junta las tools de cada Worker de dominio (Service Bindings) con prefijo `{server_id}_`
 // y reenvía cada llamada al dominio que corresponde.
 async function createServer() {
-	const server = new McpServer({ name: "JS Chile MCP Gateway", version: "2.0.0" });
+	const server = new McpServer({ name: "Toki MCP", version: "2.0.0" });
 
 	for (const [serverId, bindingName] of Object.entries(DOMINIOS)) {
 		const binding = env[bindingName] as Fetcher;
