@@ -23,6 +23,7 @@ Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al gateway. El gat
 | Server ID | Servidor | Tools |
 |---|---|---|
 | `conocimiento` | [MCP Conocimiento](/mcps/conocimiento.md) | `conocimiento_buscar` |
+| `postventa` | [MCP Postventa](/mcps/postventa.md) | `postventa_buscar_vivienda`, `postventa_ficha_depto`, `postventa_consultar_cobertura`, `postventa_buscar_responsable`, `postventa_valorizar_reparacion`, `postventa_horarios_disponibles`, `postventa_patrones_calidad`, `postventa_preparar_caso`, `postventa_proyecto` |
 
 # Examples
 

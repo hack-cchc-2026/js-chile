@@ -63,8 +63,9 @@ Un **Worker gateway** (`mcps/gateway`, desplegado como `js-chile-mcp`) es el ún
 
 **Pendiente** (actualizar esta lista al avanzar):
 - Probar el login y una llamada a tool por el gateway.
-- Tools de dominio.
-- Instrucciones del agente (`data/agent/`) en el campo `instructions` del gateway.
+- Tools de dominio: `postventa` listo (solo lectura). Falta el Worker de canales (webhook de WhatsApp, correo a la inmobiliaria, D1 para casos y R2 para fotos).
+- Deploy de `mcps/postventa` y del gateway con el binding `POSTVENTA`.
+- Pasar las instrucciones del agente (`data/agent/instructions.md`, ya escritas para postventa) al campo `instructions` del gateway.
 - Política por tool, y pasar la identidad del usuario a los dominios si hace falta.
 
 ## Gateway (`mcps/gateway/`)
@@ -85,6 +86,15 @@ Un **Worker gateway** (`mcps/gateway`, desplegado como `js-chile-mcp`) es el ún
 - **Worker:** `js-chile-conocimiento`. No tiene URL pública (`workers_dev: false`); solo lo llama el gateway.
 - **Tool:** `buscar`, que en el gateway aparece como `conocimiento_buscar`.
 - **Comandos:** `cd mcps/conocimiento && npm run type-check` · `npm test` · `npm run deploy` (regenera la KB antes de subir).
+
+## MCP de dominio: postventa (`mcps/postventa/`)
+
+- **Worker:** `js-chile-postventa`. No tiene URL pública; solo lo llama el gateway (binding `POSTVENTA`).
+- **Tools** (en el gateway con prefijo `postventa_`): `proyecto`, `buscar_vivienda`, `ficha_depto`, `consultar_cobertura`, `buscar_responsable`, `valorizar_reparacion`, `horarios_disponibles`, `patrones_calidad`, `preparar_caso`. Todas son de solo lectura; `preparar_caso` arma borradores y no envía nada.
+- **Datos:** `src/edificio.generated.json` es la ficha digital del Edificio Mirador Los Aromos (paquete ficticio de la CChC + datos simulados). Se regenera con `pip install ezdxf openpyxl && python scripts/postventa/generar_edificio.py <carpeta A_Edificio_Mirador_Los_Aromos_14p>`.
+- **Lógica:** `src/postventa.ts` (funciones puras, garantía legal del art. 18 LGUC). Las tools están en `src/index.ts`.
+- **Comandos:** `cd mcps/postventa && npm run type-check` · `npm test` · `npm run deploy`.
+- **Orden de deploy:** primero `mcps/postventa`, después el gateway (que ya tiene el binding). Si se despliega el gateway antes, falla porque el servicio `js-chile-postventa` no existe.
 
 ## Backend y KB (`backend/`)
 

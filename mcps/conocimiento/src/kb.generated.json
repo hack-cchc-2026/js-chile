@@ -49,6 +49,421 @@
 			"stale_after": "2026-12-21T00:00:00Z"
 		},
 		{
+			"id": "knowledge/postventa/edificio-mirador-los-aromos#0",
+			"concept": "knowledge/postventa/edificio-mirador-los-aromos",
+			"type": "Reference",
+			"title": "Edificio Mirador Los Aromos (proyecto de la demo)",
+			"description": "Qué datos del paquete de la CChC usa el agente de postventa, qué se simuló y hallazgos que afectan el recupero.",
+			"section": "El proyecto",
+			"text": "Edificio habitacional en Ñuñoa de 14 pisos y 2 subterráneos, 108 deptos (26 de 1D1B, 56 de 2D2B y 26 de 3D2B), 8 por piso en la planta tipo (X01 a X08). Mandante Inmobiliaria Aromos SpA, constructora Constructora Cordillera Ltda., arquitectura Oficina RQ Arquitectos, cálculo Ingeniería Estructural Andes. Recepción final programada el 26-09-2028. Todo es ficticio.[^cchc]",
+			"tags": [
+				"postventa",
+				"proyecto",
+				"datos",
+				"cchc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cchc",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/",
+					"title": "Hack 2026 CChC – Documentación tipo de proyectos (ficticia)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/edificio-mirador-los-aromos#1",
+			"concept": "knowledge/postventa/edificio-mirador-los-aromos",
+			"type": "Reference",
+			"title": "Edificio Mirador Los Aromos (proyecto de la demo)",
+			"description": "Qué datos del paquete de la CChC usa el agente de postventa, qué se simuló y hallazgos que afectan el recupero.",
+			"section": "De dónde sale la ficha digital",
+			"text": "- **Planos DXF:** códigos de depto, tipología y recintos con m² (ARQ-01); artefactos, agua, alcantarillado y shaft (SAN-01); tableros y circuitos (ELE-01/02); tipos de muro y la prohibición de perforar sin el calculista (EST-01).\n- **Presupuesto:** 71 partidas con precio unitario; la categoría legal se deriva del capítulo.\n- **Carta Gantt:** fecha de término de pinturas y ventanas en cada piso, con su holgura.\n- **Evaluación inmobiliaria:** escrituración 40/30/20/10% en los 4 meses después de la recepción, retención y provisión de postventa.\n\nLo genera `scripts/postventa/generar_edificio.py`.",
+			"tags": [
+				"postventa",
+				"proyecto",
+				"datos",
+				"cchc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cchc",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/",
+					"title": "Hack 2026 CChC – Documentación tipo de proyectos (ficticia)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/edificio-mirador-los-aromos#2",
+			"concept": "knowledge/postventa/edificio-mirador-los-aromos",
+			"type": "Reference",
+			"title": "Edificio Mirador Los Aromos (proyecto de la demo)",
+			"description": "Qué datos del paquete de la CChC usa el agente de postventa, qué se simuló y hallazgos que afectan el recupero.",
+			"section": "Qué se simuló",
+			"text": "El paquete no trae personas ni operación de postventa. Se simuló, de forma determinista:\n\n- Propietarios (nombres marcados como ficticios) y teléfonos `+569000` + número de depto.\n- Fecha de escritura e inscripción en el Conservador por depto, según el calendario de escrituración.\n- 11 subcontratos asignados a las partidas.\n- 60 casos previos, con un patrón a propósito: más fallas de ventanas en la fachada norte de los pisos 10 a 14.\n- Que el piso 1 tiene los deptos X05 a X08.\n- La fecha \"hoy\" de la demo (tool `postventa_proyecto`).",
+			"tags": [
+				"postventa",
+				"proyecto",
+				"datos",
+				"cchc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cchc",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/",
+					"title": "Hack 2026 CChC – Documentación tipo de proyectos (ficticia)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/edificio-mirador-los-aromos#3",
+			"concept": "knowledge/postventa/edificio-mirador-los-aromos",
+			"type": "Reference",
+			"title": "Edificio Mirador Los Aromos (proyecto de la demo)",
+			"description": "Qué datos del paquete de la CChC usa el agente de postventa, qué se simuló y hallazgos que afectan el recupero.",
+			"section": "Hallazgos para postventa",
+			"text": "- **La retención de 5% se libera en la recepción municipal**: en postventa ya no hay retención de la que descontar. El recupero debe salir de una boleta de garantía, de otro contrato vigente con el subcontrato o de un cobro directo.\n- **El contrato incluye 12 meses de postventa de la constructora** (ítem 7.6, 1.100 UF).\n- **La provisión de postventa de la inmobiliaria es 0,5% de las ventas**, unas 2.914 UF.\n\nVer también: [Garantía legal](/knowledge/postventa/garantia-legal.md) y [MCP Postventa](/mcps/postventa.md).\n\n[^cchc]: Hack 2026 CChC – Documentación tipo de proyectos (ficticia)",
+			"tags": [
+				"postventa",
+				"proyecto",
+				"datos",
+				"cchc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cchc",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/",
+					"title": "Hack 2026 CChC – Documentación tipo de proyectos (ficticia)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/garantia-legal#0",
+			"concept": "knowledge/postventa/garantia-legal",
+			"type": "Reference",
+			"title": "Garantía legal de la vivienda nueva en Chile",
+			"description": "Quién responde por las fallas de construcción frente al comprador, contra quién se repite y en qué plazos.",
+			"section": "Quién responde ante el comprador",
+			"text": "El **propietario primer vendedor** (la inmobiliaria) responde por todos los daños y perjuicios que provengan de fallas o defectos de la construcción, durante su ejecución o después de terminada (art. 18 LGUC, modificado por la Ley 20.016).[^cde]\n\nLa inmobiliaria puede **repetir** contra los responsables: los constructores por fallas de ejecución y los proyectistas por errores de su especialidad (arquitecto, calculista). Las personas jurídicas responden solidariamente con el profesional que actúa por ellas. La escritura debe incluir la lista de proyectistas y constructores.[^cde]",
+			"tags": [
+				"postventa",
+				"garantia",
+				"ley",
+				"lguc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cde",
+					"resource": "https://www.cde.cl/estudiosybiblioteca/wp-content/uploads/sites/15/2023/03/Rev-23_6-responsabilidades-establecidas-en-la-ley-general-de-urbanismo-y-construcciones.pdf",
+					"title": "CDE: responsabilidades en la Ley General de Urbanismo y Construcciones"
+				},
+				{
+					"id": "minvu",
+					"resource": "https://www.minvu.gob.cl/preguntas-frecuentes/calidad-de-la-construccion/cual-es-el-periodo-de-garantia-de-una-vivienda/",
+					"title": "Minvu: período de garantía de una vivienda"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/garantia-legal#1",
+			"concept": "knowledge/postventa/garantia-legal",
+			"type": "Reference",
+			"title": "Garantía legal de la vivienda nueva en Chile",
+			"description": "Quién responde por las fallas de construcción frente al comprador, contra quién se repite y en qué plazos.",
+			"section": "Plazos",
+			"text": "| Falla que afecta a… | Plazo | Desde |\n|---|---|---|\n| Estructura soportante | 10 años | Recepción definitiva de la Dirección de Obras Municipales |\n| Elementos constructivos o instalaciones (y fallas no comprendidas en los otros dos) | 5 años | Recepción definitiva municipal |\n| Terminaciones o acabados (pintura, estucos, cerrajería…) | 3 años | Inscripción del inmueble a nombre del comprador en el Conservador de Bienes Raíces |\n\nEl plazo de terminaciones **no** cuenta desde la recepción final, aunque algunas guías lo simplifiquen así.[^cde][^minvu]",
+			"tags": [
+				"postventa",
+				"garantia",
+				"ley",
+				"lguc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cde",
+					"resource": "https://www.cde.cl/estudiosybiblioteca/wp-content/uploads/sites/15/2023/03/Rev-23_6-responsabilidades-establecidas-en-la-ley-general-de-urbanismo-y-construcciones.pdf",
+					"title": "CDE: responsabilidades en la Ley General de Urbanismo y Construcciones"
+				},
+				{
+					"id": "minvu",
+					"resource": "https://www.minvu.gob.cl/preguntas-frecuentes/calidad-de-la-construccion/cual-es-el-periodo-de-garantia-de-una-vivienda/",
+					"title": "Minvu: período de garantía de una vivienda"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/garantia-legal#2",
+			"concept": "knowledge/postventa/garantia-legal",
+			"type": "Reference",
+			"title": "Garantía legal de la vivienda nueva en Chile",
+			"description": "Quién responde por las fallas de construcción frente al comprador, contra quién se repite y en qué plazos.",
+			"section": "Cómo lo aplica el agente",
+			"text": "- Clasifica cada partida del presupuesto: obra gruesa → estructura; capítulos de instalaciones → instalaciones; ventanas, impermeabilización, aislación y terrazas → elementos constructivos (supuesto a validar); resto de terminaciones → terminaciones.\n- La falla por uso o falta de mantención no está cubierta aunque el plazo esté vigente: ver el [Manual del propietario](/knowledge/postventa/manual-propietario.md).\n- El contrato de construcción puede obligar a la constructora a una postventa propia (en el Edificio Mirador Los Aromos, 12 meses desde la recepción). Durante ese período ejecuta la constructora; después ejecuta la inmobiliaria y repite.\n- El cálculo lo hace la tool `postventa_consultar_cobertura` del [MCP Postventa](/mcps/postventa.md).\n\n[^cde]: CDE: responsabilidades en la Ley General de Urbanismo y Construcciones\n[^minvu]: Minvu: período de garantía de una vivienda",
+			"tags": [
+				"postventa",
+				"garantia",
+				"ley",
+				"lguc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cde",
+					"resource": "https://www.cde.cl/estudiosybiblioteca/wp-content/uploads/sites/15/2023/03/Rev-23_6-responsabilidades-establecidas-en-la-ley-general-de-urbanismo-y-construcciones.pdf",
+					"title": "CDE: responsabilidades en la Ley General de Urbanismo y Construcciones"
+				},
+				{
+					"id": "minvu",
+					"resource": "https://www.minvu.gob.cl/preguntas-frecuentes/calidad-de-la-construccion/cual-es-el-periodo-de-garantia-de-una-vivienda/",
+					"title": "Minvu: período de garantía de una vivienda"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#0",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Manual del propietario – Edificio Mirador Los Aromos",
+			"text": "Redactado por el equipo a partir de las especificaciones de la memoria del proyecto (ficticio).[^memorias] No reemplaza un manual real.",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#1",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Condensación en ventanas",
+			"text": "Las ventanas son de PVC con termopanel (DVH 4-12-4). Si en invierno aparecen gotas **por dentro** del vidrio, sobre todo en la mañana, es condensación por la humedad del aire interior: **no es falla**. Recomendaciones: ventilar 10 minutos cada mañana, no secar ropa dentro, usar el extractor del baño al ducharse y secar los rieles para que no se manche el marco. Si el agua entra **desde afuera** o solo aparece con lluvia, puede ser el sello perimetral: eso sí se revisa (partida 4.10).",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#2",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Humedad y pintura en baños",
+			"text": "Los baños tienen cielo de yeso-cartón resistente a la humedad y extracción forzada. Pintura soplada o manchas en el cielo después de ducharse suelen ser falta de ventilación: dejar el extractor funcionando 15 minutos después de la ducha. Si la mancha aparece sin uso del baño o crece, puede ser una filtración de la red sanitaria (shaft junto a los baños) y se revisa.",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#3",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Fisuras en tabiques",
+			"text": "Los tabiques interiores son de perfiles metálicos con yeso-cartón. Fisuras finas y rectas en las uniones de placas son normales durante el primer año por el asentamiento del edificio y se reparan en la mantención de terminaciones. Una grieta en un muro de hormigón (muros perimetrales, divisorios entre deptos, pasillo o núcleo) se informa siempre: la revisa un técnico.",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#4",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Perforar muros",
+			"text": "No se permiten pasadas ni perforaciones grandes en los muros de hormigón sin aprobación del calculista (nota del plano de estructura). Para colgar cuadros o muebles livianos se usan tarugos adecuados; en tabiques, tarugos para yeso-cartón. Antes de perforar cerca de la cocina, los baños o la logia, revisar que no pasen cañerías.",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#5",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Calefont",
+			"text": "Calefont ionizado de tiro forzado de 11 L/min en la logia. Si se apaga al abrir dos llaves de agua caliente a la vez, puede ser que se pida más caudal del que entrega: probar con una llave. Si no enciende, revisar que esté enchufado y que la llave de gas esté abierta. Nunca tapar la ventilación de la logia. Si hay olor a gas: cerrar la llave de gas, ventilar, no encender interruptores y llamar a emergencias.",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#6",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Tablero eléctrico",
+			"text": "Cada depto tiene un tablero con 6 circuitos (alumbrado, enchufes de estar y dormitorios, cocina, baños y logia, encimera de inducción, reserva), con protección diferencial de 30 mA. Si salta un diferencial: desenchufar lo último que se conectó y subirlo. Si salta de nuevo sin nada conectado, informarlo.",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#7",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Agua: llaves de paso",
+			"text": "Hay llave de paso general en el shaft (con medidor remarcador) y llaves bajo el lavaplatos y en cada baño. Ante una filtración, cerrar la llave del sector y avisar.",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "knowledge/postventa/manual-propietario#8",
+			"concept": "knowledge/postventa/manual-propietario",
+			"type": "Playbook",
+			"title": "Manual del propietario – Edificio Mirador Los Aromos",
+			"description": "Uso y mantención de la vivienda; ayuda a distinguir una falla cubierta de un tema de uso que se resuelve sin visita.",
+			"section": "Pisos",
+			"text": "Los recintos secos tienen piso fotolaminado sobre manto acústico: no mojarlo, limpiar con paño húmedo bien estrujado y usar fieltro en las patas de los muebles. Si se levanta junto a la terraza después de lluvia, puede ser la impermeabilización de la terraza y se revisa.\n\n[^memorias]: Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)",
+			"tags": [
+				"postventa",
+				"manual",
+				"mantencion",
+				"uso"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "memorias",
+					"resource": "Hack2026_CChC_Documentacion_Tipo/A_Edificio_Mirador_Los_Aromos_14p/04_Ficha_y_Memorias_A_Edificio_Mirador_Los_Aromos.pdf",
+					"title": "Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
 			"id": "mcps/conocimiento#0",
 			"concept": "mcps/conocimiento",
 			"type": "MCP Server",
@@ -127,7 +542,7 @@
 			"title": "JS Chile MCP Gateway",
 			"description": "Punto de entrada único que hace login con GitHub y junta las tools de todos los MCP de dominio del equipo.",
 			"section": "Servidores de dominio",
-			"text": "| Server ID | Servidor | Tools |\n|---|---|---|\n| `conocimiento` | [MCP Conocimiento](/mcps/conocimiento.md) | `conocimiento_buscar` |",
+			"text": "| Server ID | Servidor | Tools |\n|---|---|---|\n| `conocimiento` | [MCP Conocimiento](/mcps/conocimiento.md) | `conocimiento_buscar` |\n| `postventa` | [MCP Postventa](/mcps/postventa.md) | `postventa_buscar_vivienda`, `postventa_ficha_depto`, `postventa_consultar_cobertura`, `postventa_buscar_responsable`, `postventa_valorizar_reparacion`, `postventa_horarios_disponibles`, `postventa_patrones_calidad`, `postventa_preparar_caso`, `postventa_proyecto` |",
 			"tags": [
 				"mcp",
 				"gateway",
@@ -154,6 +569,78 @@
 			"resource": "https://js-chile-mcp.samuel-angulo.workers.dev/mcp",
 			"sources": [],
 			"status": "stable",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/postventa#0",
+			"concept": "mcps/postventa",
+			"type": "MCP Server",
+			"title": "MCP Postventa",
+			"description": "Servidor MCP de dominio con la ficha digital del edificio y las tools de postventa (cliente, cobertura legal, responsable, agenda, valorización, calidad).",
+			"section": "MCP Postventa",
+			"text": "Servidor de dominio detrás del [JS Chile MCP Gateway](/mcps/gateway.md). No tiene URL pública. Usa la ficha digital del [Edificio Mirador Los Aromos](/knowledge/postventa/edificio-mirador-los-aromos.md), generada por `scripts/postventa/generar_edificio.py` desde los planos DXF, el presupuesto, la carta Gantt y la evaluación de la CChC, más datos simulados.",
+			"tags": [
+				"mcp",
+				"postventa",
+				"garantia"
+			],
+			"resource": null,
+			"sources": [],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/postventa#1",
+			"concept": "mcps/postventa",
+			"type": "MCP Server",
+			"title": "MCP Postventa",
+			"description": "Servidor MCP de dominio con la ficha digital del edificio y las tools de postventa (cliente, cobertura legal, responsable, agenda, valorización, calidad).",
+			"section": "Cuándo usarlo",
+			"text": "- Atender un reclamo de postventa de un propietario.\n- Decidir si una falla está cubierta por la [garantía legal](/knowledge/postventa/garantia-legal.md) y quién la repara.\n- Valorizar y cobrar una reparación, o buscar patrones de calidad.",
+			"tags": [
+				"mcp",
+				"postventa",
+				"garantia"
+			],
+			"resource": null,
+			"sources": [],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/postventa#2",
+			"concept": "mcps/postventa",
+			"type": "MCP Server",
+			"title": "MCP Postventa",
+			"description": "Servidor MCP de dominio con la ficha digital del edificio y las tools de postventa (cliente, cobertura legal, responsable, agenda, valorización, calidad).",
+			"section": "Tools",
+			"text": "Todas son de solo lectura: ninguna envía mensajes ni guarda datos.\n\n| Tool (en el gateway) | Qué hace | Ejemplo |\n|---|---|---|\n| `postventa_proyecto` | Datos del proyecto y la fecha \"hoy\" de la demo | `postventa_proyecto()` |\n| `postventa_buscar_vivienda` | Cliente, vivienda, fechas y casos previos por teléfono o depto | `postventa_buscar_vivienda(telefono=\"+56900000804\")` |\n| `postventa_ficha_depto` | Recintos y elementos con partida y subcontrato | `postventa_ficha_depto(depto=\"804\", recinto=\"Cocina\")` |\n| `postventa_consultar_cobertura` | Plazo legal, desde cuándo corre, vence, vigente, quién ejecuta | `postventa_consultar_cobertura(depto=\"804\", partida=\"ventana\")` |\n| `postventa_buscar_responsable` | Subcontrato de la partida, historial y forma de recupero | `postventa_buscar_responsable(partida=\"calefont\")` |\n| `postventa_valorizar_reparacion` | Costo con el precio unitario del contrato | `postventa_valorizar_reparacion(partida=\"4.8\", cantidad=12)` |\n| `postventa_horarios_disponibles` | 3 bloques de visita del subcontrato | `postventa_horarios_disponibles(subcontrato=\"S08\")` |\n| `postventa_patrones_calidad` | Fallas por partida, subcontrato, fachada y altura | `postventa_patrones_calidad()` |\n| `postventa_preparar_caso` | Borrador del caso: correo a la inmobiliaria y WhatsApp al cliente | `postventa_preparar_caso(depto=\"804\", descripcion=\"Filtración bajo lavaplatos\", partida=\"5.1\")` |",
+			"tags": [
+				"mcp",
+				"postventa",
+				"garantia"
+			],
+			"resource": null,
+			"sources": [],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/postventa#3",
+			"concept": "mcps/postventa",
+			"type": "MCP Server",
+			"title": "MCP Postventa",
+			"description": "Servidor MCP de dominio con la ficha digital del edificio y las tools de postventa (cliente, cobertura legal, responsable, agenda, valorización, calidad).",
+			"section": "Notas",
+			"text": "- Los datos son estáticos (JSON en el Worker). Los casos nuevos, el envío por WhatsApp y el correo quedan para el Worker de canales (con D1 y R2).\n- Teléfonos de prueba: `+569000` + número de depto con 4 dígitos (depto 804 → `+56900000804`).\n- La clasificación de ventanas, impermeabilización, aislación y terrazas como \"elementos constructivos\" (5 años) es un supuesto a validar.",
+			"tags": [
+				"mcp",
+				"postventa",
+				"garantia"
+			],
+			"resource": null,
+			"sources": [],
+			"status": "draft",
 			"stale_after": null
 		}
 	]

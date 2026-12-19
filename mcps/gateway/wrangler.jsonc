@@ -16,7 +16,10 @@
 	},
 	"kv_namespaces": [{ "binding": "OAUTH_KV", "id": "03c04be7d67244e385ef69e4a742ef99" }],
 	// Un Service Binding por Worker de dominio (ver src/upstream.ts → DOMINIOS).
-	"services": [{ "binding": "CONOCIMIENTO", "service": "js-chile-conocimiento" }],
+	"services": [
+		{ "binding": "CONOCIMIENTO", "service": "js-chile-conocimiento" },
+		{ "binding": "POSTVENTA", "service": "js-chile-postventa" },
+	],
 	// Se cargan con: npx wrangler secret put <NOMBRE>
 	"secrets": {
 		"required": ["GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "COOKIE_ENCRYPTION_KEY"],

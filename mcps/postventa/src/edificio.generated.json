@@ -1,0 +1,5254 @@
+{
+ "_nota": "Generado por scripts/postventa/generar_edificio.py desde el paquete FICTICIO de la CChC. Propietarios, escrituras, subcontratos y casos son SIMULADOS.",
+ "proyecto": {
+  "id": "mirador-los-aromos",
+  "nombre": "Edificio Mirador Los Aromos",
+  "direccion": "Los Aromos 1450, Ñuñoa (ficticia)",
+  "mandante": "Inmobiliaria Aromos SpA (ficticia)",
+  "constructora": "Constructora Cordillera Ltda. (ficticia)",
+  "arquitectura": "Oficina RQ Arquitectos (ficticia)",
+  "calculo_estructural": "Ingeniería Estructural Andes (ficticia)",
+  "recepcion_final": "2028-09-26",
+  "postventa_constructora_meses": 12,
+  "retencion_contrato": "5%, se libera en la recepción municipal (no queda para postventa)",
+  "provision_postventa_uf": 2914,
+  "valor_uf_clp": 41000,
+  "fecha_demo": "2030-06-08"
+ },
+ "tipologias": {
+  "X01": {
+   "codigo": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "recintos": [
+    {
+     "nombre": "Baño 1",
+     "m2": 5.4,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Baño 2",
+     "m2": 5.1,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 10.2,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 17.1,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dorm. Principal",
+     "m2": 11.9,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 9.5,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 3",
+     "m2": 9.0,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  },
+  "X02": {
+   "codigo": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "recintos": [
+    {
+     "nombre": "Baño",
+     "m2": 4.7,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 6.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 2.1,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 12.4,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 10.1,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  },
+  "X03": {
+   "codigo": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "recintos": [
+    {
+     "nombre": "Baño",
+     "m2": 4.7,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 6.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 2.1,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 12.4,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 10.1,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  },
+  "X04": {
+   "codigo": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "recintos": [
+    {
+     "nombre": "Baño 1",
+     "m2": 5.4,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Baño 2",
+     "m2": 5.1,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 10.2,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 17.1,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dorm. Principal",
+     "m2": 11.9,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 9.5,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 3",
+     "m2": 9.0,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  },
+  "X05": {
+   "codigo": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "recintos": [
+    {
+     "nombre": "Baño 1",
+     "m2": 5.4,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Baño 2",
+     "m2": 5.1,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 7.2,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 17.9,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dorm. Principal",
+     "m2": 13.6,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 11.1,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  },
+  "X06": {
+   "codigo": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "recintos": [
+    {
+     "nombre": "Baño 1",
+     "m2": 5.4,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Baño 2",
+     "m2": 5.1,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 7.2,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 17.9,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dorm. Principal",
+     "m2": 13.6,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 11.1,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  },
+  "X07": {
+   "codigo": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "recintos": [
+    {
+     "nombre": "Baño 1",
+     "m2": 5.4,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Baño 2",
+     "m2": 5.1,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 7.2,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 17.9,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dorm. Principal",
+     "m2": 13.6,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 11.0,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  },
+  "X08": {
+   "codigo": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "recintos": [
+    {
+     "nombre": "Baño 1",
+     "m2": 5.4,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Baño 2",
+     "m2": 5.1,
+     "elementos": [
+      {
+       "elemento": "WC",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Lavamanos",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Ducha y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Agua fría/caliente PPR",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe PVC",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Cerámica muros h=2,0 m",
+       "partida": "4.7"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      },
+      {
+       "elemento": "Extractor forzado",
+       "partida": "6.6"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      }
+     ]
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.8,
+     "elementos": [
+      {
+       "elemento": "Lavaplatos y grifería",
+       "partida": "4.15"
+      },
+      {
+       "elemento": "Alimentación agua fría/caliente",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Desagüe y sifón",
+       "partida": "5.2"
+      },
+      {
+       "elemento": "Muebles base y mural, cubierta cuarzo",
+       "partida": "4.13"
+      },
+      {
+       "elemento": "Encimera de inducción (circuito C5)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Porcelanato piso",
+       "partida": "4.4"
+      },
+      {
+       "elemento": "Cielo yeso-cartón RH",
+       "partida": "4.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Acceso/Logia",
+     "m2": 7.2,
+     "elementos": [
+      {
+       "elemento": "Calefont ionizado 11 L",
+       "partida": "5.5"
+      },
+      {
+       "elemento": "Red de gas interior",
+       "partida": "5.4"
+      },
+      {
+       "elemento": "Conexión lavadora",
+       "partida": "5.1"
+      },
+      {
+       "elemento": "Tablero eléctrico TD (C1 a C6, diferencial 30 mA)",
+       "partida": "6.1"
+      },
+      {
+       "elemento": "Puerta de acceso",
+       "partida": "4.11"
+      },
+      {
+       "elemento": "Citófono IP",
+       "partida": "6.3"
+      }
+     ]
+    },
+    {
+     "nombre": "Estar-Comedor",
+     "m2": 17.8,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Terraza (impermeabilización y cerámica)",
+       "partida": "4.21"
+      },
+      {
+       "elemento": "Muro perimetral H.A. + aislación EPS 40 mm",
+       "partida": "4.20"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dorm. Principal",
+     "m2": 13.6,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 11.1,
+     "elementos": [
+      {
+       "elemento": "Ventana PVC termopanel DVH 4-12-4",
+       "partida": "4.10"
+      },
+      {
+       "elemento": "Piso fotolaminado",
+       "partida": "4.5"
+      },
+      {
+       "elemento": "Pintura muros",
+       "partida": "4.8"
+      },
+      {
+       "elemento": "Closet",
+       "partida": "4.14"
+      },
+      {
+       "elemento": "Puerta interior",
+       "partida": "4.12"
+      },
+      {
+       "elemento": "Tabique yeso-cartón",
+       "partida": "4.1"
+      },
+      {
+       "elemento": "Enchufes y alumbrado",
+       "partida": "6.1"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pisos": {
+  "1": {
+   "pinturas_fin": "2027-12-22",
+   "holgura_dias": 178,
+   "ventanas_fin": "2027-12-30"
+  },
+  "2": {
+   "pinturas_fin": "2028-01-04",
+   "holgura_dias": 169,
+   "ventanas_fin": "2028-01-12"
+  },
+  "3": {
+   "pinturas_fin": "2028-01-17",
+   "holgura_dias": 160,
+   "ventanas_fin": "2028-01-25"
+  },
+  "4": {
+   "pinturas_fin": "2028-01-28",
+   "holgura_dias": 151,
+   "ventanas_fin": "2028-02-07"
+  },
+  "5": {
+   "pinturas_fin": "2028-02-10",
+   "holgura_dias": 142,
+   "ventanas_fin": "2028-02-18"
+  },
+  "6": {
+   "pinturas_fin": "2028-02-23",
+   "holgura_dias": 133,
+   "ventanas_fin": "2028-03-02"
+  },
+  "7": {
+   "pinturas_fin": "2028-03-07",
+   "holgura_dias": 124,
+   "ventanas_fin": "2028-03-15"
+  },
+  "8": {
+   "pinturas_fin": "2028-03-20",
+   "holgura_dias": 115,
+   "ventanas_fin": "2028-03-28"
+  },
+  "9": {
+   "pinturas_fin": "2028-03-31",
+   "holgura_dias": 106,
+   "ventanas_fin": "2028-04-10"
+  },
+  "10": {
+   "pinturas_fin": "2028-04-13",
+   "holgura_dias": 97,
+   "ventanas_fin": "2028-04-24"
+  },
+  "11": {
+   "pinturas_fin": "2028-04-27",
+   "holgura_dias": 88,
+   "ventanas_fin": "2028-05-08"
+  },
+  "12": {
+   "pinturas_fin": "2028-05-12",
+   "holgura_dias": 78,
+   "ventanas_fin": "2028-05-22"
+  },
+  "13": {
+   "pinturas_fin": "2028-05-19",
+   "holgura_dias": 27,
+   "ventanas_fin": "2028-05-29"
+  },
+  "14": {
+   "pinturas_fin": "2028-05-26",
+   "holgura_dias": 22,
+   "ventanas_fin": "2028-06-05"
+  }
+ },
+ "unidades": [
+  {
+   "depto": "105",
+   "piso": 1,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Antonia Díaz (ficticio)",
+    "telefono": "+56900000105"
+   },
+   "escritura": "2028-10-17",
+   "inscripcion_cbr": "2028-11-18"
+  },
+  {
+   "depto": "106",
+   "piso": 1,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Hernández (ficticio)",
+    "telefono": "+56900000106"
+   },
+   "escritura": "2028-12-20",
+   "inscripcion_cbr": "2029-02-08"
+  },
+  {
+   "depto": "107",
+   "piso": 1,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Joaquín Valenzuela (ficticio)",
+    "telefono": "+56900000107"
+   },
+   "escritura": "2028-11-24",
+   "inscripcion_cbr": "2029-01-02"
+  },
+  {
+   "depto": "108",
+   "piso": 1,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Camila Díaz (ficticio)",
+    "telefono": "+56900000108"
+   },
+   "escritura": "2028-10-20",
+   "inscripcion_cbr": "2028-11-23"
+  },
+  {
+   "depto": "201",
+   "piso": 2,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "María Paz Araya (ficticio)",
+    "telefono": "+56900000201"
+   },
+   "escritura": "2028-12-15",
+   "inscripcion_cbr": "2029-01-30"
+  },
+  {
+   "depto": "202",
+   "piso": 2,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Javiera López (ficticio)",
+    "telefono": "+56900000202"
+   },
+   "escritura": "2028-10-13",
+   "inscripcion_cbr": "2028-11-18"
+  },
+  {
+   "depto": "203",
+   "piso": 2,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Antonia Muñoz (ficticio)",
+    "telefono": "+56900000203"
+   },
+   "escritura": "2028-12-24",
+   "inscripcion_cbr": "2029-02-10"
+  },
+  {
+   "depto": "204",
+   "piso": 2,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Sebastián Morales (ficticio)",
+    "telefono": "+56900000204"
+   },
+   "escritura": "2028-10-18",
+   "inscripcion_cbr": "2028-11-21"
+  },
+  {
+   "depto": "205",
+   "piso": 2,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Isidora Morales (ficticio)",
+    "telefono": "+56900000205"
+   },
+   "escritura": "2028-11-21",
+   "inscripcion_cbr": "2028-12-16"
+  },
+  {
+   "depto": "206",
+   "piso": 2,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Ignacio Torres (ficticio)",
+    "telefono": "+56900000206"
+   },
+   "escritura": "2028-12-12",
+   "inscripcion_cbr": "2029-01-19"
+  },
+  {
+   "depto": "207",
+   "piso": 2,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Araya (ficticio)",
+    "telefono": "+56900000207"
+   },
+   "escritura": "2028-10-19",
+   "inscripcion_cbr": "2028-11-16"
+  },
+  {
+   "depto": "208",
+   "piso": 2,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Vicente Araya (ficticio)",
+    "telefono": "+56900000208"
+   },
+   "escritura": "2028-11-26",
+   "inscripcion_cbr": "2029-01-02"
+  },
+  {
+   "depto": "301",
+   "piso": 3,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Benjamín Valenzuela (ficticio)",
+    "telefono": "+56900000301"
+   },
+   "escritura": "2029-01-09",
+   "inscripcion_cbr": "2029-02-18"
+  },
+  {
+   "depto": "302",
+   "piso": 3,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "María Paz Valenzuela (ficticio)",
+    "telefono": "+56900000302"
+   },
+   "escritura": "2028-11-26",
+   "inscripcion_cbr": "2028-12-28"
+  },
+  {
+   "depto": "303",
+   "piso": 3,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Antonia Díaz (ficticio)",
+    "telefono": "+56900000303"
+   },
+   "escritura": "2028-12-02",
+   "inscripcion_cbr": "2029-01-18"
+  },
+  {
+   "depto": "304",
+   "piso": 3,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Valentina Araya (ficticio)",
+    "telefono": "+56900000304"
+   },
+   "escritura": "2028-11-16",
+   "inscripcion_cbr": "2028-12-18"
+  },
+  {
+   "depto": "305",
+   "piso": 3,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Francisca Araya (ficticio)",
+    "telefono": "+56900000305"
+   },
+   "escritura": "2028-12-04",
+   "inscripcion_cbr": "2029-01-20"
+  },
+  {
+   "depto": "306",
+   "piso": 3,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Javiera Espinoza (ficticio)",
+    "telefono": "+56900000306"
+   },
+   "escritura": "2029-01-18",
+   "inscripcion_cbr": "2029-02-24"
+  },
+  {
+   "depto": "307",
+   "piso": 3,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Flores (ficticio)",
+    "telefono": "+56900000307"
+   },
+   "escritura": "2028-11-10",
+   "inscripcion_cbr": "2028-12-27"
+  },
+  {
+   "depto": "308",
+   "piso": 3,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Benjamín Silva (ficticio)",
+    "telefono": "+56900000308"
+   },
+   "escritura": "2028-11-13",
+   "inscripcion_cbr": "2028-12-17"
+  },
+  {
+   "depto": "401",
+   "piso": 4,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "José Soto (ficticio)",
+    "telefono": "+56900000401"
+   },
+   "escritura": "2028-12-01",
+   "inscripcion_cbr": "2029-01-15"
+  },
+  {
+   "depto": "402",
+   "piso": 4,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Antonia Araya (ficticio)",
+    "telefono": "+56900000402"
+   },
+   "escritura": "2028-12-15",
+   "inscripcion_cbr": "2029-01-20"
+  },
+  {
+   "depto": "403",
+   "piso": 4,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Joaquín Torres (ficticio)",
+    "telefono": "+56900000403"
+   },
+   "escritura": "2029-01-09",
+   "inscripcion_cbr": "2029-02-19"
+  },
+  {
+   "depto": "404",
+   "piso": 4,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Benjamín Espinoza (ficticio)",
+    "telefono": "+56900000404"
+   },
+   "escritura": "2028-12-16",
+   "inscripcion_cbr": "2029-01-31"
+  },
+  {
+   "depto": "405",
+   "piso": 4,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Catalina Torres (ficticio)",
+    "telefono": "+56900000405"
+   },
+   "escritura": "2029-01-10",
+   "inscripcion_cbr": "2029-03-01"
+  },
+  {
+   "depto": "406",
+   "piso": 4,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Antonia Sepúlveda (ficticio)",
+    "telefono": "+56900000406"
+   },
+   "escritura": "2028-10-23",
+   "inscripcion_cbr": "2028-12-01"
+  },
+  {
+   "depto": "407",
+   "piso": 4,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Benjamín Araya (ficticio)",
+    "telefono": "+56900000407"
+   },
+   "escritura": "2029-01-06",
+   "inscripcion_cbr": "2029-02-02"
+  },
+  {
+   "depto": "408",
+   "piso": 4,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Ignacio Díaz (ficticio)",
+    "telefono": "+56900000408"
+   },
+   "escritura": "2028-11-16",
+   "inscripcion_cbr": "2028-12-17"
+  },
+  {
+   "depto": "501",
+   "piso": 5,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Valentina Torres (ficticio)",
+    "telefono": "+56900000501"
+   },
+   "escritura": "2028-12-14",
+   "inscripcion_cbr": "2029-01-08"
+  },
+  {
+   "depto": "502",
+   "piso": 5,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Isidora Espinoza (ficticio)",
+    "telefono": "+56900000502"
+   },
+   "escritura": "2028-10-15",
+   "inscripcion_cbr": "2028-11-11"
+  },
+  {
+   "depto": "503",
+   "piso": 5,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Diego Díaz (ficticio)",
+    "telefono": "+56900000503"
+   },
+   "escritura": "2028-11-07",
+   "inscripcion_cbr": "2028-12-21"
+  },
+  {
+   "depto": "504",
+   "piso": 5,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Javiera López (ficticio)",
+    "telefono": "+56900000504"
+   },
+   "escritura": "2028-10-18",
+   "inscripcion_cbr": "2028-11-16"
+  },
+  {
+   "depto": "505",
+   "piso": 5,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Isidora Valenzuela (ficticio)",
+    "telefono": "+56900000505"
+   },
+   "escritura": "2028-10-22",
+   "inscripcion_cbr": "2028-12-10"
+  },
+  {
+   "depto": "506",
+   "piso": 5,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Valentina Espinoza (ficticio)",
+    "telefono": "+56900000506"
+   },
+   "escritura": "2029-01-16",
+   "inscripcion_cbr": "2029-02-17"
+  },
+  {
+   "depto": "507",
+   "piso": 5,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Vicente Flores (ficticio)",
+    "telefono": "+56900000507"
+   },
+   "escritura": "2028-11-05",
+   "inscripcion_cbr": "2028-12-09"
+  },
+  {
+   "depto": "508",
+   "piso": 5,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Matías Soto (ficticio)",
+    "telefono": "+56900000508"
+   },
+   "escritura": "2028-10-22",
+   "inscripcion_cbr": "2028-12-11"
+  },
+  {
+   "depto": "601",
+   "piso": 6,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Tomás Flores (ficticio)",
+    "telefono": "+56900000601"
+   },
+   "escritura": "2028-12-19",
+   "inscripcion_cbr": "2029-01-26"
+  },
+  {
+   "depto": "602",
+   "piso": 6,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Antonia Silva (ficticio)",
+    "telefono": "+56900000602"
+   },
+   "escritura": "2028-10-05",
+   "inscripcion_cbr": "2028-11-11"
+  },
+  {
+   "depto": "603",
+   "piso": 6,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Constanza Muñoz (ficticio)",
+    "telefono": "+56900000603"
+   },
+   "escritura": "2028-10-04",
+   "inscripcion_cbr": "2028-10-30"
+  },
+  {
+   "depto": "604",
+   "piso": 6,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Ignacio Rojas (ficticio)",
+    "telefono": "+56900000604"
+   },
+   "escritura": "2028-12-21",
+   "inscripcion_cbr": "2029-01-15"
+  },
+  {
+   "depto": "605",
+   "piso": 6,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Tomás Torres (ficticio)",
+    "telefono": "+56900000605"
+   },
+   "escritura": "2028-11-11",
+   "inscripcion_cbr": "2028-12-16"
+  },
+  {
+   "depto": "606",
+   "piso": 6,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Francisca Valenzuela (ficticio)",
+    "telefono": "+56900000606"
+   },
+   "escritura": "2029-01-16",
+   "inscripcion_cbr": "2029-03-01"
+  },
+  {
+   "depto": "607",
+   "piso": 6,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Isidora Flores (ficticio)",
+    "telefono": "+56900000607"
+   },
+   "escritura": "2028-12-05",
+   "inscripcion_cbr": "2029-01-05"
+  },
+  {
+   "depto": "608",
+   "piso": 6,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Francisca Castillo (ficticio)",
+    "telefono": "+56900000608"
+   },
+   "escritura": "2028-11-11",
+   "inscripcion_cbr": "2028-12-13"
+  },
+  {
+   "depto": "701",
+   "piso": 7,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Sebastián Fuentes (ficticio)",
+    "telefono": "+56900000701"
+   },
+   "escritura": "2028-11-03",
+   "inscripcion_cbr": "2028-11-29"
+  },
+  {
+   "depto": "702",
+   "piso": 7,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "José Espinoza (ficticio)",
+    "telefono": "+56900000702"
+   },
+   "escritura": "2028-10-06",
+   "inscripcion_cbr": "2028-11-01"
+  },
+  {
+   "depto": "703",
+   "piso": 7,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Fernanda Araya (ficticio)",
+    "telefono": "+56900000703"
+   },
+   "escritura": "2028-11-25",
+   "inscripcion_cbr": "2029-01-11"
+  },
+  {
+   "depto": "704",
+   "piso": 7,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Valentina Flores (ficticio)",
+    "telefono": "+56900000704"
+   },
+   "escritura": "2028-11-01",
+   "inscripcion_cbr": "2028-12-02"
+  },
+  {
+   "depto": "705",
+   "piso": 7,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Valentina Contreras (ficticio)",
+    "telefono": "+56900000705"
+   },
+   "escritura": "2028-12-17",
+   "inscripcion_cbr": "2029-02-01"
+  },
+  {
+   "depto": "706",
+   "piso": 7,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Javiera Hernández (ficticio)",
+    "telefono": "+56900000706"
+   },
+   "escritura": "2028-12-13",
+   "inscripcion_cbr": "2029-01-24"
+  },
+  {
+   "depto": "707",
+   "piso": 7,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Constanza Morales (ficticio)",
+    "telefono": "+56900000707"
+   },
+   "escritura": "2028-11-03",
+   "inscripcion_cbr": "2028-12-03"
+  },
+  {
+   "depto": "708",
+   "piso": 7,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Francisca Araya (ficticio)",
+    "telefono": "+56900000708"
+   },
+   "escritura": "2028-10-09",
+   "inscripcion_cbr": "2028-11-27"
+  },
+  {
+   "depto": "801",
+   "piso": 8,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Francisca Contreras (ficticio)",
+    "telefono": "+56900000801"
+   },
+   "escritura": "2028-12-10",
+   "inscripcion_cbr": "2029-01-14"
+  },
+  {
+   "depto": "802",
+   "piso": 8,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Felipe Flores (ficticio)",
+    "telefono": "+56900000802"
+   },
+   "escritura": "2028-11-15",
+   "inscripcion_cbr": "2029-01-04"
+  },
+  {
+   "depto": "803",
+   "piso": 8,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Felipe Silva (ficticio)",
+    "telefono": "+56900000803"
+   },
+   "escritura": "2028-11-09",
+   "inscripcion_cbr": "2028-12-11"
+  },
+  {
+   "depto": "804",
+   "piso": 8,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Francisca Rodríguez (ficticio)",
+    "telefono": "+56900000804"
+   },
+   "escritura": "2028-10-03",
+   "inscripcion_cbr": "2028-11-10"
+  },
+  {
+   "depto": "805",
+   "piso": 8,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Matías Rojas (ficticio)",
+    "telefono": "+56900000805"
+   },
+   "escritura": "2028-11-22",
+   "inscripcion_cbr": "2028-12-28"
+  },
+  {
+   "depto": "806",
+   "piso": 8,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Valenzuela (ficticio)",
+    "telefono": "+56900000806"
+   },
+   "escritura": "2028-12-12",
+   "inscripcion_cbr": "2029-01-31"
+  },
+  {
+   "depto": "807",
+   "piso": 8,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Vicente Sepúlveda (ficticio)",
+    "telefono": "+56900000807"
+   },
+   "escritura": "2028-11-04",
+   "inscripcion_cbr": "2028-12-16"
+  },
+  {
+   "depto": "808",
+   "piso": 8,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Fernanda Valenzuela (ficticio)",
+    "telefono": "+56900000808"
+   },
+   "escritura": "2028-12-24",
+   "inscripcion_cbr": "2029-01-27"
+  },
+  {
+   "depto": "901",
+   "piso": 9,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Sebastián Soto (ficticio)",
+    "telefono": "+56900000901"
+   },
+   "escritura": "2028-11-22",
+   "inscripcion_cbr": "2028-12-20"
+  },
+  {
+   "depto": "902",
+   "piso": 9,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Benjamín Contreras (ficticio)",
+    "telefono": "+56900000902"
+   },
+   "escritura": "2028-12-04",
+   "inscripcion_cbr": "2029-01-01"
+  },
+  {
+   "depto": "903",
+   "piso": 9,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Ignacio Contreras (ficticio)",
+    "telefono": "+56900000903"
+   },
+   "escritura": "2028-11-25",
+   "inscripcion_cbr": "2029-01-09"
+  },
+  {
+   "depto": "904",
+   "piso": 9,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Catalina Sepúlveda (ficticio)",
+    "telefono": "+56900000904"
+   },
+   "escritura": "2028-11-17",
+   "inscripcion_cbr": "2028-12-30"
+  },
+  {
+   "depto": "905",
+   "piso": 9,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Catalina Contreras (ficticio)",
+    "telefono": "+56900000905"
+   },
+   "escritura": "2028-12-10",
+   "inscripcion_cbr": "2029-01-12"
+  },
+  {
+   "depto": "906",
+   "piso": 9,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Benjamín Sepúlveda (ficticio)",
+    "telefono": "+56900000906"
+   },
+   "escritura": "2028-10-01",
+   "inscripcion_cbr": "2028-11-08"
+  },
+  {
+   "depto": "907",
+   "piso": 9,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Felipe Martínez (ficticio)",
+    "telefono": "+56900000907"
+   },
+   "escritura": "2029-01-02",
+   "inscripcion_cbr": "2029-01-27"
+  },
+  {
+   "depto": "908",
+   "piso": 9,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Valenzuela (ficticio)",
+    "telefono": "+56900000908"
+   },
+   "escritura": "2028-10-04",
+   "inscripcion_cbr": "2028-11-09"
+  },
+  {
+   "depto": "1001",
+   "piso": 10,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Vicente Castillo (ficticio)",
+    "telefono": "+56900001001"
+   },
+   "escritura": "2028-10-15",
+   "inscripcion_cbr": "2028-11-10"
+  },
+  {
+   "depto": "1002",
+   "piso": 10,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Vicente Silva (ficticio)",
+    "telefono": "+56900001002"
+   },
+   "escritura": "2029-01-11",
+   "inscripcion_cbr": "2029-02-24"
+  },
+  {
+   "depto": "1003",
+   "piso": 10,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Felipe López (ficticio)",
+    "telefono": "+56900001003"
+   },
+   "escritura": "2028-11-22",
+   "inscripcion_cbr": "2029-01-02"
+  },
+  {
+   "depto": "1004",
+   "piso": 10,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Constanza Morales (ficticio)",
+    "telefono": "+56900001004"
+   },
+   "escritura": "2028-11-09",
+   "inscripcion_cbr": "2028-12-15"
+  },
+  {
+   "depto": "1005",
+   "piso": 10,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Benjamín Rojas (ficticio)",
+    "telefono": "+56900001005"
+   },
+   "escritura": "2028-10-23",
+   "inscripcion_cbr": "2028-11-26"
+  },
+  {
+   "depto": "1006",
+   "piso": 10,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Felipe Morales (ficticio)",
+    "telefono": "+56900001006"
+   },
+   "escritura": "2028-11-10",
+   "inscripcion_cbr": "2028-12-29"
+  },
+  {
+   "depto": "1007",
+   "piso": 10,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "María Paz Espinoza (ficticio)",
+    "telefono": "+56900001007"
+   },
+   "escritura": "2028-11-19",
+   "inscripcion_cbr": "2028-12-24"
+  },
+  {
+   "depto": "1008",
+   "piso": 10,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Felipe Contreras (ficticio)",
+    "telefono": "+56900001008"
+   },
+   "escritura": "2028-10-02",
+   "inscripcion_cbr": "2028-11-15"
+  },
+  {
+   "depto": "1101",
+   "piso": 11,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Valentina Flores (ficticio)",
+    "telefono": "+56900001101"
+   },
+   "escritura": "2028-10-02",
+   "inscripcion_cbr": "2028-11-07"
+  },
+  {
+   "depto": "1102",
+   "piso": 11,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Tomás Rojas (ficticio)",
+    "telefono": "+56900001102"
+   },
+   "escritura": "2028-11-21",
+   "inscripcion_cbr": "2028-12-29"
+  },
+  {
+   "depto": "1103",
+   "piso": 11,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Benjamín Fuentes (ficticio)",
+    "telefono": "+56900001103"
+   },
+   "escritura": "2028-11-12",
+   "inscripcion_cbr": "2028-12-19"
+  },
+  {
+   "depto": "1104",
+   "piso": 11,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Diego Soto (ficticio)",
+    "telefono": "+56900001104"
+   },
+   "escritura": "2028-10-14",
+   "inscripcion_cbr": "2028-11-13"
+  },
+  {
+   "depto": "1105",
+   "piso": 11,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Espinoza (ficticio)",
+    "telefono": "+56900001105"
+   },
+   "escritura": "2028-11-22",
+   "inscripcion_cbr": "2028-12-29"
+  },
+  {
+   "depto": "1106",
+   "piso": 11,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Valentina Martínez (ficticio)",
+    "telefono": "+56900001106"
+   },
+   "escritura": "2028-12-26",
+   "inscripcion_cbr": "2029-01-20"
+  },
+  {
+   "depto": "1107",
+   "piso": 11,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Joaquín Hernández (ficticio)",
+    "telefono": "+56900001107"
+   },
+   "escritura": "2028-10-18",
+   "inscripcion_cbr": "2028-11-20"
+  },
+  {
+   "depto": "1108",
+   "piso": 11,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Isidora Muñoz (ficticio)",
+    "telefono": "+56900001108"
+   },
+   "escritura": "2029-01-05",
+   "inscripcion_cbr": "2029-02-04"
+  },
+  {
+   "depto": "1201",
+   "piso": 12,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Antonia Sepúlveda (ficticio)",
+    "telefono": "+56900001201"
+   },
+   "escritura": "2028-11-21",
+   "inscripcion_cbr": "2028-12-26"
+  },
+  {
+   "depto": "1202",
+   "piso": 12,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Catalina González (ficticio)",
+    "telefono": "+56900001202"
+   },
+   "escritura": "2028-11-25",
+   "inscripcion_cbr": "2029-01-10"
+  },
+  {
+   "depto": "1203",
+   "piso": 12,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Diego Araya (ficticio)",
+    "telefono": "+56900001203"
+   },
+   "escritura": "2028-12-21",
+   "inscripcion_cbr": "2029-01-16"
+  },
+  {
+   "depto": "1204",
+   "piso": 12,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Antonia Soto (ficticio)",
+    "telefono": "+56900001204"
+   },
+   "escritura": "2029-01-22",
+   "inscripcion_cbr": "2029-03-11"
+  },
+  {
+   "depto": "1205",
+   "piso": 12,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Ignacio Martínez (ficticio)",
+    "telefono": "+56900001205"
+   },
+   "escritura": "2029-01-13",
+   "inscripcion_cbr": "2029-02-24"
+  },
+  {
+   "depto": "1206",
+   "piso": 12,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Fernanda López (ficticio)",
+    "telefono": "+56900001206"
+   },
+   "escritura": "2028-12-11",
+   "inscripcion_cbr": "2029-01-16"
+  },
+  {
+   "depto": "1207",
+   "piso": 12,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Araya (ficticio)",
+    "telefono": "+56900001207"
+   },
+   "escritura": "2028-11-15",
+   "inscripcion_cbr": "2029-01-04"
+  },
+  {
+   "depto": "1208",
+   "piso": 12,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Fernanda Contreras (ficticio)",
+    "telefono": "+56900001208"
+   },
+   "escritura": "2028-11-10",
+   "inscripcion_cbr": "2028-12-25"
+  },
+  {
+   "depto": "1301",
+   "piso": 13,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "María Paz López (ficticio)",
+    "telefono": "+56900001301"
+   },
+   "escritura": "2028-11-16",
+   "inscripcion_cbr": "2028-12-27"
+  },
+  {
+   "depto": "1302",
+   "piso": 13,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "José Contreras (ficticio)",
+    "telefono": "+56900001302"
+   },
+   "escritura": "2028-12-26",
+   "inscripcion_cbr": "2029-01-22"
+  },
+  {
+   "depto": "1303",
+   "piso": 13,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Javiera Soto (ficticio)",
+    "telefono": "+56900001303"
+   },
+   "escritura": "2028-10-18",
+   "inscripcion_cbr": "2028-12-04"
+  },
+  {
+   "depto": "1304",
+   "piso": 13,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Sebastián Silva (ficticio)",
+    "telefono": "+56900001304"
+   },
+   "escritura": "2028-12-01",
+   "inscripcion_cbr": "2029-01-17"
+  },
+  {
+   "depto": "1305",
+   "piso": 13,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "José Fuentes (ficticio)",
+    "telefono": "+56900001305"
+   },
+   "escritura": "2028-11-19",
+   "inscripcion_cbr": "2028-12-26"
+  },
+  {
+   "depto": "1306",
+   "piso": 13,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Matías Flores (ficticio)",
+    "telefono": "+56900001306"
+   },
+   "escritura": "2028-11-17",
+   "inscripcion_cbr": "2028-12-15"
+  },
+  {
+   "depto": "1307",
+   "piso": 13,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Constanza Rodríguez (ficticio)",
+    "telefono": "+56900001307"
+   },
+   "escritura": "2028-10-24",
+   "inscripcion_cbr": "2028-12-05"
+  },
+  {
+   "depto": "1308",
+   "piso": 13,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Isidora Silva (ficticio)",
+    "telefono": "+56900001308"
+   },
+   "escritura": "2028-10-02",
+   "inscripcion_cbr": "2028-11-01"
+  },
+  {
+   "depto": "1401",
+   "piso": 14,
+   "codigo_planta": "X01",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Sebastián Morales (ficticio)",
+    "telefono": "+56900001401"
+   },
+   "escritura": "2028-12-10",
+   "inscripcion_cbr": "2029-01-15"
+  },
+  {
+   "depto": "1402",
+   "piso": 14,
+   "codigo_planta": "X02",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Fernanda Rojas (ficticio)",
+    "telefono": "+56900001402"
+   },
+   "escritura": "2028-10-13",
+   "inscripcion_cbr": "2028-11-26"
+  },
+  {
+   "depto": "1403",
+   "piso": 14,
+   "codigo_planta": "X03",
+   "tipologia": "1D1B",
+   "m2_eje": 36.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Ignacio Espinoza (ficticio)",
+    "telefono": "+56900001403"
+   },
+   "escritura": "2028-11-14",
+   "inscripcion_cbr": "2028-12-14"
+  },
+  {
+   "depto": "1404",
+   "piso": 14,
+   "codigo_planta": "X04",
+   "tipologia": "3D2B",
+   "m2_eje": 76.0,
+   "fachada": "norte",
+   "propietario": {
+    "nombre": "Matías Rodríguez (ficticio)",
+    "telefono": "+56900001404"
+   },
+   "escritura": "2028-12-01",
+   "inscripcion_cbr": "2029-01-12"
+  },
+  {
+   "depto": "1405",
+   "piso": 14,
+   "codigo_planta": "X05",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Felipe Flores (ficticio)",
+    "telefono": "+56900001405"
+   },
+   "escritura": "2028-10-01",
+   "inscripcion_cbr": "2028-11-16"
+  },
+  {
+   "depto": "1406",
+   "piso": 14,
+   "codigo_planta": "X06",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "María Paz López (ficticio)",
+    "telefono": "+56900001406"
+   },
+   "escritura": "2028-12-21",
+   "inscripcion_cbr": "2029-01-17"
+  },
+  {
+   "depto": "1407",
+   "piso": 14,
+   "codigo_planta": "X07",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Sebastián Soto (ficticio)",
+    "telefono": "+56900001407"
+   },
+   "escritura": "2028-10-07",
+   "inscripcion_cbr": "2028-11-20"
+  },
+  {
+   "depto": "1408",
+   "piso": 14,
+   "codigo_planta": "X08",
+   "tipologia": "2D2B",
+   "m2_eje": 68.0,
+   "fachada": "sur",
+   "propietario": {
+    "nombre": "Felipe Rodríguez (ficticio)",
+    "telefono": "+56900001408"
+   },
+   "escritura": "2028-11-05",
+   "inscripcion_cbr": "2028-12-15"
+  }
+ ],
+ "partidas": {
+  "1.1": {
+   "item": "1.1",
+   "descripcion": "Instalación de faenas (oficinas, bodegas, comedores, SSHH, vestidores)",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 4200.0,
+   "capitulo": "OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "1.2": {
+   "item": "1.2",
+   "descripcion": "Cierro provisorio de placa OSB h=2,4 m pintado",
+   "unidad": "ml",
+   "cantidad": 164.0,
+   "pu_uf": 1.6,
+   "capitulo": "OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "1.3": {
+   "item": "1.3",
+   "descripcion": "Empalmes provisorios agua, alcantarillado y electricidad",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 520.0,
+   "capitulo": "OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "1.4": {
+   "item": "1.4",
+   "descripcion": "Grúa torre: transporte, montaje, desmontaje y arriendo",
+   "unidad": "mes",
+   "cantidad": 15.0,
+   "pu_uf": 290.0,
+   "capitulo": "OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "1.5": {
+   "item": "1.5",
+   "descripcion": "Aseo permanente y retiro de escombros",
+   "unidad": "mes",
+   "cantidad": 19.0,
+   "pu_uf": 85.0,
+   "capitulo": "OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "1.6": {
+   "item": "1.6",
+   "descripcion": "Elementos de seguridad colectiva (barandas, mallas, señalética)",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 1400.0,
+   "capitulo": "OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "2.1": {
+   "item": "2.1",
+   "descripcion": "Excavación masiva con retiro a botadero autorizado",
+   "unidad": "m3",
+   "cantidad": 8432.0,
+   "pu_uf": 0.42,
+   "capitulo": "MOVIMIENTO DE TIERRAS Y SOCALZADOS",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "2.2": {
+   "item": "2.2",
+   "descripcion": "Excavación manual pilas de socalzado (1,2x1,5 m, h=7 m)",
+   "unidad": "m3",
+   "cantidad": 621.6,
+   "pu_uf": 1.65,
+   "capitulo": "MOVIMIENTO DE TIERRAS Y SOCALZADOS",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "2.3": {
+   "item": "2.3",
+   "descripcion": "Hormigón H25 pilas de socalzado",
+   "unidad": "m3",
+   "cantidad": 621.6,
+   "pu_uf": 3.9,
+   "capitulo": "MOVIMIENTO DE TIERRAS Y SOCALZADOS",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "2.4": {
+   "item": "2.4",
+   "descripcion": "Acero A630S pilas de socalzado",
+   "unidad": "kg",
+   "cantidad": 27972.0,
+   "pu_uf": 0.0431,
+   "capitulo": "MOVIMIENTO DE TIERRAS Y SOCALZADOS",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "2.5": {
+   "item": "2.5",
+   "descripcion": "Excavación de fundaciones bajo sello",
+   "unidad": "m3",
+   "cantidad": 207.36,
+   "pu_uf": 0.7,
+   "capitulo": "MOVIMIENTO DE TIERRAS Y SOCALZADOS",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "2.6": {
+   "item": "2.6",
+   "descripcion": "Relleno compactado con material de excavación (trasdós)",
+   "unidad": "m3",
+   "cantidad": 236.8,
+   "pu_uf": 0.62,
+   "capitulo": "MOVIMIENTO DE TIERRAS Y SOCALZADOS",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.1": {
+   "item": "3.1",
+   "descripcion": "Emplantillado hormigón H5 e=0,05 m",
+   "unidad": "m3",
+   "cantidad": 17.28,
+   "pu_uf": 3.1,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.2": {
+   "item": "3.2",
+   "descripcion": "Hormigón H30 fundaciones",
+   "unidad": "m3",
+   "cantidad": 207.36,
+   "pu_uf": 4.3,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.3": {
+   "item": "3.3",
+   "descripcion": "Hormigón H30 muros perimetrales subterráneo e=0,25 m",
+   "unidad": "m3",
+   "cantidad": 207.2,
+   "pu_uf": 4.239,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.4": {
+   "item": "3.4",
+   "descripcion": "Hormigón H30 muros interiores subterráneo",
+   "unidad": "m3",
+   "cantidad": 156.8,
+   "pu_uf": 4.239,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.5": {
+   "item": "3.5",
+   "descripcion": "Hormigón H30 losas subterráneo e=0,18 m",
+   "unidad": "m3",
+   "cantidad": 489.6,
+   "pu_uf": 4.4,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.6": {
+   "item": "3.6",
+   "descripcion": "Radier hormigón H25 e=0,10 m con malla, nivel -2",
+   "unidad": "m2",
+   "cantidad": 1360.0,
+   "pu_uf": 0.95,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.7": {
+   "item": "3.7",
+   "descripcion": "Hormigón H30 muros perimetrales elevación",
+   "unidad": "m3",
+   "cantidad": 631.18,
+   "pu_uf": 4.239,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.8": {
+   "item": "3.8",
+   "descripcion": "Hormigón H30 muros interiores elevación",
+   "unidad": "m3",
+   "cantidad": 849.66,
+   "pu_uf": 4.239,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.9": {
+   "item": "3.9",
+   "descripcion": "Hormigón H30 losas elevación (incl. cubierta)",
+   "unidad": "m3",
+   "cantidad": 1285.2,
+   "pu_uf": 4.4,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.10": {
+   "item": "3.10",
+   "descripcion": "Escaleras de hormigón armado",
+   "unidad": "m3",
+   "cantidad": 33.6,
+   "pu_uf": 4.9,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.11": {
+   "item": "3.11",
+   "descripcion": "Acero A630S fundaciones (cuantía 55 kg/m3)",
+   "unidad": "kg",
+   "cantidad": 11404.8,
+   "pu_uf": 0.0431,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.12": {
+   "item": "3.12",
+   "descripcion": "Acero A630S muros (cuantía 85 kg/m3)",
+   "unidad": "kg",
+   "cantidad": 156811.06,
+   "pu_uf": 0.0431,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.13": {
+   "item": "3.13",
+   "descripcion": "Acero A630S losas y escaleras (cuantía 75 kg/m3)",
+   "unidad": "kg",
+   "cantidad": 135630.0,
+   "pu_uf": 0.0431,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.14": {
+   "item": "3.14",
+   "descripcion": "Moldaje muros (sistema industrializado, 2 caras)",
+   "unidad": "m2",
+   "cantidad": 18033.96,
+   "pu_uf": 0.4771,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "3.15": {
+   "item": "3.15",
+   "descripcion": "Moldaje losas (alzaprimas + vigas + tablero)",
+   "unidad": "m2",
+   "cantidad": 11288.0,
+   "pu_uf": 0.68,
+   "capitulo": "OBRA GRUESA",
+   "categoria_legal": "estructura",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "4.1": {
+   "item": "4.1",
+   "descripcion": "Tabiquería metalcon/volcometal con yeso-cartón (RH en zonas húmedas)",
+   "unidad": "m2",
+   "cantidad": 6598.8,
+   "pu_uf": 0.6977,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S05"
+  },
+  "4.2": {
+   "item": "4.2",
+   "descripcion": "Enlucido de losas y pintura látex cielos",
+   "unidad": "m2",
+   "cantidad": 5823.23,
+   "pu_uf": 0.48,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S06"
+  },
+  "4.3": {
+   "item": "4.3",
+   "descripcion": "Cielo falso yeso-cartón RH en baños y cocinas",
+   "unidad": "m2",
+   "cantidad": 1790.78,
+   "pu_uf": 1.15,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S05"
+  },
+  "4.4": {
+   "item": "4.4",
+   "descripcion": "Porcelanato 60x60 en zonas húmedas",
+   "unidad": "m2",
+   "cantidad": 1790.78,
+   "pu_uf": 1.75,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S07"
+  },
+  "4.5": {
+   "item": "4.5",
+   "descripcion": "Piso fotolaminado sobre manto acústico en recintos secos",
+   "unidad": "m2",
+   "cantidad": 4905.23,
+   "pu_uf": 1.15,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S07"
+  },
+  "4.6": {
+   "item": "4.6",
+   "descripcion": "Porcelanato en pasillos y hall de acceso",
+   "unidad": "m2",
+   "cantidad": 952.0,
+   "pu_uf": 1.75,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S07"
+  },
+  "4.7": {
+   "item": "4.7",
+   "descripcion": "Revestimiento cerámico muros de baños h=2,0 m",
+   "unidad": "m2",
+   "cantidad": 3570.21,
+   "pu_uf": 1.45,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S07"
+  },
+  "4.8": {
+   "item": "4.8",
+   "descripcion": "Pintura interior muros (esmalte al agua)",
+   "unidad": "m2",
+   "cantidad": 20938.5,
+   "pu_uf": 0.27,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S06"
+  },
+  "4.9": {
+   "item": "4.9",
+   "descripcion": "Fachada: pasta, imprimante y pintura elastomérica",
+   "unidad": "m2",
+   "cantidad": 2598.96,
+   "pu_uf": 0.95,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S06"
+  },
+  "4.10": {
+   "item": "4.10",
+   "descripcion": "Ventanas PVC termopanel con quincallería",
+   "unidad": "m2",
+   "cantidad": 835.38,
+   "pu_uf": 6.8,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "elementos_constructivos",
+   "validar_legal": true,
+   "subcontrato": "S08"
+  },
+  "4.11": {
+   "item": "4.11",
+   "descripcion": "Puerta de acceso departamento (madera sólida, cerradura de seguridad)",
+   "unidad": "un",
+   "cantidad": 108.0,
+   "pu_uf": 10.5,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S09"
+  },
+  "4.12": {
+   "item": "4.12",
+   "descripcion": "Puertas interiores (MDF, marco y quincallería)",
+   "unidad": "un",
+   "cantidad": 405.0,
+   "pu_uf": 4.8,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S09"
+  },
+  "4.13": {
+   "item": "4.13",
+   "descripcion": "Muebles de cocina (base + mural, cubierta cuarzo)",
+   "unidad": "ml",
+   "cantidad": 324.0,
+   "pu_uf": 10.0,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S09"
+  },
+  "4.14": {
+   "item": "4.14",
+   "descripcion": "Closets en dormitorios",
+   "unidad": "un",
+   "cantidad": 216.0,
+   "pu_uf": 14.0,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S09"
+  },
+  "4.15": {
+   "item": "4.15",
+   "descripcion": "Artefactos sanitarios y grifería (set por baño)",
+   "unidad": "un",
+   "cantidad": 189.0,
+   "pu_uf": 15.0,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S02"
+  },
+  "4.16": {
+   "item": "4.16",
+   "descripcion": "Impermeabilización de cubierta y terrazas (membrana asfáltica)",
+   "unidad": "m2",
+   "cantidad": 703.8,
+   "pu_uf": 1.35,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "elementos_constructivos",
+   "validar_legal": true,
+   "subcontrato": "S10"
+  },
+  "4.17": {
+   "item": "4.17",
+   "descripcion": "Barandas metálicas de escaleras y terrazas",
+   "unidad": "ml",
+   "cantidad": 628.8,
+   "pu_uf": 2.6,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "4.18": {
+   "item": "4.18",
+   "descripcion": "Demarcación y señalética estacionamientos",
+   "unidad": "un",
+   "cantidad": 68.0,
+   "pu_uf": 1.2,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "4.19": {
+   "item": "4.19",
+   "descripcion": "Hormigón afinado y sello en subterráneos",
+   "unidad": "m2",
+   "cantidad": 2720.0,
+   "pu_uf": 0.35,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "terminaciones",
+   "validar_legal": false,
+   "subcontrato": "S07"
+  },
+  "4.20": {
+   "item": "4.20",
+   "descripcion": "Aislación térmica interior muros perimetrales (EPS 40 mm + yeso-cartón)",
+   "unidad": "m2",
+   "cantidad": 2598.96,
+   "pu_uf": 1.05,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "elementos_constructivos",
+   "validar_legal": true,
+   "subcontrato": "S05"
+  },
+  "4.21": {
+   "item": "4.21",
+   "descripcion": "Terrazas: losa en voladizo, impermeabilización y cerámica antideslizante",
+   "unidad": "m2",
+   "cantidad": 648.0,
+   "pu_uf": 5.2,
+   "capitulo": "TERMINACIONES",
+   "categoria_legal": "elementos_constructivos",
+   "validar_legal": true,
+   "subcontrato": "S10"
+  },
+  "5.1": {
+   "item": "5.1",
+   "descripcion": "Agua potable fría y caliente (PPR) por departamento",
+   "unidad": "un",
+   "cantidad": 108.0,
+   "pu_uf": 70.0,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S02"
+  },
+  "5.2": {
+   "item": "5.2",
+   "descripcion": "Alcantarillado y ventilaciones (PVC sanitario) por departamento",
+   "unidad": "un",
+   "cantidad": 108.0,
+   "pu_uf": 42.0,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S02"
+  },
+  "5.3": {
+   "item": "5.3",
+   "descripcion": "Aguas lluvias (bajadas, canaletas, drenes)",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 560.0,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S02"
+  },
+  "5.4": {
+   "item": "5.4",
+   "descripcion": "Red de gas natural interior y medidores",
+   "unidad": "un",
+   "cantidad": 108.0,
+   "pu_uf": 24.0,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S03"
+  },
+  "5.5": {
+   "item": "5.5",
+   "descripcion": "Calefont ionizado 11 L tiro forzado",
+   "unidad": "un",
+   "cantidad": 108.0,
+   "pu_uf": 9.5,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S03"
+  },
+  "5.6": {
+   "item": "5.6",
+   "descripcion": "Sala de bombas: estanque acumulación + equipo presurizador",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 2600.0,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S02"
+  },
+  "5.7": {
+   "item": "5.7",
+   "descripcion": "Red húmeda y red seca contra incendio",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 1700.0,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S02"
+  },
+  "5.8": {
+   "item": "5.8",
+   "descripcion": "Planta elevadora de aguas servidas subterráneo",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 620.0,
+   "capitulo": "INSTALACIONES SANITARIAS Y GAS",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S02"
+  },
+  "6.1": {
+   "item": "6.1",
+   "descripcion": "Instalación eléctrica interior por departamento (tablero, circuitos, artefactos)",
+   "unidad": "un",
+   "cantidad": 108.0,
+   "pu_uf": 66.0,
+   "capitulo": "INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S04"
+  },
+  "6.2": {
+   "item": "6.2",
+   "descripcion": "Servicios comunes: alumbrado, TDA, tablero general y fuerza",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 3600.0,
+   "capitulo": "INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S04"
+  },
+  "6.3": {
+   "item": "6.3",
+   "descripcion": "Corrientes débiles: citofonía IP, CCTV, datos y TV",
+   "unidad": "un",
+   "cantidad": 108.0,
+   "pu_uf": 15.0,
+   "capitulo": "INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S04"
+  },
+  "6.4": {
+   "item": "6.4",
+   "descripcion": "Empalme definitivo y medidores (incluye aporte a distribuidora)",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 2100.0,
+   "capitulo": "INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S04"
+  },
+  "6.5": {
+   "item": "6.5",
+   "descripcion": "Grupo electrógeno de emergencia 150 kVA",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 1250.0,
+   "capitulo": "INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S04"
+  },
+  "6.6": {
+   "item": "6.6",
+   "descripcion": "Extracción forzada baños y presurización de escalera",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 1350.0,
+   "capitulo": "INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S04"
+  },
+  "7.1": {
+   "item": "7.1",
+   "descripcion": "Ascensor 8 personas, 1,0 m/s, 16 paradas, sin sala de máquinas",
+   "unidad": "un",
+   "cantidad": 2.0,
+   "pu_uf": 2250.0,
+   "capitulo": "ASCENSORES Y ESPACIOS COMUNES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S11"
+  },
+  "7.2": {
+   "item": "7.2",
+   "descripcion": "Habilitación espacios comunes piso 1 (hall doble altura, conserjería, sala multiuso)",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 9000.0,
+   "capitulo": "ASCENSORES Y ESPACIOS COMUNES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "7.3": {
+   "item": "7.3",
+   "descripcion": "Equipamiento en cubierta: piscina, quincho y gimnasio",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 7500.0,
+   "capitulo": "ASCENSORES Y ESPACIOS COMUNES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "7.4": {
+   "item": "7.4",
+   "descripcion": "Ductos y sala de basura, shafts cortafuego y bicicleteros",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 2200.0,
+   "capitulo": "ASCENSORES Y ESPACIOS COMUNES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "7.5": {
+   "item": "7.5",
+   "descripcion": "Extracción de monóxido de carbono en subterráneos",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 1600.0,
+   "capitulo": "ASCENSORES Y ESPACIOS COMUNES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "7.6": {
+   "item": "7.6",
+   "descripcion": "Aseo final, entrega y postventa (12 meses)",
+   "unidad": "gl",
+   "cantidad": 1.0,
+   "pu_uf": 1100.0,
+   "capitulo": "ASCENSORES Y ESPACIOS COMUNES",
+   "categoria_legal": "instalaciones",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "8.1": {
+   "item": "8.1",
+   "descripcion": "Pavimentos exteriores (accesos peatonales y vehiculares)",
+   "unidad": "m2",
+   "cantidad": 534.0,
+   "pu_uf": 1.4,
+   "capitulo": "OBRAS EXTERIORES",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "8.2": {
+   "item": "8.2",
+   "descripcion": "Paisajismo y riego automático",
+   "unidad": "m2",
+   "cantidad": 534.0,
+   "pu_uf": 0.85,
+   "capitulo": "OBRAS EXTERIORES",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  },
+  "8.3": {
+   "item": "8.3",
+   "descripcion": "Cierros definitivos y portón vehicular automático",
+   "unidad": "ml",
+   "cantidad": 164.0,
+   "pu_uf": 3.3,
+   "capitulo": "OBRAS EXTERIORES",
+   "categoria_legal": "no_aplica",
+   "validar_legal": false,
+   "subcontrato": "S01"
+  }
+ },
+ "subcontratos": [
+  {
+   "id": "S01",
+   "nombre": "Constructora Cordillera (obra gruesa propia)",
+   "especialidad": "Obra gruesa",
+   "telefono": "+56900009000",
+   "correo": "postventa@s01.ficticio.cl"
+  },
+  {
+   "id": "S02",
+   "nombre": "Sanitarias del Sur SpA",
+   "especialidad": "Agua potable, alcantarillado y artefactos",
+   "telefono": "+56900009001",
+   "correo": "postventa@s02.ficticio.cl"
+  },
+  {
+   "id": "S03",
+   "nombre": "Gas y Calefont Andino Ltda.",
+   "especialidad": "Gas y calefont",
+   "telefono": "+56900009002",
+   "correo": "postventa@s03.ficticio.cl"
+  },
+  {
+   "id": "S04",
+   "nombre": "Electricidad Pehuén SpA",
+   "especialidad": "Eléctricas y corrientes débiles",
+   "telefono": "+56900009003",
+   "correo": "postventa@s04.ficticio.cl"
+  },
+  {
+   "id": "S05",
+   "nombre": "Tabiques y Cielos Maule SpA",
+   "especialidad": "Tabiquería, cielos y aislación",
+   "telefono": "+56900009004",
+   "correo": "postventa@s05.ficticio.cl"
+  },
+  {
+   "id": "S06",
+   "nombre": "Pinturas Litoral Ltda.",
+   "especialidad": "Pinturas y fachada",
+   "telefono": "+56900009005",
+   "correo": "postventa@s06.ficticio.cl"
+  },
+  {
+   "id": "S07",
+   "nombre": "Cerámicos y Pisos Biobío SpA",
+   "especialidad": "Pisos y revestimientos",
+   "telefono": "+56900009006",
+   "correo": "postventa@s07.ficticio.cl"
+  },
+  {
+   "id": "S08",
+   "nombre": "Ventanas PVC Austral SpA",
+   "especialidad": "Ventanas",
+   "telefono": "+56900009007",
+   "correo": "postventa@s08.ficticio.cl"
+  },
+  {
+   "id": "S09",
+   "nombre": "Carpintería Nativo Ltda.",
+   "especialidad": "Puertas, muebles y closets",
+   "telefono": "+56900009008",
+   "correo": "postventa@s09.ficticio.cl"
+  },
+  {
+   "id": "S10",
+   "nombre": "Impermeabilizaciones Altiplano SpA",
+   "especialidad": "Impermeabilización y terrazas",
+   "telefono": "+56900009009",
+   "correo": "postventa@s10.ficticio.cl"
+  },
+  {
+   "id": "S11",
+   "nombre": "Ascensores Cumbre SpA",
+   "especialidad": "Ascensores",
+   "telefono": "+56900009010",
+   "correo": "postventa@s11.ficticio.cl"
+  }
+ ],
+ "casos_previos": [
+  {
+   "id": "C0001",
+   "depto": "1004",
+   "fecha": "2028-11-25",
+   "descripcion": "Bisagra descolgada en mueble de cocina",
+   "recinto": "Cocina",
+   "elemento": "Muebles base y mural, cubierta cuarzo",
+   "partida": "4.13",
+   "subcontrato": "S09",
+   "resultado": "reparado",
+   "dias_solucion": 5,
+   "nota": 5
+  },
+  {
+   "id": "C0002",
+   "depto": "807",
+   "fecha": "2028-12-02",
+   "descripcion": "Calefont se apaga al abrir dos llaves",
+   "recinto": "Acceso/Logia",
+   "elemento": "Calefont ionizado 11 L",
+   "partida": "5.5",
+   "subcontrato": "S03",
+   "resultado": "reparado",
+   "dias_solucion": 7,
+   "nota": 5
+  },
+  {
+   "id": "C0003",
+   "depto": "507",
+   "fecha": "2028-12-07",
+   "descripcion": "Diferencial salta al usar encimera",
+   "recinto": "Cocina",
+   "elemento": "Encimera de inducción (circuito C5)",
+   "partida": "6.1",
+   "subcontrato": "S04",
+   "resultado": "reparado",
+   "dias_solucion": 12,
+   "nota": 3
+  },
+  {
+   "id": "C0004",
+   "depto": "204",
+   "fecha": "2028-12-15",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 4
+  },
+  {
+   "id": "C0005",
+   "depto": "1102",
+   "fecha": "2028-12-30",
+   "descripcion": "Puerta interior roza el piso",
+   "recinto": "Dormitorio",
+   "elemento": "Puerta interior",
+   "partida": "4.12",
+   "subcontrato": "S09",
+   "resultado": "reparado",
+   "dias_solucion": 5,
+   "nota": 4
+  },
+  {
+   "id": "C0006",
+   "depto": "202",
+   "fecha": "2029-01-21",
+   "descripcion": "Diferencial salta al usar encimera",
+   "recinto": "Cocina",
+   "elemento": "Encimera de inducción (circuito C5)",
+   "partida": "6.1",
+   "subcontrato": "S04",
+   "resultado": "reparado",
+   "dias_solucion": 12,
+   "nota": 4
+  },
+  {
+   "id": "C0007",
+   "depto": "302",
+   "fecha": "2029-01-23",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 4
+  },
+  {
+   "id": "C0008",
+   "depto": "1203",
+   "fecha": "2029-01-25",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 15,
+   "nota": 5
+  },
+  {
+   "id": "C0009",
+   "depto": "902",
+   "fecha": "2029-01-31",
+   "descripcion": "Fisura en unión de placas de tabique",
+   "recinto": "Dormitorio",
+   "elemento": "Tabique yeso-cartón",
+   "partida": "4.1",
+   "subcontrato": "S05",
+   "resultado": "reparado",
+   "dias_solucion": 5,
+   "nota": 4
+  },
+  {
+   "id": "C0010",
+   "depto": "701",
+   "fecha": "2029-02-07",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 21,
+   "nota": 4
+  },
+  {
+   "id": "C0011",
+   "depto": "1004",
+   "fecha": "2029-02-11",
+   "descripcion": "Calefont se apaga al abrir dos llaves",
+   "recinto": "Acceso/Logia",
+   "elemento": "Calefont ionizado 11 L",
+   "partida": "5.5",
+   "subcontrato": "S03",
+   "resultado": "reparado",
+   "dias_solucion": 15,
+   "nota": 5
+  },
+  {
+   "id": "C0012",
+   "depto": "405",
+   "fecha": "2029-02-16",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 4
+  },
+  {
+   "id": "C0013",
+   "depto": "1406",
+   "fecha": "2029-02-18",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 4
+  },
+  {
+   "id": "C0014",
+   "depto": "606",
+   "fecha": "2029-02-24",
+   "descripcion": "Diferencial salta al usar encimera",
+   "recinto": "Cocina",
+   "elemento": "Encimera de inducción (circuito C5)",
+   "partida": "6.1",
+   "subcontrato": "S04",
+   "resultado": "reparado",
+   "dias_solucion": 9,
+   "nota": 3
+  },
+  {
+   "id": "C0015",
+   "depto": "1103",
+   "fecha": "2029-03-10",
+   "descripcion": "Fisura en unión de placas de tabique",
+   "recinto": "Dormitorio",
+   "elemento": "Tabique yeso-cartón",
+   "partida": "4.1",
+   "subcontrato": "S05",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 9,
+   "nota": 5
+  },
+  {
+   "id": "C0016",
+   "depto": "607",
+   "fecha": "2029-03-16",
+   "descripcion": "Puerta interior roza el piso",
+   "recinto": "Dormitorio",
+   "elemento": "Puerta interior",
+   "partida": "4.12",
+   "subcontrato": "S09",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 7,
+   "nota": 4
+  },
+  {
+   "id": "C0017",
+   "depto": "906",
+   "fecha": "2029-03-19",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 5
+  },
+  {
+   "id": "C0018",
+   "depto": "805",
+   "fecha": "2029-03-20",
+   "descripcion": "Diferencial salta al usar encimera",
+   "recinto": "Cocina",
+   "elemento": "Encimera de inducción (circuito C5)",
+   "partida": "6.1",
+   "subcontrato": "S04",
+   "resultado": "reparado",
+   "dias_solucion": 7,
+   "nota": 5
+  },
+  {
+   "id": "C0019",
+   "depto": "1204",
+   "fecha": "2029-03-26",
+   "descripcion": "Calefont se apaga al abrir dos llaves",
+   "recinto": "Acceso/Logia",
+   "elemento": "Calefont ionizado 11 L",
+   "partida": "5.5",
+   "subcontrato": "S03",
+   "resultado": "reparado",
+   "dias_solucion": 3,
+   "nota": 4
+  },
+  {
+   "id": "C0020",
+   "depto": "201",
+   "fecha": "2029-03-26",
+   "descripcion": "Calefont se apaga al abrir dos llaves",
+   "recinto": "Acceso/Logia",
+   "elemento": "Calefont ionizado 11 L",
+   "partida": "5.5",
+   "subcontrato": "S03",
+   "resultado": "reparado",
+   "dias_solucion": 9,
+   "nota": 4
+  },
+  {
+   "id": "C0021",
+   "depto": "1408",
+   "fecha": "2029-03-31",
+   "descripcion": "Pintura soplada por humedad en baño",
+   "recinto": "Baño 1",
+   "elemento": "Cielo yeso-cartón RH",
+   "partida": "4.3",
+   "subcontrato": "S05",
+   "resultado": "reparado",
+   "dias_solucion": 21,
+   "nota": 3
+  },
+  {
+   "id": "C0022",
+   "depto": "1102",
+   "fecha": "2029-04-15",
+   "descripcion": "Goteo en llave de paso bajo lavaplatos",
+   "recinto": "Cocina",
+   "elemento": "Alimentación agua fría/caliente",
+   "partida": "5.1",
+   "subcontrato": "S02",
+   "resultado": "reparado",
+   "dias_solucion": 5,
+   "nota": 3
+  },
+  {
+   "id": "C0023",
+   "depto": "1204",
+   "fecha": "2029-04-17",
+   "descripcion": "Diferencial salta al usar encimera",
+   "recinto": "Cocina",
+   "elemento": "Encimera de inducción (circuito C5)",
+   "partida": "6.1",
+   "subcontrato": "S04",
+   "resultado": "reparado",
+   "dias_solucion": 5,
+   "nota": 4
+  },
+  {
+   "id": "C0024",
+   "depto": "1305",
+   "fecha": "2029-04-20",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 5,
+   "nota": 4
+  },
+  {
+   "id": "C0025",
+   "depto": "1305",
+   "fecha": "2029-05-01",
+   "descripcion": "Bisagra descolgada en mueble de cocina",
+   "recinto": "Cocina",
+   "elemento": "Muebles base y mural, cubierta cuarzo",
+   "partida": "4.13",
+   "subcontrato": "S09",
+   "resultado": "reparado",
+   "dias_solucion": 9,
+   "nota": 4
+  },
+  {
+   "id": "C0026",
+   "depto": "302",
+   "fecha": "2029-05-01",
+   "descripcion": "Pintura soplada por humedad en baño",
+   "recinto": "Baño",
+   "elemento": "Cielo yeso-cartón RH",
+   "partida": "4.3",
+   "subcontrato": "S05",
+   "resultado": "reparado",
+   "dias_solucion": 21,
+   "nota": 5
+  },
+  {
+   "id": "C0027",
+   "depto": "406",
+   "fecha": "2029-05-03",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 5
+  },
+  {
+   "id": "C0028",
+   "depto": "1408",
+   "fecha": "2029-06-01",
+   "descripcion": "Diferencial salta al usar encimera",
+   "recinto": "Cocina",
+   "elemento": "Encimera de inducción (circuito C5)",
+   "partida": "6.1",
+   "subcontrato": "S04",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 7,
+   "nota": 4
+  },
+  {
+   "id": "C0029",
+   "depto": "807",
+   "fecha": "2029-06-12",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 4
+  },
+  {
+   "id": "C0030",
+   "depto": "1201",
+   "fecha": "2029-06-15",
+   "descripcion": "Puerta interior roza el piso",
+   "recinto": "Dormitorio",
+   "elemento": "Puerta interior",
+   "partida": "4.12",
+   "subcontrato": "S09",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 5,
+   "nota": 4
+  },
+  {
+   "id": "C0031",
+   "depto": "304",
+   "fecha": "2029-06-20",
+   "descripcion": "Goteo en llave de paso bajo lavaplatos",
+   "recinto": "Cocina",
+   "elemento": "Alimentación agua fría/caliente",
+   "partida": "5.1",
+   "subcontrato": "S02",
+   "resultado": "reparado",
+   "dias_solucion": 3,
+   "nota": 4
+  },
+  {
+   "id": "C0032",
+   "depto": "107",
+   "fecha": "2029-06-21",
+   "descripcion": "Goteo en llave de paso bajo lavaplatos",
+   "recinto": "Cocina",
+   "elemento": "Alimentación agua fría/caliente",
+   "partida": "5.1",
+   "subcontrato": "S02",
+   "resultado": "reparado",
+   "dias_solucion": 15,
+   "nota": 3
+  },
+  {
+   "id": "C0033",
+   "depto": "202",
+   "fecha": "2029-07-04",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 15,
+   "nota": 4
+  },
+  {
+   "id": "C0034",
+   "depto": "1208",
+   "fecha": "2029-07-15",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 15,
+   "nota": 5
+  },
+  {
+   "id": "C0035",
+   "depto": "507",
+   "fecha": "2029-07-26",
+   "descripcion": "Goteo en llave de paso bajo lavaplatos",
+   "recinto": "Cocina",
+   "elemento": "Alimentación agua fría/caliente",
+   "partida": "5.1",
+   "subcontrato": "S02",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 7,
+   "nota": 4
+  },
+  {
+   "id": "C0036",
+   "depto": "1102",
+   "fecha": "2029-07-31",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 12,
+   "nota": 5
+  },
+  {
+   "id": "C0037",
+   "depto": "808",
+   "fecha": "2029-09-07",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 4
+  },
+  {
+   "id": "C0038",
+   "depto": "808",
+   "fecha": "2029-09-22",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 12,
+   "nota": 3
+  },
+  {
+   "id": "C0039",
+   "depto": "708",
+   "fecha": "2029-09-26",
+   "descripcion": "Fisura en unión de placas de tabique",
+   "recinto": "Dormitorio",
+   "elemento": "Tabique yeso-cartón",
+   "partida": "4.1",
+   "subcontrato": "S05",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 3,
+   "nota": 5
+  },
+  {
+   "id": "C0040",
+   "depto": "1401",
+   "fecha": "2029-10-08",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 7,
+   "nota": 4
+  },
+  {
+   "id": "C0041",
+   "depto": "1201",
+   "fecha": "2029-10-12",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 3,
+   "nota": 3
+  },
+  {
+   "id": "C0042",
+   "depto": "1404",
+   "fecha": "2029-11-01",
+   "descripcion": "Goteo en llave de paso bajo lavaplatos",
+   "recinto": "Cocina",
+   "elemento": "Alimentación agua fría/caliente",
+   "partida": "5.1",
+   "subcontrato": "S02",
+   "resultado": "reparado",
+   "dias_solucion": 21,
+   "nota": 4
+  },
+  {
+   "id": "C0043",
+   "depto": "1402",
+   "fecha": "2029-11-10",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 9,
+   "nota": 5
+  },
+  {
+   "id": "C0044",
+   "depto": "1004",
+   "fecha": "2029-11-12",
+   "descripcion": "Goteo en llave de paso bajo lavaplatos",
+   "recinto": "Cocina",
+   "elemento": "Alimentación agua fría/caliente",
+   "partida": "5.1",
+   "subcontrato": "S02",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 21,
+   "nota": 3
+  },
+  {
+   "id": "C0045",
+   "depto": "1407",
+   "fecha": "2029-12-05",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 5
+  },
+  {
+   "id": "C0046",
+   "depto": "703",
+   "fecha": "2029-12-16",
+   "descripcion": "Puerta interior roza el piso",
+   "recinto": "Dormitorio",
+   "elemento": "Puerta interior",
+   "partida": "4.12",
+   "subcontrato": "S09",
+   "resultado": "reparado",
+   "dias_solucion": 12,
+   "nota": 5
+  },
+  {
+   "id": "C0047",
+   "depto": "601",
+   "fecha": "2029-12-22",
+   "descripcion": "Diferencial salta al usar encimera",
+   "recinto": "Cocina",
+   "elemento": "Encimera de inducción (circuito C5)",
+   "partida": "6.1",
+   "subcontrato": "S04",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 9,
+   "nota": 4
+  },
+  {
+   "id": "C0048",
+   "depto": "708",
+   "fecha": "2030-01-03",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 3,
+   "nota": 3
+  },
+  {
+   "id": "C0049",
+   "depto": "408",
+   "fecha": "2030-01-04",
+   "descripcion": "Calefont se apaga al abrir dos llaves",
+   "recinto": "Acceso/Logia",
+   "elemento": "Calefont ionizado 11 L",
+   "partida": "5.5",
+   "subcontrato": "S03",
+   "resultado": "reparado",
+   "dias_solucion": 15,
+   "nota": 4
+  },
+  {
+   "id": "C0050",
+   "depto": "1101",
+   "fecha": "2030-01-07",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 12,
+   "nota": 3
+  },
+  {
+   "id": "C0051",
+   "depto": "405",
+   "fecha": "2030-01-22",
+   "descripcion": "Piso fotolaminado levantado junto a terraza",
+   "recinto": "Estar-Comedor",
+   "elemento": "Piso fotolaminado",
+   "partida": "4.5",
+   "subcontrato": "S07",
+   "resultado": "reparado",
+   "dias_solucion": 12,
+   "nota": 4
+  },
+  {
+   "id": "C0052",
+   "depto": "605",
+   "fecha": "2030-02-08",
+   "descripcion": "Fisura en unión de placas de tabique",
+   "recinto": "Dormitorio",
+   "elemento": "Tabique yeso-cartón",
+   "partida": "4.1",
+   "subcontrato": "S05",
+   "resultado": "reparado",
+   "dias_solucion": 5,
+   "nota": 5
+  },
+  {
+   "id": "C0053",
+   "depto": "1401",
+   "fecha": "2030-02-16",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 3,
+   "nota": 3
+  },
+  {
+   "id": "C0054",
+   "depto": "501",
+   "fecha": "2030-02-19",
+   "descripcion": "Puerta interior roza el piso",
+   "recinto": "Dormitorio",
+   "elemento": "Puerta interior",
+   "partida": "4.12",
+   "subcontrato": "S09",
+   "resultado": "reparado",
+   "dias_solucion": 12,
+   "nota": 3
+  },
+  {
+   "id": "C0055",
+   "depto": "1004",
+   "fecha": "2030-03-12",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reabierto y reparado",
+   "dias_solucion": 9,
+   "nota": 3
+  },
+  {
+   "id": "C0056",
+   "depto": "701",
+   "fecha": "2030-03-16",
+   "descripcion": "Fisura en unión de placas de tabique",
+   "recinto": "Dormitorio",
+   "elemento": "Tabique yeso-cartón",
+   "partida": "4.1",
+   "subcontrato": "S05",
+   "resultado": "reparado",
+   "dias_solucion": 9,
+   "nota": 4
+  },
+  {
+   "id": "C0057",
+   "depto": "1402",
+   "fecha": "2030-03-25",
+   "descripcion": "Condensación en ventanas en invierno (uso)",
+   "recinto": "Dormitorio",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": null,
+   "subcontrato": null,
+   "resultado": "uso y mantención, sin visita",
+   "dias_solucion": 0,
+   "nota": 4
+  },
+  {
+   "id": "C0058",
+   "depto": "1301",
+   "fecha": "2030-03-30",
+   "descripcion": "Bisagra descolgada en mueble de cocina",
+   "recinto": "Cocina",
+   "elemento": "Muebles base y mural, cubierta cuarzo",
+   "partida": "4.13",
+   "subcontrato": "S09",
+   "resultado": "reparado",
+   "dias_solucion": 7,
+   "nota": 5
+  },
+  {
+   "id": "C0059",
+   "depto": "108",
+   "fecha": "2030-04-20",
+   "descripcion": "Fisura en unión de placas de tabique",
+   "recinto": "Dormitorio",
+   "elemento": "Tabique yeso-cartón",
+   "partida": "4.1",
+   "subcontrato": "S05",
+   "resultado": "reparado",
+   "dias_solucion": 12,
+   "nota": 4
+  },
+  {
+   "id": "C0060",
+   "depto": "1303",
+   "fecha": "2030-04-21",
+   "descripcion": "Filtración en sello perimetral de ventana con lluvia",
+   "recinto": "Estar-Comedor",
+   "elemento": "Ventana PVC termopanel DVH 4-12-4",
+   "partida": "4.10",
+   "subcontrato": "S08",
+   "resultado": "reparado",
+   "dias_solucion": 12,
+   "nota": 5
+  }
+ ]
+}

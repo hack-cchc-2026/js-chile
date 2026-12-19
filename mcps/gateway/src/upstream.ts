@@ -4,6 +4,7 @@
 /** server_id → nombre del Service Binding en wrangler.jsonc. Para sumar un dominio: binding + una línea aquí. */
 export const DOMINIOS: Record<string, keyof Env> = {
 	conocimiento: "CONOCIMIENTO",
+	postventa: "POSTVENTA",
 };
 
 export type UpstreamTool = {
