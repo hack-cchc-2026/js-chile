@@ -99,15 +99,36 @@
     $("sugs").replaceChildren(...lista.map(([txt, fn, cls]) => { const b = document.createElement("button"); b.textContent = txt; if (cls) b.className = cls; b.onclick = () => { if (ocupado) return; $("sugs").replaceChildren(); fn(); }; return b; }));
   }
   const verInmo = () => { if ($("inmo").hidden) $("verInmo").click(); };
-  function guia() {
-    if (ocupado) return;
-    const hayBotones = [...document.querySelectorAll("#chat .bts")].some((b) => b.querySelector("button:not(:disabled)"));
-    if (turns.length && estado < 1 && !fotoEnviada && !flujoMant && !hayBotones)
-      return chips([["📷 Mandar foto + «Desde ayer en la noche»", () => { adjuntarFoto(); window.enviar("Desde ayer en la noche"); }]]);
-    if (estado === 3 && !aprobado) return chips([["🏢 Inmobiliaria: aprobar la visita desde el correo", () => { verInmo(); window.aprobar(); }, "rol"]]);
-    if (estado === 4 && aprobado && !$("evVisita").hidden) return chips([["🔧 Técnico: terminar la visita", () => $("evVisita").click(), "rol"]]);
-    if (estado >= 7 && !hayBotones) return chips([["🔔 Recibir aviso de mantención", () => $("avisoMant").click(), "rol"], ["📋 Ver mi depto al día", () => window.enviar("📋 Ver mi depto al día")]]);
+  function botonesVivos() {
+    const ch = $("chat"); const cli = [...ch.querySelectorAll(".m.c")].pop();
+    return [...ch.querySelectorAll(".bts")].some((w) => w.querySelector("button:not(:disabled)") && (!cli || (cli.compareDocumentPosition(w) & Node.DOCUMENT_POSITION_FOLLOWING)));
   }
+  const textoAgente = () => ([...$("chat").querySelectorAll(".m.a")].pop()?.textContent || "");
+  function guia() {
+    if (ocupado || !turns.length || botonesVivos()) return;
+    const txt = textoAgente();
+    const enviarChip = (t) => [t, () => window.enviar(t)];
+    if (estado === 3 && !aprobado) return chips([["🏢 Inmobiliaria: aprobar la visita desde el correo", () => { verInmo(); window.aprobar(); }, "rol"]]);
+    if (estado === 4 && !$("evVisita").hidden) return chips([["🔧 Técnico: terminar la visita", () => $("evVisita").click(), "rol"]]);
+    if (estado >= 7 || (estado < 0 && turns.length)) {
+      const l = [];
+      if (/foto/i.test(txt) && !/registrad/i.test(txt) && flujoMant) l.push(enviarChip("Registrar sin foto"));
+      l.push(["🔔 Recibir aviso de mantención", () => $("avisoMant").click(), "rol"], enviarChip("📋 Ver mi depto al día"));
+      if (estado < 0) l.push(enviarChip("Hola, me gotea el agua bajo el lavaplatos"));
+      return chips(l);
+    }
+    if (estado === 6) return chips([enviarChip("5 · Excelente"), enviarChip("4 · Buena"), enviarChip("3 · Regular")]);
+    if (estado === 5) return chips([enviarChip("Sí, quedó bien"), enviarChip("Sigue el problema")]);
+    if (estado === 2) return chips([enviarChip("El primer horario que tengas")]);
+    if (estado <= 1) {
+      const l = [];
+      if (!fotoEnviada) l.push(["📷 Mandar foto + «Desde ayer en la noche»", () => { adjuntarFoto(); window.enviar("Desde ayer en la noche"); }]);
+      else l.push(enviarChip("Desde ayer en la noche"));
+      if (estado === 1) l.push(enviarChip("Es la cañería del agua bajo el lavaplatos"));
+      return chips(l);
+    }
+  }
+  setInterval(() => { if (!ocupado && !$("sugs").children.length) guia(); }, 1200);
   window.agGuia = guia;
   const _env2 = window.enviar;
   window.enviar = async function (t, e) { if (!ocupado) $("sugs").replaceChildren(); await _env2(t, e); setTimeout(guia, 60); };

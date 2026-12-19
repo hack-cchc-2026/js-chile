@@ -15,13 +15,29 @@ const mock = `window.claude={use:async(n)=>{ if(n!=='sample') return null;
   if(!window.__caso){ window.__caso=1; await T.postventa_preparar_caso.execute({depto:'804',descripcion:'Filtración bajo lavaplatos',partida:'5.1',recinto:'Cocina'},s); return {text:'Listo, se lo paso a la inmobiliaria.'};}
   return {text:'ok'};
  }; f.limits=async()=>({maxPromptBytes:262144,tools:{maxCount:10},images:{maxCount:5,maxInputBytes:2e7,mediaTypes:['image/jpeg']}}); return f;}};`;
+const mock2 = `window.claude={use:async(n)=>{ if(n!=='sample') return null;
+ const f=async(input,opts)=>{ await new Promise(r=>setTimeout(r,200)); const T=Object.fromEntries(opts.tools.map(t=>[t.name,t])); const s={signal:opts.signal};
+  const last=String(input[input.length-1].content);
+  if(/^\\[SISTEMA\\].*aprob/i.test(last)) return {text:'Confirmado: va Sanitarias del Sur.'};
+  if(/^\\[SISTEMA\\]/i.test(last)) return {text:'El técnico terminó. ¿Quedó resuelto?'};
+  if(/gotea/.test(last)){ const p=await T.mostrar_plano.execute({recinto:'Cocina'},s); return {text:'Hola Francisca, te marqué la cocina. ¿Me mandas una foto y desde cuándo?'};}
+  if(/ayer/.test(last)) return {text:'Gracias.\\n[LISTA] ¿Qué está fallando? | Alimentación agua fría | Desagüe | Llave de paso'};
+  if(/Alimentaci/.test(last)){ const c=await T.mostrar_cobertura.execute({partida:'5.1'},s); const h=await T.postventa_horarios_disponibles.execute({subcontrato:c.subcontrato.id},s); return {text:'Cubierto.\\n[BOTONES] lun 10 jun, 15:00 | mar 11 jun, 09:00'};}
+  if(/lun 10|mar 11|primer horario/.test(last)){ await T.postventa_preparar_caso.execute({depto:'804',descripcion:'Filtración',partida:'5.1',recinto:'Cocina'},s); return {text:'Reservado, la inmobiliaria confirma en minutos.'};}
+  if(/qued/i.test(last)) return {text:'¡Bien! ¿Qué nota le pones?'};
+  if(/^\\s*5/.test(last)) return {text:'Gracias.'};
+  if(/Ya lo hice/.test(last)) return {text:'¡Bien! Mándame una foto si quieres.'};
+  if(/Registrar sin foto/.test(last)){ await T.registrar_mantencion.execute({id:'M1'},s); return {text:'Registrada.'};}
+  if(/mi depto/i.test(last)){ await T.mostrar_ficha_depto.execute({},s); return {text:'Tu ficha.'};}
+  return {text:'ok'};
+ }; f.limits=async()=>({maxPromptBytes:262144,tools:{maxCount:20},images:{maxCount:5,maxInputBytes:2e7,mediaTypes:['image/jpeg']}}); return f;}};`;
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = [];
   pg.on("pageerror", (e) => errs.push(String(e)));
   pg.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
-  if (!process.env.NOMOCK) await pg.addInitScript(mock);
+  if (!process.env.NOMOCK) await pg.addInitScript(process.env.MOCK2 ? mock2 : mock);
   await pg.goto("file://"+require("path").resolve(__dirname,"../dist/chat.html"));
   await pg.waitForTimeout(800);
   await pg.screenshot({ path: "/tmp/a0.png" });
@@ -35,7 +51,7 @@ const mock = `window.claude={use:async(n)=>{ if(n!=='sample') return null;
     if (bts.length) {
       if (bts.length === 1 && bts[0].startsWith("☰")) { await pg.click("#chat .bts >> nth=-1 >> button"); await pg.waitForTimeout(800); const op = await pg.$$eval("#sheetL button", (x) => x.map((y) => y.textContent)); const o = op.find((t) => pref[0].test(t)) || op[0]; await pg.click(`#sheetL button >> text="${o}"`); }
       else { const o = bts.find((t) => pref.some((r) => r.test(t))) || bts[0]; await pg.click(`#chat .bts >> nth=-1 >> button >> text="${o}"`); }
-    } else if (sug.length) { const o = sug.find((t) => /aviso/.test(t) && !(globalThis.av)) ; if (o) globalThis.av = 1; await pg.click(`#sugs button >> text="${o || sug[sug.length - 1]}"`); }
+    } else if (sug.length) { const o = sug.find((t) => /aviso/.test(t) && !(globalThis.av)) || sug.find((t) => /registrar/i.test(t)) || (globalThis.av ? sug.find((t)=>/depto/.test(t)) : null) || sug[0]; if (/aviso/.test(o)) globalThis.av = 1; await pg.click(`#sugs button >> text="${o}"`); }
     else break;
     await libre();
     if (await pg.evaluate(() => !!document.querySelector(".m.card .fi-bt")) && globalThis.av && i > 10) break;
