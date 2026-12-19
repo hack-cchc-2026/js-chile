@@ -64,7 +64,7 @@ Un **Worker gateway** (`mcps/gateway`, desplegado como `js-chile-mcp`) es el ún
 **Pendiente** (actualizar esta lista al avanzar):
 - Probar el login y una llamada a tool por el gateway.
 - Tools de dominio: `postventa` listo (solo lectura). Falta el Worker de canales (webhook de WhatsApp, correo a la inmobiliaria, D1 para casos y R2 para fotos).
-- Demo de prueba: `demo/whatsapp/` (simulador de WhatsApp con el agente Llave; regenerar con `node demo/whatsapp/build.mjs` tras cambiar `mcps/postventa` o `data/knowledge/postventa`).
+- Demo de prueba: `demo/whatsapp/` (app Next.js + Tailwind con el agente Llave; `npm install && npm run dev` con `ANTHROPIC_API_KEY` en `.env.local`; copia la lógica de `mcps/postventa` sola al arrancar).
 - Deploy de `mcps/postventa` y del gateway con el binding `POSTVENTA`.
 - Pasar las instrucciones del agente (`data/agent/instructions.md`, ya escritas para postventa) al campo `instructions` del gateway.
 - Política por tool, y pasar la identidad del usuario a los dominios si hace falta.

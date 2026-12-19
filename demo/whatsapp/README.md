@@ -1,27 +1,34 @@
-# Demo: Llave por WhatsApp
+# Demo: Llave por WhatsApp (Next.js + Tailwind)
 
-Simulador de WhatsApp para probar el agente de postventa **Llave** de punta a punta. El agente es Claude con las reglas de `data/agent/instructions.md` y usa las tools `postventa_*` y `conocimiento_buscar` del gateway js-chile. Si el conector no está disponible, usa una copia local de los mismos datos (la lógica de `mcps/postventa/src/postventa.ts` incrustada en la página).
+Simulador de WhatsApp para mostrar el agente de postventa **Llave** en la demo. El propietario escribe en el teléfono; Llave (Claude, `claude-opus-5-5`) usa las tools de postventa del repo para identificar el depto, aplicar la garantía legal, encontrar al subcontrato y ofrecer horarios. La vista de la inmobiliaria (correo para aprobar e informe de cierre) está oculta por defecto y se abre con un botón.
 
-Versión en vivo (artifact de Claude): https://claude.ai/artifact/Sgip9S6WsnymrgssytMuMa
+La lógica y los datos no se duplican: `npm run dev` y `npm run build` copian `mcps/postventa/src/postventa.ts`, la ficha del edificio y `data/knowledge/postventa/` a `lib/generated/` (no se comitea).
+
+## Correr
+
+```
+cd demo/whatsapp
+npm install
+cp .env.example .env.local   # y pon tu ANTHROPIC_API_KEY (o usa `ant auth login`)
+npm run dev                   # http://localhost:3000
+```
+
+La key solo vive en `.env.local` (ignorado por git) y se usa en el servidor (`app/api/chat/route.ts`); nunca llega al navegador.
+
+## Camino feliz (depto 804, Francisca)
+
+1. Toca "Hola, me gotea el agua bajo el lavaplatos".
+2. Llave saluda por el nombre y pide foto y desde cuándo. Adjunta una foto con 📷 o responde "desde ayer".
+3. Llave revisa ficha, garantía y responsable, dice que está cubierto (instalaciones, hasta 26-09-2033), que va Sanitarias del Sur y ofrece 3 horarios. Elige uno.
+4. Aparece **Aprobar como inmobiliaria** bajo el teléfono (es el botón del correo). Tócalo.
+5. Llave confirma la visita. Toca **El técnico terminó la visita**.
+6. Responde **Sí, quedó bien** y elige la nota. Con **Ver lo que recibe la inmobiliaria** se ve el correo y el informe de cierre.
 
 ## Archivos
 
-- `template.html`: la interfaz (chat, botones y listas de WhatsApp, foto, panel con tools, correo a la inmobiliaria e informe de cierre).
-- `build.mjs`: genera `index.html` incrustando la ficha del edificio, la lógica de postventa y la KB. Correr después de cambiar `mcps/postventa` o `data/knowledge/postventa`:
+- `components/Chat.tsx`: la interfaz (burbujas, botones y listas de WhatsApp, foto, controles de la demo y vista de la inmobiliaria).
+- `lib/agente.ts`: system prompt, tools y loop con la API de Claude (con fallback del servidor si el modelo rechaza).
+- `app/api/chat/route.ts`: endpoint que recibe el historial y el mensaje nuevo.
+- `scripts/sync.mjs`: copia la lógica y los datos de postventa.
 
-```
-node demo/whatsapp/build.mjs
-```
-
-- `index.html`: generado. Funciona como artifact dentro de Claude, que le da acceso a Claude (`sample`) y al conector (`mcp`). Abierto fuera de Claude se ve la interfaz, pero el agente no responde.
-
-## Camino feliz (depto 804, teléfono +56900000804)
-
-1. "Hola, me gotea el agua bajo el lavaplatos".
-2. Llave saluda a Francisca y pide foto y desde cuándo. Adjuntar foto o responder sin foto.
-3. Llave usa `ficha_depto`, `consultar_cobertura`, `buscar_responsable` y `horarios_disponibles`: partida 5.1, instalaciones 5 años hasta 2033-09-26, Sanitarias del Sur, 3 horarios como botones.
-4. Al elegir horario, `preparar_caso` arma el correo a la inmobiliaria. Aprobar desde el panel.
-5. Llave confirma la visita. Simular "El técnico terminó la visita".
-6. "Sí, quedó bien" → encuesta 1 a 5 → informe de cierre.
-
-Nada se envía de verdad: el envío real de WhatsApp y correo lo hará el Worker de canales (pendiente).
+Nada se envía a WhatsApp ni a correos reales: eso lo hará el Worker de canales (pendiente).
