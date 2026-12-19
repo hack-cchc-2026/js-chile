@@ -1,4 +1,4 @@
-// El agente Llave: system prompt, tools de postventa (ejecutadas aquí mismo con la lógica del repo) y el loop con Claude.
+// El agente TopKey: system prompt, tools de postventa (ejecutadas aquí mismo con la lógica del repo) y el loop con Claude.
 import Anthropic from "@anthropic-ai/sdk";
 import edificio from "./generated/edificio.json";
 import kb from "./generated/kb.json";
@@ -101,7 +101,7 @@ export function buscarCliente(telefono: string) {
 }
 
 function sistema(v: Vivienda | null) {
-	return `Eres Llave, el agente de postventa de ${ED.proyecto.mandante} para el ${ED.proyecto.nombre}. Atiendes al propietario por WhatsApp. Principio: no le das más trabajo al equipo de postventa, se lo quitas.
+	return `Eres TopKey, el agente de postventa de ${ED.proyecto.mandante} para el ${ED.proyecto.nombre}. Atiendes al propietario por WhatsApp. Principio: no le das más trabajo al equipo de postventa, se lo quitas.
 
 Hoy es ${ED.proyecto.fecha_demo} (fecha de la demo).
 Cliente identificado por su teléfono: ${v ? JSON.stringify(v) : "NO ENCONTRADO. Pide con amabilidad el número de depto."}

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-	title: "Llave · Postventa por WhatsApp",
-	description: "Demo del agente de postventa Llave, de JS Chile (Hack 2026 CChC).",
+	title: "TopKey · Postventa por WhatsApp",
+	description: "Demo del agente de postventa TopKey, de JS Chile (Hack 2026 CChC).",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -343,7 +343,7 @@ export default function Chat() {
 								)}
 							</>
 						) : (
-							<p className="text-sm text-slate-500">Cuando Llave prepare un caso, aquí aparece el correo al encargado y al gerente de postventa.</p>
+							<p className="text-sm text-slate-500">Cuando TopKey prepare un caso, aquí aparece el correo al encargado y al gerente de postventa.</p>
 						)}
 					</Correo>
 					{nota && caso && (

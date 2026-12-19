@@ -1,6 +1,6 @@
-# Demo: Llave por WhatsApp (Next.js + Tailwind)
+# Demo: TopKey por WhatsApp (Next.js + Tailwind)
 
-Simulador de WhatsApp para mostrar el agente de postventa **Llave** en la demo. El propietario escribe en el teléfono; Llave (Claude, `claude-opus-5-5`) usa las tools de postventa del repo para identificar el depto, aplicar la garantía legal, encontrar al subcontrato y ofrecer horarios. La vista de la inmobiliaria (correo para aprobar e informe de cierre) está oculta por defecto y se abre con un botón.
+Simulador de WhatsApp para mostrar el agente de postventa **TopKey** en la demo. El propietario escribe en el teléfono; TopKey (Claude, `claude-opus-5-5`) usa las tools de postventa del repo para identificar el depto, aplicar la garantía legal, encontrar al subcontrato y ofrecer horarios. La vista de la inmobiliaria (correo para aprobar e informe de cierre) está oculta por defecto y se abre con un botón.
 
 La lógica y los datos no se duplican: `npm run dev` y `npm run build` copian `mcps/postventa/src/postventa.ts`, la ficha del edificio y `data/knowledge/postventa/` a `lib/generated/` (no se comitea).
 
@@ -18,10 +18,10 @@ La key solo vive en `.env.local` (ignorado por git) y se usa en el servidor (`ap
 ## Camino feliz (depto 804, Francisca)
 
 1. Toca "Hola, me gotea el agua bajo el lavaplatos".
-2. Llave saluda por el nombre y pide foto y desde cuándo. Adjunta una foto con 📷 o responde "desde ayer".
-3. Llave revisa ficha, garantía y responsable, dice que está cubierto (instalaciones, hasta 26-09-2033), que va Sanitarias del Sur y ofrece 3 horarios. Elige uno.
+2. TopKey saluda por el nombre y pide foto y desde cuándo. Adjunta una foto con 📷 o responde "desde ayer".
+3. TopKey revisa ficha, garantía y responsable, dice que está cubierto (instalaciones, hasta 26-09-2033), que va Sanitarias del Sur y ofrece 3 horarios. Elige uno.
 4. Aparece **Aprobar como inmobiliaria** bajo el teléfono (es el botón del correo). Tócalo.
-5. Llave confirma la visita. Toca **El técnico terminó la visita**.
+5. TopKey confirma la visita. Toca **El técnico terminó la visita**.
 6. Responde **Sí, quedó bien** y elige la nota. Con **Ver lo que recibe la inmobiliaria** se ve el correo y el informe de cierre.
 
 ## Archivos
