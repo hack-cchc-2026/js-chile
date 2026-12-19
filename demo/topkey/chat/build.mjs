@@ -14,5 +14,5 @@ h = h.replace("__EDIFICIO__",()=>esc(JSON.stringify(JSON.parse(ed)))).replace("_
 h = h.replace("__PLANOS__",()=>esc(fs.readFileSync("../compartido/planos.json","utf8"))).replace("__FOTO__",()=>JSON.stringify("data:image/jpeg;base64,"+fs.readFileSync("../compartido/gotera.jpg").toString("base64")));
 const WM="data:image/png;base64,"+fs.readFileSync("../compartido/wordmark-claro.png").toString("base64"), TOKI="data:image/jpeg;base64,"+fs.readFileSync("../compartido/toki.jpg").toString("base64");
 h = h.replaceAll("__WM__",WM).replaceAll("__TOKI__",TOKI);
-h = h.replace("__MOTION__",()=>fs.readFileSync("../compartido/motion.js","utf8")).replace("__ANIM__",()=>fs.readFileSync("anim.js","utf8")).replace("__AGENTES__",()=>fs.readFileSync("agentes.js","utf8"));
+h = h.replace("__MOTION__",()=>fs.readFileSync("../compartido/motion.js","utf8")).replace("__ANIM__",()=>fs.readFileSync("anim.js","utf8")).replace("__GUION__",()=>fs.readFileSync("guion.js","utf8")).replace("__AGENTES__",()=>fs.readFileSync("agentes.js","utf8"));
 fs.writeFileSync("../dist/chat.html",h); console.log(h.length);

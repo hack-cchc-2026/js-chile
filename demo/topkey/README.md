@@ -41,6 +41,10 @@ Inmobiliaria (correo al encargado y gerente) ── aprueba en 1 clic ──► 
 - **La consola de agentes** muestra en vivo qué agente toma el caso, cada llamada real (`callTool «Samuel-angulo MCP» → postventa_…` o `copia local`), su latencia y su entrada/salida, el tiempo de respuesta de Claude y el estado del caso. Arriba indica **MCP en vivo** o **copia local**.
 - **Principio de diseño**: los agentes no le agregan trabajo al equipo de postventa; la inmobiliaria solo aprueba.
 
+### Modo sin Claude
+
+Claude y el conector MCP solo se le entregan a la página cuando la abre la cuenta dueña del artifact (o su organización). Si la abre otra cuenta, o el archivo `dist/chat.html` fuera de Claude, el chat pasa a **modo sin Claude**: el agente responde con un guion (`chat/guion.js`) pero las herramientas son las reales del motor de postventa, en copia local. La consola lo indica con "Guion" en vez de "Claude" y la etiqueta "sin Claude · copia local". Sirve para que cualquiera vea la demo y como plan B si falla Claude en vivo.
+
 ## Demo en vivo
 
 1. Abrir el chat dentro de Claude.
@@ -71,7 +75,8 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 - **Panel de la inmobiliaria**: multi-edificio, bandeja de casos con la conversación, mapa por piso, contratistas y "qué falla más" desde 60 casos históricos.
 - **Mapa de punta a punta** y referencias de UI de startups (Duolingo, Upkept, Clixifix, Fixflo, Plentific, Polygrade).
 - **Animaciones con Motion** en chat y panel.
-- **Demo automática y consola de agentes** con trazas de cada llamada al MCP.
+- **Demo automática y consola de agentes** con trazas de cada llamada al MCP y la hora exacta de cada paso.
+- **Modo sin Claude** para cuentas que no son la dueña del artifact y como plan B.
 - **Decisión**: se evaluó WhatsApp real con Kapso (sandbox gratis); no se logró conectar a tiempo y se usa el chat simulado para la demo.
 
 ## Limitaciones conocidas
@@ -88,4 +93,4 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 4. **Mantención (15 s)**: aviso proactivo y ficha "Mi depto al día": el propietario no pierde su garantía por falta de mantención.
 5. **Cierre (30 s)**: la garantía está en código con tests, una persona aprueba siempre, y lo pendiente es el Worker de canales (WhatsApp y correo reales).
 
-**Plan B**: si falla la red o Claude en vivo, mostrar el video del camino feliz grabado antes (pendiente de grabar).
+**Plan B**: si falla Claude en vivo, el chat sigue en modo sin Claude (abrir `dist/chat.html` o el artifact desde otra cuenta); además conviene tener un video del camino feliz.

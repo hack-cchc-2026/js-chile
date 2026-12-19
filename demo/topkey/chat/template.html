@@ -758,12 +758,17 @@ bloquear(false);
 (async () => {
   const use = (n) => (window.claude && typeof window.claude.use === "function" ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
   [sample, mcp] = await Promise.all([use("sample"), use("mcp")]);
+  if (!sample) await new Promise((r) => (document.readyState === "loading" ? addEventListener("DOMContentLoaded", r, { once: true }) : r()));
+  if (!sample && typeof window.crearGuion === "function") { sample = window.crearGuion(); window.MODO_GUION = true; setFuente("local"); fuenteActual = "local-forzado"; aviso("Modo sin Claude: esta cuenta no puede usar a Claude desde la página, así que el agente responde con un guion y las herramientas reales de postventa (copia local). Ábrela con la cuenta dueña para ver a Claude en vivo."); if (window.agModoGuion) window.agModoGuion(); }
   if (!sample) { aviso("Para chatear con el agente, abre esta página dentro de Claude (claude.ai o la app). Fuera de Claude se ve la interfaz pero el agente no responde."); $("send").disabled = true; return; }
   limites = await sample.limits().catch(() => null);
   if (!limites?.tools) aviso("Esta vista de Claude no permite que la página use tools, así que el agente no podrá consultar la ficha. Prueba en claude.ai desde el navegador o en la app de escritorio actualizada.");
   $("cam").disabled = !limites?.images;
   if (!mcp) { setFuente("local"); fuenteActual = fuenteActual || "local-forzado"; }
 })();
+</script>
+<script>
+__GUION__
 </script>
 <script>
 __AGENTES__

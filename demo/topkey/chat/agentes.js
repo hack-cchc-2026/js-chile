@@ -7,7 +7,7 @@
     postventa_horarios_disponibles: "Agenda", postventa_preparar_caso: "Caso",
     mostrar_ficha_depto: "Mantención", mantenciones_del_depto: "Mantención", registrar_mantencion: "Mantención", programar_recordatorio: "Mantención",
   };
-  const COL = { MCP: "#22c55e", Local: "#94a3b8", Orquestador: "#FD884C", Recepción: "#7dd3fc", Diagnóstico: "#c4b5fd", Garantía: "#86efac", Agenda: "#fcd34d", Caso: "#f9a8d4", Mantención: "#5eead4", Inmobiliaria: "#ffffff", Contratista: "#fda4af", Claude: "#D3DAE6" };
+  const COL = { Guion: "#fcd34d", MCP: "#22c55e", Local: "#94a3b8", Orquestador: "#FD884C", Recepción: "#7dd3fc", Diagnóstico: "#c4b5fd", Garantía: "#86efac", Agenda: "#fcd34d", Caso: "#f9a8d4", Mantención: "#5eead4", Inmobiliaria: "#ffffff", Contratista: "#fda4af", Claude: "#D3DAE6" };
   const reloj = () => { const d = new Date(); return d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + "." + String(d.getMilliseconds()).padStart(3, "0"); };
   const caja = $("agLog");
   function linea(agente, texto, detalle, cls) {
@@ -57,7 +57,7 @@
     if (!esEvento) linea("Orquestador", `mensaje del cliente${foto ? " + foto" : ""}: «${String(texto).slice(0, 60)}»`, null, "in");
     try { await window.cargarCliente(); } catch {}
     const ini = performance.now(); herramientas = 0;
-    const l = linea("Claude", "razona qué agente necesita el caso…", null, "run");
+    const quien = window.MODO_GUION ? "Guion" : "Claude"; const l = linea(quien, window.MODO_GUION ? "modo sin Claude: elige la respuesta del guion…" : "razona qué agente necesita el caso…", null, "run");
     await _enviar(texto, esEvento);
     l.d.classList.remove("run"); l.s.lastChild.textContent = ` respondió en ${((performance.now() - ini) / 1000).toFixed(1)} s · ${herramientas} herramienta${herramientas === 1 ? "" : "s"}`;
   };
@@ -65,12 +65,12 @@
   window.backend = async function (tool, input) {
     const ini = performance.now();
     try { const r = await _backend(tool, input); const ms = Math.round(performance.now() - ini); const enVivo = fuenteActual === "conector";
-      linea(enVivo ? "MCP" : "Local", `${enVivo ? "callTool «" + SERVER + "»" : "copia local del repo"} → ${tool} (${ms} ms)`, { herramienta: tool, entrada: input, origen: enVivo ? "conector MCP js-chile (gateway → Worker postventa)" : "copia local de postventa.ts en la página" }, enVivo ? "mcp" : "loc");
+      linea(enVivo ? "MCP" : "Local", `${enVivo ? "callTool MCP Toki" : "copia local del repo"} → ${tool} (${ms} ms)`, { herramienta: tool, entrada: input, origen: enVivo ? "MCP Toki (gateway → Worker postventa)" : "copia local de postventa.ts en la página" }, enVivo ? "mcp" : "loc");
       fuenteTag(); return r;
     } catch (e) { linea("MCP", `✗ ${tool}: ${e.message}`, null, "x"); fuenteTag(); throw e; }
   };
-  function fuenteTag() { const t = $("agFuente"); const v = fuenteActual === "conector"; t.textContent = v ? "MCP en vivo" : fuenteActual ? "copia local" : "conectando…"; t.className = v ? "mcp" : "loc"; }
-  window.agFuenteTag = fuenteTag; setTimeout(fuenteTag, 1500);
+  function fuenteTag() { const t = $("agFuente"); const v = fuenteActual === "conector"; t.textContent = window.MODO_GUION ? "sin Claude · copia local" : v ? "MCP Toki en vivo" : fuenteActual ? "copia local" : "conectando…"; t.className = v ? "mcp" : "loc"; }
+  window.agFuenteTag = fuenteTag; window.agModoGuion = () => { fuenteTag(); linea("Orquestador", "esta cuenta no puede usar a Claude desde la página: modo sin Claude (guion + herramientas reales en copia local)", null, "st"); }; setTimeout(fuenteTag, 1500);
   const _cargar = window.cargarCliente;
   window.cargarCliente = async function () {
     if (proyecto) return _cargar();
