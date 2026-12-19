@@ -2,18 +2,17 @@
 type: MCP Server
 title: MCP Conocimiento
 description: Servidor MCP de dominio que busca en la base de conocimiento generada desde data/.
-resource: https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp
 tags: [mcp, conocimiento, kb]
 generated: { by: human:js-chile, at: 2026-12-18T00:00:00Z }
 # Extensiones del equipo
 transport: streamable-http
-auth: bearer-portal
+auth: service-binding (sin URL pública)
 server_id: conocimiento
 owner: equipo
 code: mcps/conocimiento/
 ---
 
-Servidor de dominio detrás del [Portal MCP JS Chile](/mcps/portal.md). No se usa directo: solo acepta llamadas del portal (`Authorization: Bearer <PORTAL_TOKEN>`). Los clientes se conectan al portal.
+Servidor de dominio detrás del [JS Chile MCP Gateway](/mcps/gateway.md). No tiene URL pública: solo lo llama el gateway por Service Binding. Los clientes se conectan al gateway.
 
 # Cuándo usarlo
 
@@ -22,6 +21,6 @@ Servidor de dominio detrás del [Portal MCP JS Chile](/mcps/portal.md). No se us
 
 # Tools
 
-| Tool (en el portal) | Qué hace | Ejemplo |
+| Tool (en el gateway) | Qué hace | Ejemplo |
 |---|---|---|
 | `conocimiento_buscar` | Busca en la KB generada desde `data/` y devuelve fragmentos con su fuente | `conocimiento_buscar("fechas del hackathon")` |

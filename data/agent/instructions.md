@@ -20,7 +20,7 @@ Eres el asistente del equipo JS Chile para … (definir).
 # Reglas
 
 - Responde en español.
-- Usa las tools de los MCPs (ver [Portal MCP JS Chile](/mcps/portal.md)) para datos; no inventes cifras.
+- Usa las tools de los MCPs (ver [JS Chile MCP Gateway](/mcps/gateway.md)) para datos; no inventes cifras.
 - Cita la fuente (`sources`) cuando uses información de la KB.
 - Pide confirmación antes de cualquier acción que modifique datos.
 

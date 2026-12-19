@@ -46,7 +46,7 @@ data/
   - `<herramienta>/<versión>` si lo generó un agente.
   - Para marcar algo como revisado se agrega `verified: { by: human:<id>, at: … }`.
 - **Fuentes:** van en `sources:`, con `- { id: clave, resource: URL-o-ruta, title: … }`. Para citar una afirmación se usa una nota al pie con el mismo id: `texto[^clave]`.
-- **Links entre conceptos:** se escriben relativos a la raíz del bundle, como `[Portal](/mcps/portal.md)`. Esos links son los que convierten la carpeta en un grafo.
+- **Links entre conceptos:** se escriben relativos a la raíz del bundle, como `[Gateway](/mcps/gateway.md)`. Esos links son los que convierten la carpeta en un grafo.
 - **Estado:** `status: draft | stable | deprecated`. Si se omite, cuenta como `stable`.
 - **Nombres de archivo:** en `kebab-case`, sin espacios ni tildes. Un documento por tema, y mejor varios archivos chicos que uno grande.
 - **Plantillas:** los archivos que empiezan con `_` son plantillas, y el backend no los carga.

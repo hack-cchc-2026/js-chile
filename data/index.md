@@ -12,7 +12,7 @@ okf_version: "0.2"
 
 # MCPs
 
-* [Portal MCP JS Chile](/mcps/portal.md) - Punto de entrada único que junta los MCP de dominio (Cloudflare MCP Server Portal).
+* [JS Chile MCP Gateway](/mcps/gateway.md) - Punto de entrada único: login GitHub y tools de todos los MCP de dominio.
 * [MCP Conocimiento](/mcps/conocimiento.md) - Servidor de dominio que busca en la base de conocimiento.
 
 # APIs

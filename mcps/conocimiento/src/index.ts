@@ -1,7 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
-import { isPortalRequest } from "./auth";
 import { createIndex, formatHits, type KbChunk } from "./kb";
 import kb from "./kb.generated.json";
 
@@ -14,7 +13,7 @@ function createServer() {
 		version: "1.0.0",
 	});
 
-	// En el portal se ve como `conocimiento_buscar` (prefijo = server ID del portal).
+	// En el gateway se ve como `conocimiento_buscar` (prefijo = server_id en mcps/gateway/src/upstream.ts).
 	server.registerTool(
 		"buscar",
 		{
@@ -37,10 +36,8 @@ function createServer() {
 const mcpHandler = createMcpHandler(createServer);
 
 export default {
+	// Sin URL pública (workers_dev: false): solo lo alcanza el gateway por Service Binding.
 	fetch(request: Request, env: Env, ctx: ExecutionContext) {
-		if (!isPortalRequest(request.headers.get("Authorization"), env.PORTAL_TOKEN)) {
-			return new Response("Unauthorized", { status: 401 });
-		}
 		return mcpHandler(request, env, ctx);
 	},
 } satisfies ExportedHandler<Env>;

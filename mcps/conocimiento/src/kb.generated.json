@@ -31,7 +31,7 @@
 			"title": "Hackathon CChC 2026 y equipo JS Chile",
 			"description": "Fechas del hackathon, el equipo y dónde vive su código.",
 			"section": "Equipo y repositorio",
-			"text": "El equipo se llama **JS Chile**. Su código vive en el repo `hack-cchc-2026/js-chile` en GitHub.[^readme]\n\n- `mcps/`: un servidor MCP por dominio en Cloudflare Workers, detrás del [Portal MCP JS Chile](/mcps/portal.md).\n- `data/`: el contexto del agente, como bundle OKF.\n- `backend/`: genera la base de conocimiento desde `data/`.\n\n[^readme]: README del repo js-chile",
+			"text": "El equipo se llama **JS Chile**. Su código vive en el repo `hack-cchc-2026/js-chile` en GitHub.[^readme]\n\n- `mcps/`: el gateway y un servidor MCP por dominio en Cloudflare Workers (ver [JS Chile MCP Gateway](/mcps/gateway.md)).\n- `data/`: el contexto del agente, como bundle OKF.\n- `backend/`: genera la base de conocimiento desde `data/`.\n\n[^readme]: README del repo js-chile",
 			"tags": [
 				"hackathon",
 				"equipo",
@@ -55,13 +55,13 @@
 			"title": "MCP Conocimiento",
 			"description": "Servidor MCP de dominio que busca en la base de conocimiento generada desde data/.",
 			"section": "MCP Conocimiento",
-			"text": "Servidor de dominio detrás del [Portal MCP JS Chile](/mcps/portal.md). No se usa directo: solo acepta llamadas del portal (`Authorization: Bearer <PORTAL_TOKEN>`). Los clientes se conectan al portal.",
+			"text": "Servidor de dominio detrás del [JS Chile MCP Gateway](/mcps/gateway.md). No tiene URL pública: solo lo llama el gateway por Service Binding. Los clientes se conectan al gateway.",
 			"tags": [
 				"mcp",
 				"conocimiento",
 				"kb"
 			],
-			"resource": "https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp",
+			"resource": null,
 			"sources": [],
 			"status": "stable",
 			"stale_after": null
@@ -79,7 +79,7 @@
 				"conocimiento",
 				"kb"
 			],
-			"resource": "https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp",
+			"resource": null,
 			"sources": [],
 			"status": "stable",
 			"stale_after": null
@@ -91,90 +91,69 @@
 			"title": "MCP Conocimiento",
 			"description": "Servidor MCP de dominio que busca en la base de conocimiento generada desde data/.",
 			"section": "Tools",
-			"text": "| Tool (en el portal) | Qué hace | Ejemplo |\n|---|---|---|\n| `conocimiento_buscar` | Busca en la KB generada desde `data/` y devuelve fragmentos con su fuente | `conocimiento_buscar(\"fechas del hackathon\")` |",
+			"text": "| Tool (en el gateway) | Qué hace | Ejemplo |\n|---|---|---|\n| `conocimiento_buscar` | Busca en la KB generada desde `data/` y devuelve fragmentos con su fuente | `conocimiento_buscar(\"fechas del hackathon\")` |",
 			"tags": [
 				"mcp",
 				"conocimiento",
 				"kb"
 			],
-			"resource": "https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp",
+			"resource": null,
 			"sources": [],
 			"status": "stable",
 			"stale_after": null
 		},
 		{
-			"id": "mcps/portal#0",
-			"concept": "mcps/portal",
-			"type": "MCP Portal",
-			"title": "Portal MCP JS Chile",
-			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
-			"section": "Portal MCP JS Chile",
-			"text": "Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al portal. El portal hace el login con Cloudflare Access usando GitHub, y solo deja entrar a la lista de correos del equipo; junta las tools de cada servidor de dominio con el prefijo `{server_id}_` y las enruta.[^cf-portals]",
+			"id": "mcps/gateway#0",
+			"concept": "mcps/gateway",
+			"type": "MCP Server",
+			"title": "JS Chile MCP Gateway",
+			"description": "Punto de entrada único que hace login con GitHub y junta las tools de todos los MCP de dominio del equipo.",
+			"section": "JS Chile MCP Gateway",
+			"text": "Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al gateway. El gateway:\n\n1. Hace el login con GitHub (OAuth 2.1). Solo entran usuarios con permiso de escritura en `hack-cchc-2026/js-chile`.\n2. Junta las tools de cada Worker de dominio, por Service Binding, con el prefijo `{server_id}_`.\n3. Reenvía cada llamada al dominio que corresponde.",
 			"tags": [
 				"mcp",
 				"gateway",
-				"portal",
 				"cloudflare"
 			],
-			"resource": "https://mcp.samuelangulo.com/mcp",
-			"sources": [
-				{
-					"id": "cf-portals",
-					"resource": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
-					"title": "Cloudflare MCP server portals"
-				}
-			],
-			"status": "draft",
+			"resource": "https://js-chile-mcp.samuel-angulo.workers.dev/mcp",
+			"sources": [],
+			"status": "stable",
 			"stale_after": null
 		},
 		{
-			"id": "mcps/portal#1",
-			"concept": "mcps/portal",
-			"type": "MCP Portal",
-			"title": "Portal MCP JS Chile",
-			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
-			"section": "Servidores",
+			"id": "mcps/gateway#1",
+			"concept": "mcps/gateway",
+			"type": "MCP Server",
+			"title": "JS Chile MCP Gateway",
+			"description": "Punto de entrada único que hace login con GitHub y junta las tools de todos los MCP de dominio del equipo.",
+			"section": "Servidores de dominio",
 			"text": "| Server ID | Servidor | Tools |\n|---|---|---|\n| `conocimiento` | [MCP Conocimiento](/mcps/conocimiento.md) | `conocimiento_buscar` |",
 			"tags": [
 				"mcp",
 				"gateway",
-				"portal",
 				"cloudflare"
 			],
-			"resource": "https://mcp.samuelangulo.com/mcp",
-			"sources": [
-				{
-					"id": "cf-portals",
-					"resource": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
-					"title": "Cloudflare MCP server portals"
-				}
-			],
-			"status": "draft",
+			"resource": "https://js-chile-mcp.samuel-angulo.workers.dev/mcp",
+			"sources": [],
+			"status": "stable",
 			"stale_after": null
 		},
 		{
-			"id": "mcps/portal#2",
-			"concept": "mcps/portal",
-			"type": "MCP Portal",
-			"title": "Portal MCP JS Chile",
-			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
+			"id": "mcps/gateway#2",
+			"concept": "mcps/gateway",
+			"type": "MCP Server",
+			"title": "JS Chile MCP Gateway",
+			"description": "Punto de entrada único que hace login con GitHub y junta las tools de todos los MCP de dominio del equipo.",
 			"section": "Examples",
-			"text": "```bash\nclaude mcp add --transport http js-chile https://mcp.samuelangulo.com/mcp\n```\n\n[^cf-portals]: Cloudflare MCP server portals",
+			"text": "```bash\nclaude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp\n```",
 			"tags": [
 				"mcp",
 				"gateway",
-				"portal",
 				"cloudflare"
 			],
-			"resource": "https://mcp.samuelangulo.com/mcp",
-			"sources": [
-				{
-					"id": "cf-portals",
-					"resource": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
-					"title": "Cloudflare MCP server portals"
-				}
-			],
-			"status": "draft",
+			"resource": "https://js-chile-mcp.samuel-angulo.workers.dev/mcp",
+			"sources": [],
+			"status": "stable",
 			"stale_after": null
 		}
 	]
