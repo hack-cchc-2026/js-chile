@@ -15,67 +15,84 @@ git push origin main
 - Si el push falla por cambios remotos: `git pull --rebase origin main`, resuelve los conflictos y vuelve a pushear. Nunca uses `--force`.
 - Nunca comitees secretos (`.env`, credenciales, tokens).
 
-## Arquitectura: MCP Gateway en Cloudflare (opción A)
+## Arquitectura: MCP Server Portal en Cloudflare (opción B)
 
-Un solo Worker (`js-chile-mcp`) es el **gateway MCP**: autentica, expone el catálogo de tools y llama a los backends. **El agente lo pone el cliente** (Claude, ChatGPT, Codex…), que es plug and play: se conecta por MCP y usa las tools. `data/` es la fuente de verdad del contexto del agente.
+El gateway es un **MCP Server Portal** de Cloudflare (Zero Trust): un único endpoint que hace el login con Cloudflare Access, junta las tools de **un Worker MCP por dominio** y las enruta. **El agente lo pone el cliente** (Claude, ChatGPT, Codex…), que es plug and play: se conecta al portal por MCP. `data/` es la fuente de verdad del contexto del agente.
 
 ```
  Clientes MCP (agente = LLM + loop + UI): Claude Code · Claude.ai · ChatGPT · Codex · Cursor
-                     │ MCP (Streamable HTTP) + token OAuth
+                     │ MCP (Streamable HTTP) + OAuth de Cloudflare Access
                      ▼
- Worker js-chile-mcp (GATEWAY) ─────────────────────────────────────────────
-   1. OAuth 2.1: /register · /authorize · /token → login GitHub
-      → solo si tiene push en hack-cchc-2026/js-chile (si no, 403); tokens en KV
-   2. /mcp: instructions (← data/agent/) + catálogo de tools
-        ├─ buscar_conocimiento ──▶ KB (kb.generated.json en el Worker) ◀── backend/ ◀── data/
-        └─ tools de dominio ─────▶ APIs externas (data/apis/), con secrets del Worker
-   3. Política por tool (confirmación en tools destructivas)
-   4. Workers Logs (cada tools/call)
+ MCP SERVER PORTAL  https://mcp.<dominio>/mcp   (Zero Trust › Access controls › MCP Portals)
+   · Login: Access, solo la lista de correos del equipo (policy en el portal y en cada servidor)
+   · Catálogo: junta tools con prefijo {server_id}_  ·  Logs de cada llamada a tool
+                     │ Authorization: Bearer <PORTAL_TOKEN de cada Worker>
+        ┌────────────┴─────────────┬──────────────────────────┐
+        ▼                          ▼                          ▼
+ Worker js-chile-conocimiento   Worker <dominio-2>  ⏳      MCP de terceros (opcional)
+   conocimiento_buscar ──▶ KB (kb.generated.json) ◀── backend/ ◀── data/
  ───────────────────────────────────────────────────────────────────────────
- Repo: mcp/ (Worker) · data/ (bundle OKF, fuente de verdad) · backend/ (data/ → KB y config)
+ Repo: mcps/<dominio>/ (un Worker por dominio) · data/ (bundle OKF) · backend/ (data/ → KB)
 ```
 
 **Flujo de una petición:**
-1. La primera vez, el cliente se registra solo (`/register`) y el usuario inicia sesión con GitHub.
-2. El cliente hace `tools/list` y recibe las tools junto con las instrucciones.
-3. El modelo elige una tool y el gateway la ejecuta: consulta la KB o llama a una API.
-4. El gateway devuelve el resultado y lo registra en los logs. El modelo repite hasta poder responder.
+1. El cliente se conecta al portal, y Access le pide login. Solo entran los correos de la lista.
+2. `tools/list` devuelve las tools de todos los servidores, cada una con el prefijo de su servidor (`conocimiento_buscar`).
+3. El modelo elige una tool, y el portal la reenvía al Worker de ese dominio con su token Bearer.
+4. El Worker responde, y el portal registra la llamada en sus logs.
 
-**Para escalar (opción B):** varios Workers MCP detrás de Cloudflare MCP Server Portals. `js-chile-mcp` pasaría a ser uno de ellos, sin reescribirlo.
-
-**Reglas al trabajar en el gateway:**
-- Las tools nuevas van en `mcp/src/index.ts`, con descripciones claras: el modelo elige la tool leyendo la descripción. No crees un MCP aparte salvo que haga falta.
-- Nunca expongas secretos al cliente: van como secrets del Worker.
-- Las tools que modifican datos piden confirmación.
-- Cada tool o API nueva se documenta en `data/`.
+**Reglas:**
+- **Un Worker por dominio** en `mcps/<dominio>/`. Para crear uno nuevo, copia `mcps/conocimiento/` y deja solo `auth.ts`, `index.ts` y sus tools.
+  - Cada Worker tiene **su propio `PORTAL_TOKEN`**, con `openssl rand -hex 32`, y se agrega al portal.
+  - El `server_id` es en kebab-case, **sin guiones bajos**, porque el portal separa el prefijo por el primer `_`.
+- **Las URLs `workers.dev` no son para clientes:** sin el Bearer del portal responden 401. Los clientes solo usan la URL del portal.
+- **Escribe descripciones claras en las tools:** el modelo elige cuál usar leyéndolas.
+- **Nunca expongas secretos al cliente:** van como secrets de cada Worker.
+- **Las tools que modifican datos piden confirmación.**
+- **Documenta cada servidor y tool en `data/mcps/`.**
 
 **Pendiente** (actualizar esta lista al avanzar):
+- Crear el portal en el dashboard (ver abajo).
+- Borrar el Worker viejo `js-chile-mcp`, su KV `OAUTH_KV` y la OAuth App de GitHub cuando el portal funcione.
 - Tools de dominio.
-- `instructions` del MCP desde `data/agent/`.
-- Política por tool.
+- Instrucciones del agente (`data/agent/`) en el portal.
 
-## MCP en Cloudflare (`mcp/`)
+## Portal: cómo crearlo (dashboard de Cloudflare)
 
-Servidor MCP remoto en Cloudflare Workers (`agents` + `@modelcontextprotocol/server`), protegido con **OAuth 2.1** (`@cloudflare/workers-oauth-provider`). El login es con **GitHub**.
+La sesión de Wrangler no tiene permisos de Access ni de DNS, así que el portal se crea a mano desde el dashboard: [docs](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/).
 
-- URL: `https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
-- Tools en `mcp/src/index.ts` (`server.registerTool(...)`).
-- **Quién entra:** usuarios con permiso de escritura (push) en `GITHUB_REPO` (`hack-cchc-2026/js-chile`, en `mcp/wrangler.jsonc`). Para dar acceso, agregar a la persona como colaborador del repo en GitHub; no hay que tocar código.
-- **Secrets** (nunca en el repo): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `COOKIE_ENCRYPTION_KEY`, con `npx wrangler secret put <NOMBRE>`.
-- **GitHub OAuth App:** callback `https://js-chile-mcp.samuel-angulo.workers.dev/callback`. Si la organización restringe las OAuth Apps, un owner tiene que aprobarla.
-- Flujo OAuth en `mcp/src/github-handler.ts`, copiado del template oficial de Cloudflare `remote-mcp-github-oauth`.
-- `cd mcp && npm run dev` (local) · `npm run type-check` · `npm test` · `npm run deploy` (a Cloudflare).
-- Conectar: `claude mcp add --transport http js-chile https://js-chile-mcp.samuel-angulo.workers.dev/mcp`
+1. **Zero Trust:** activarlo si no está activo y elegir el team name.
+2. **Login:** en *Settings › Authentication*, activar **One-time PIN** (código por correo), o GitHub o Google si se prefiere.
+3. **Política reutilizable:** en *Access controls › Policies*, crear "Equipo JS Chile" con Action **Allow** e Include **Emails** con la lista de correos del equipo.
+4. **Servidor:** en *Access controls › MCP Portals › MCP servers › Add*:
+   - Server ID: `conocimiento`
+   - URL: `https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp`
+   - Auth: **Bearer token**, con el valor de `~/.config/js-chile/portal-token-conocimiento` (solo en la máquina de quien lo generó).
+   - Policy: "Equipo JS Chile".
+   - *Save and connect* y esperar a que quede **Ready**.
+5. **Portal:** en *Add server portal*:
+   - Dominio: `mcp.<dominio>` (tiene que ser una zona activa de la cuenta).
+   - Agregar el servidor `conocimiento` y la policy "Equipo JS Chile".
+   - Para Claude.ai, en *Advanced*, agregar el redirect URI `https://claude.ai/api/mcp/auth_callback`.
+6. **DNS:** si el portal responde 522, crear un CNAME **proxied** de `mcp` → `gateway.agents.cloudflare.com`.
+7. **Conectar:** `claude mcp add --transport http js-chile https://mcp.<dominio>/mcp`, y luego actualizar `resource` en `data/mcps/portal.md`.
+
+## MCP de dominio: conocimiento (`mcps/conocimiento/`)
+
+- **Worker:** `js-chile-conocimiento` (`agents` + `@modelcontextprotocol/server`). Solo acepta `Authorization: Bearer <PORTAL_TOKEN>` (`src/auth.ts`).
+- **Tool:** `buscar`, que en el portal aparece como `conocimiento_buscar`.
+- **Comandos:** `cd mcps/conocimiento && npm run type-check` · `npm test` · `npm run deploy` (regenera la KB antes de subir).
+- **Rotar el token:** generar uno nuevo, cargarlo con `npx wrangler secret put PORTAL_TOKEN` y actualizarlo en el servidor del portal.
 
 ## Backend y KB (`backend/`)
 
-`backend/build.mjs` lee `data/` (bundle OKF), valida cada concepto y lo separa por encabezado. Con eso escribe `mcp/src/kb.generated.json`, que la tool `buscar_conocimiento` (`mcp/src/kb.ts`) consulta con un ranking TF-IDF en memoria.
+`backend/build.mjs` lee `data/` (bundle OKF), valida cada concepto y lo separa por encabezado. Con eso escribe `mcps/conocimiento/src/kb.generated.json`, que la tool `buscar` (`mcps/conocimiento/src/kb.ts`) consulta con un ranking TF-IDF en memoria.
 
 - **Qué entra:** `data/knowledge/`, `apis/` y `mcps/`.
 - **Qué no entra:** `agent/`, plantillas `_*`, `index.md`/`log.md` y conceptos con `status: deprecated`.
-- **Cuándo se regenera:** en cada `npm run deploy` (hook `predeploy`), o a mano con `cd mcp && npm run build:kb`. El JSON se comitea, así que si cambia `data/` hay que regenerarlo antes de comitear.
+- **Cuándo se regenera:** en cada deploy de `mcps/conocimiento` (hook `predeploy`), o a mano con `cd mcps/conocimiento && npm run build:kb`. El JSON se comitea, así que si cambia `data/` hay que regenerarlo antes de comitear.
 - **Instalación:** `cd backend && npm i` la primera vez, por la dependencia `yaml`. Los tests se corren con `npm test`.
-- **Límite:** es búsqueda por palabras, no semántica ("conecto" no encuentra "conectar"). Si la KB crece, pasar a D1 FTS5 o Vectorize.
+- **Límite:** es búsqueda por palabras, no semántica. Si la KB crece, pasar a D1 FTS5 o Vectorize.
 
 ## Contexto del agente (`data/`)
 

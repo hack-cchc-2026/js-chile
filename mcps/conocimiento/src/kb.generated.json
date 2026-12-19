@@ -1,0 +1,181 @@
+{
+	"chunks": [
+		{
+			"id": "knowledge/equipo/hackathon#0",
+			"concept": "knowledge/equipo/hackathon",
+			"type": "Reference",
+			"title": "Hackathon CChC 2026 y equipo JS Chile",
+			"description": "Fechas del hackathon, el equipo y dónde vive su código.",
+			"section": "Fechas",
+			"text": "El Hack 2026 CChC se realiza del 18 al 20 de diciembre de 2026.[^readme]",
+			"tags": [
+				"hackathon",
+				"equipo",
+				"cchc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "readme",
+					"resource": "https://github.com/hack-cchc-2026/js-chile",
+					"title": "README del repo js-chile"
+				}
+			],
+			"status": "stable",
+			"stale_after": "2026-12-21T00:00:00Z"
+		},
+		{
+			"id": "knowledge/equipo/hackathon#1",
+			"concept": "knowledge/equipo/hackathon",
+			"type": "Reference",
+			"title": "Hackathon CChC 2026 y equipo JS Chile",
+			"description": "Fechas del hackathon, el equipo y dónde vive su código.",
+			"section": "Equipo y repositorio",
+			"text": "El equipo se llama **JS Chile**. Su código vive en el repo `hack-cchc-2026/js-chile` en GitHub.[^readme]\n\n- `mcps/`: un servidor MCP por dominio en Cloudflare Workers, detrás del [Portal MCP JS Chile](/mcps/portal.md).\n- `data/`: el contexto del agente, como bundle OKF.\n- `backend/`: genera la base de conocimiento desde `data/`.\n\n[^readme]: README del repo js-chile",
+			"tags": [
+				"hackathon",
+				"equipo",
+				"cchc"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "readme",
+					"resource": "https://github.com/hack-cchc-2026/js-chile",
+					"title": "README del repo js-chile"
+				}
+			],
+			"status": "stable",
+			"stale_after": "2026-12-21T00:00:00Z"
+		},
+		{
+			"id": "mcps/conocimiento#0",
+			"concept": "mcps/conocimiento",
+			"type": "MCP Server",
+			"title": "MCP Conocimiento",
+			"description": "Servidor MCP de dominio que busca en la base de conocimiento generada desde data/.",
+			"section": "MCP Conocimiento",
+			"text": "Servidor de dominio detrás del [Portal MCP JS Chile](/mcps/portal.md). No se usa directo: solo acepta llamadas del portal (`Authorization: Bearer <PORTAL_TOKEN>`). Los clientes se conectan al portal.",
+			"tags": [
+				"mcp",
+				"conocimiento",
+				"kb"
+			],
+			"resource": "https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp",
+			"sources": [],
+			"status": "stable",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/conocimiento#1",
+			"concept": "mcps/conocimiento",
+			"type": "MCP Server",
+			"title": "MCP Conocimiento",
+			"description": "Servidor MCP de dominio que busca en la base de conocimiento generada desde data/.",
+			"section": "Cuándo usarlo",
+			"text": "- Preguntas del dominio, del equipo o del hackathon.\n- Saber qué APIs y MCPs existen.",
+			"tags": [
+				"mcp",
+				"conocimiento",
+				"kb"
+			],
+			"resource": "https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp",
+			"sources": [],
+			"status": "stable",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/conocimiento#2",
+			"concept": "mcps/conocimiento",
+			"type": "MCP Server",
+			"title": "MCP Conocimiento",
+			"description": "Servidor MCP de dominio que busca en la base de conocimiento generada desde data/.",
+			"section": "Tools",
+			"text": "| Tool (en el portal) | Qué hace | Ejemplo |\n|---|---|---|\n| `conocimiento_buscar` | Busca en la KB generada desde `data/` y devuelve fragmentos con su fuente | `conocimiento_buscar(\"fechas del hackathon\")` |",
+			"tags": [
+				"mcp",
+				"conocimiento",
+				"kb"
+			],
+			"resource": "https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp",
+			"sources": [],
+			"status": "stable",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/portal#0",
+			"concept": "mcps/portal",
+			"type": "MCP Portal",
+			"title": "Portal MCP JS Chile",
+			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
+			"section": "Portal MCP JS Chile",
+			"text": "Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al portal. El portal hace el login con Cloudflare Access (lista de correos del equipo), junta las tools de cada servidor de dominio con el prefijo `{server_id}_` y las enruta.[^cf-portals]",
+			"tags": [
+				"mcp",
+				"gateway",
+				"portal",
+				"cloudflare"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cf-portals",
+					"resource": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+					"title": "Cloudflare MCP server portals"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/portal#1",
+			"concept": "mcps/portal",
+			"type": "MCP Portal",
+			"title": "Portal MCP JS Chile",
+			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
+			"section": "Servidores",
+			"text": "| Server ID | Servidor | Tools |\n|---|---|---|\n| `conocimiento` | [MCP Conocimiento](/mcps/conocimiento.md) | `conocimiento_buscar` |",
+			"tags": [
+				"mcp",
+				"gateway",
+				"portal",
+				"cloudflare"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cf-portals",
+					"resource": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+					"title": "Cloudflare MCP server portals"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		},
+		{
+			"id": "mcps/portal#2",
+			"concept": "mcps/portal",
+			"type": "MCP Portal",
+			"title": "Portal MCP JS Chile",
+			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
+			"section": "Examples",
+			"text": "```bash\nclaude mcp add --transport http js-chile https://mcp.<dominio>/mcp\n```\n\n[^cf-portals]: Cloudflare MCP server portals",
+			"tags": [
+				"mcp",
+				"gateway",
+				"portal",
+				"cloudflare"
+			],
+			"resource": null,
+			"sources": [
+				{
+					"id": "cf-portals",
+					"resource": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+					"title": "Cloudflare MCP server portals"
+				}
+			],
+			"status": "draft",
+			"stale_after": null
+		}
+	]
+}

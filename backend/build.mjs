@@ -1,4 +1,4 @@
-// Backend: lee el bundle OKF de data/ y genera la KB que usa la tool buscar_conocimiento del MCP.
+// Backend: lee el bundle OKF de data/ y genera la KB que usa la tool buscar del MCP conocimiento.
 // Uso: node build.mjs [dirData] [archivoSalida]
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
@@ -93,7 +93,7 @@ export function buildKb(dataDir) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const dataDir = process.argv[2] ?? join(ROOT, "data");
-	const out = process.argv[3] ?? join(ROOT, "mcp/src/kb.generated.json");
+	const out = process.argv[3] ?? join(ROOT, "mcps/conocimiento/src/kb.generated.json");
 	const { chunks, errors } = buildKb(dataDir);
 	if (errors.length) {
 		console.error(`✘ Conceptos OKF inválidos, no se genera la KB:\n${errors.join("\n")}`);

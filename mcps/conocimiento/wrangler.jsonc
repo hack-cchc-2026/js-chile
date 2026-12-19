@@ -1,0 +1,19 @@
+/**
+ * MCP de dominio "conocimiento". Va detrás del MCP Server Portal de Cloudflare (Zero Trust):
+ * el portal hace el login (Access + lista de correos) y llama a este Worker con Authorization: Bearer <PORTAL_TOKEN>.
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "js-chile-conocimiento",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-07-02",
+	"compatibility_flags": ["nodejs_compat"],
+	// Se carga con: npx wrangler secret put PORTAL_TOKEN (el mismo valor va en el portal, auth_type bearer)
+	"secrets": {
+		"required": ["PORTAL_TOKEN"],
+	},
+	"observability": {
+		"enabled": true,
+	},
+}

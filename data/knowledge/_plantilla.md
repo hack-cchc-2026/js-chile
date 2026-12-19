@@ -17,6 +17,6 @@ Va en `knowledge/<tema>/<doc>.md`. Un documento = un tema.
 Contenido estructurado (encabezados, listas, tablas); la KB fragmenta por sección.
 Cada afirmación importante cita su fuente.[^fuente1]
 
-Relacionado: [JS Chile MCP](/mcps/js-chile.md).
+Relacionado: [MCP Conocimiento](/mcps/conocimiento.md).
 
 [^fuente1]: Nombre del original

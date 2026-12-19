@@ -17,7 +17,7 @@ El Hack 2026 CChC se realiza del 18 al 20 de diciembre de 2026.[^readme]
 
 El equipo se llama **JS Chile**. Su código vive en el repo `hack-cchc-2026/js-chile` en GitHub.[^readme]
 
-- `mcp/`: el MCP gateway en Cloudflare Workers (ver [JS Chile MCP](/mcps/js-chile.md)).
+- `mcps/`: un servidor MCP por dominio en Cloudflare Workers, detrás del [Portal MCP JS Chile](/mcps/portal.md).
 - `data/`: el contexto del agente, como bundle OKF.
 - `backend/`: genera la base de conocimiento desde `data/`.
 

@@ -12,7 +12,8 @@ okf_version: "0.2"
 
 # MCPs
 
-* [JS Chile MCP](/mcps/js-chile.md) - MCP gateway del equipo en Cloudflare Workers, con login GitHub.
+* [Portal MCP JS Chile](/mcps/portal.md) - Punto de entrada único que junta los MCP de dominio (Cloudflare MCP Server Portal).
+* [MCP Conocimiento](/mcps/conocimiento.md) - Servidor de dominio que busca en la base de conocimiento.
 
 # APIs
 

@@ -1,5 +1,5 @@
 {
-	"name": "js-chile-mcp",
+	"name": "js-chile-conocimiento",
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
@@ -10,16 +10,13 @@
 		"start": "wrangler dev",
 		"cf-typegen": "wrangler types",
 		"type-check": "tsc --noEmit",
-		"test": "node test/repo-member.test.ts && node test/kb.test.ts",
-		"build:kb": "node ../backend/build.mjs",
+		"test": "node test/kb.test.ts && node test/auth.test.ts",
+		"build:kb": "node ../../backend/build.mjs",
 		"predeploy": "npm run build:kb"
 	},
 	"dependencies": {
-		"@cloudflare/workers-oauth-provider": "^1.5.0",
 		"@modelcontextprotocol/server": "2.3.1",
 		"agents": "^0.29.0",
-		"hono": "^4.13.27",
-		"octokit": "^5.0.7",
 		"zod": "^4.4.3"
 	},
 	"devDependencies": {
