@@ -8,7 +8,7 @@ Equipo JS Chile · Hack 2026 CChC · Track 03 "Agentes para la cadena de valor".
 
 | Pieza | Para quién | Fuente | HTML listo |
 |---|---|---|---|
-| **Chat TopKey** (WhatsApp simulado + consola de agentes + demo automática) | Propietario | `chat/` | `dist/chat.html` |
+| **Chat TopKey** (WhatsApp simulado + consola de agentes + demo paso a paso) | Propietario | `chat/` | `dist/chat.html` |
 | **Panel de postventa** (multi-edificio, mapa por piso, aprobación en 1 clic) | Inmobiliaria | `panel/` | `dist/panel.html` |
 | **Onboarding de la inmobiliaria** (empresa, proyecto y planos, propietarios, contratistas, garantías, canales) | Inmobiliaria | `onboarding/` | `dist/onboarding.html` |
 | **Mapa de punta a punta** (flujo en 4 carriles, qué existe hoy, referencias de UI) | Jurado / equipo | `mapa/` | `dist/mapa.html` |
@@ -48,8 +48,8 @@ Claude y el conector MCP solo se le entregan a la página cuando la abre la cuen
 ## Demo en vivo
 
 1. Abrir el chat dentro de Claude.
-2. Apretar **▶ Demo automática**. Corre sola: la clienta (depto 804) reporta una gotera con foto, elige el elemento en el plano, ve su garantía, toma un horario; la inmobiliaria aprueba desde el correo; el técnico cierra la visita; la clienta evalúa; sale el informe de cierre; llega un aviso de mantención y se abre la ficha "Mi depto al día".
-3. Mirar la **consola de agentes** al lado del teléfono. Se puede detener en cualquier momento.
+2. Apretar **▶ Paso 1 de 10** y seguir avanzando con el mismo botón (o con la flecha derecha / el control de presentación). Cada clic hace una etapa: la clienta (depto 804) reporta una gotera con foto, elige el elemento en el plano, ve su garantía, toma un horario; la inmobiliaria aprueba desde el correo; el técnico cierra la visita; la clienta evalúa; sale el informe de cierre; llega un aviso de mantención y se abre la ficha "Mi depto al día".
+3. Mirar la **consola de agentes** al lado del teléfono mientras se explica cada etapa. También se puede escribir a mano en el chat en cualquier momento.
 
 ## Cómo se construye
 
@@ -75,7 +75,7 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 - **Panel de la inmobiliaria**: multi-edificio, bandeja de casos con la conversación, mapa por piso, contratistas y "qué falla más" desde 60 casos históricos.
 - **Mapa de punta a punta** y referencias de UI de startups (Duolingo, Upkept, Clixifix, Fixflo, Plentific, Polygrade).
 - **Animaciones con Motion** en chat y panel.
-- **Demo automática y consola de agentes** con trazas de cada llamada al MCP y la hora exacta de cada paso.
+- **Demo paso a paso (antes automática) y consola de agentes** con trazas de cada llamada al MCP y la hora exacta de cada paso.
 - **Modo sin Claude** para cuentas que no son la dueña del artifact y como plan B.
 - **Decisión**: se evaluó WhatsApp real con Kapso (sandbox gratis); no se logró conectar a tiempo y se usa el chat simulado para la demo.
 
@@ -88,7 +88,7 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 ## Guion de 3 minutos (lo que se dice, se ve)
 
 1. **Problema (30 s)**: la inmobiliaria responde por la garantía legal y reserva 2.914 UF de postventa en este edificio; hoy todo se hace a mano y 1 de cada 4 casos se reabre.
-2. **Propietario (60 s)**: "▶ Demo automática". Francisca (depto 804) reporta la gotera; Toki le muestra su plano, la garantía y los horarios. Señalar la consola: cada agente y cada llamada al MCP.
+2. **Propietario (60 s)**: "▶ Paso 1 de 10" y avanzar paso a paso. Francisca (depto 804) reporta la gotera; Toki le muestra su plano, la garantía y los horarios. Señalar la consola: cada agente y cada llamada al MCP.
 3. **Inmobiliaria (45 s)**: el correo llega resuelto y se aprueba en 1 clic; al cerrar llega el informe con el recupero. Mostrar el panel.
 4. **Mantención (15 s)**: aviso proactivo y ficha "Mi depto al día": el propietario no pierde su garantía por falta de mantención.
 5. **Cierre (30 s)**: la garantía está en código con tests, una persona aprueba siempre, y lo pendiente es el Worker de canales (WhatsApp y correo reales).

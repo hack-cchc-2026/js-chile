@@ -25,8 +25,8 @@ const mock = `window.claude={use:async(n)=>{ if(n!=='sample') return null;
   await pg.goto("file://"+require("path").resolve(__dirname,"../dist/chat.html"));
   await pg.waitForTimeout(800);
   await pg.screenshot({ path: "/tmp/a0.png" });
-  await pg.click("#demoAuto");
-  for (let i = 0; i < 120; i++) { await pg.waitForTimeout(1000); const t = await pg.textContent("#agLog"); if (/demo terminada|demo detenida/.test(t)) break; }
+  for (let i = 0; i < 10; i++) { console.log("BTN", await pg.textContent("#demoAuto")); await pg.click("#demoAuto"); await pg.waitForFunction(() => !document.getElementById("demoAuto").disabled, null, { timeout: 60000 }); }
+  console.log("BTN", await pg.textContent("#demoAuto"));
   await pg.waitForTimeout(1500);
   await pg.screenshot({ path: "/tmp/a1.png", fullPage: true });
   console.log(await pg.$$eval("#agLog > *", (els) => els.map((e) => e.querySelector("summary,span").textContent).join("\n")));
