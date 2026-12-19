@@ -5,7 +5,7 @@ const mock = `window.claude={use:async(n)=>{ if(n!=='sample') return null;
   if(/Ya lo hice/.test(last)) return {text:'¡Bien hecho! Mándame una foto.\\n[BOTONES] Registrar sin foto'};
   if(/Registrar sin foto/.test(last)){ await T.registrar_mantencion.execute({id:'M1'},s); return {text:'Registrada.'};}
   if(/mi depto al d/i.test(last)){ await T.mostrar_ficha_depto.execute({},s); return {text:'Tu ficha.'};}
-  if(/gotea/.test(last)){ await T.postventa_buscar_vivienda.execute({depto:'804'},s); return {text:'Hola Francisca, ¿me mandas una foto?'};}
+  if(/gotea/.test(last)){ return {text:'Hola Francisca, ¿me mandas una foto?'};}
   if(/ayer/.test(last)){ await T.mostrar_plano.execute({recinto:'Cocina'},s); return {text:'¿Qué elemento?\\n[LISTA] Elegir elemento | Llave de paso | Alimentación de agua fría | Desagüe'};}
   if(/Alimentaci/.test(last)){ await T.mostrar_cobertura.execute({partida:'5.1'},s); const h=await T.postventa_horarios_disponibles.execute({subcontrato:'S05'},s); return {text:'Cubierto. Elige horario\\n[BOTONES] '+(h.horarios||['Lun 10:00','Mar 15:00']).slice(0,3).map(x=>x.texto||x.bloque||x).join(' | ')};}
   if(/aprob/i.test(last)) return {text:'Confirmado, va el técnico.'};
@@ -25,8 +25,21 @@ const mock = `window.claude={use:async(n)=>{ if(n!=='sample') return null;
   await pg.goto("file://"+require("path").resolve(__dirname,"../dist/chat.html"));
   await pg.waitForTimeout(800);
   await pg.screenshot({ path: "/tmp/a0.png" });
-  for (let i = 0; i < 10; i++) { console.log("BTN", await pg.textContent("#demoAuto")); await pg.click("#demoAuto"); await pg.waitForFunction(() => !document.getElementById("demoAuto").disabled, null, { timeout: 60000 }); }
-  console.log("BTN", await pg.textContent("#demoAuto"));
+  const libre = () => pg.waitForFunction(() => !ocupado, null, { timeout: 60000 }).then(() => pg.waitForTimeout(700));
+  await pg.click("#sugs button >> text=me gotea"); await libre();
+  const pref = [/alimentaci|agua fr/i, /\d{4}-/, /s[ií],? qued/i, /^5/, /ya lo hice/i, /registrar sin foto/i];
+  for (let i = 0; i < 16; i++) {
+    const sug = await pg.$$eval("#sugs button", (bs) => bs.map((b) => b.textContent));
+    const bts = await pg.$$eval("#chat .bts", (els) => { const b = els[els.length - 1]; return b ? [...b.querySelectorAll("button:not(:disabled)")].map((x) => x.textContent) : []; });
+    console.log("VE", JSON.stringify({ sug, bts }));
+    if (bts.length) {
+      if (bts.length === 1 && bts[0].startsWith("☰")) { await pg.click("#chat .bts >> nth=-1 >> button"); await pg.waitForTimeout(800); const op = await pg.$$eval("#sheetL button", (x) => x.map((y) => y.textContent)); const o = op.find((t) => pref[0].test(t)) || op[0]; await pg.click(`#sheetL button >> text="${o}"`); }
+      else { const o = bts.find((t) => pref.some((r) => r.test(t))) || bts[0]; await pg.click(`#chat .bts >> nth=-1 >> button >> text="${o}"`); }
+    } else if (sug.length) { const o = sug.find((t) => /aviso/.test(t) && !(globalThis.av)) ; if (o) globalThis.av = 1; await pg.click(`#sugs button >> text="${o || sug[sug.length - 1]}"`); }
+    else break;
+    await libre();
+    if (await pg.evaluate(() => !!document.querySelector(".m.card .fi-bt")) && globalThis.av && i > 10) break;
+  }
   await pg.waitForTimeout(1500);
   await pg.screenshot({ path: "/tmp/a1.png", fullPage: true });
   console.log(await pg.$$eval("#agLog > *", (els) => els.map((e) => e.querySelector("summary,span").textContent).join("\n")));

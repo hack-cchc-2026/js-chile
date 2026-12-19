@@ -1,4 +1,4 @@
-/* ---------- consola de agentes + demo paso a paso ---------- */
+/* ---------- consola de agentes + guía de la demo ---------- */
 (() => {
   const AG = {
     postventa_proyecto: "Recepción", postventa_buscar_vivienda: "Recepción",
@@ -90,51 +90,26 @@
   $("evVisita").addEventListener("click", () => linea("Contratista", "marcó la visita como terminada y subió la foto de cierre", null, "hum"), true);
   caja.replaceChildren(); linea("Orquestador", "listo · esperando al cliente por WhatsApp", null, "st"); pipe();
 
-  /* ----- demo paso a paso (el presentador avanza) ----- */
-  let corriendo = false, paso = 0;
-  const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function libre() { await esperar(400); while (ocupado) await esperar(250); await esperar(500); }
-  async function tipear(t) { const x = $("txt"); x.value = ""; for (const ch of t) { x.value += ch; await esperar(28); } await esperar(250); window.enviar(x.value); await libre(); }
-  function bloque() { const bs = [...document.querySelectorAll("#chat .bts")]; const b = bs[bs.length - 1]; return b ? [...b.querySelectorAll("button:not(:disabled)")] : []; }
-  async function elegir(re) {
-    const btns = bloque(); if (!btns.length) return false;
-    if (btns.length === 1 && btns[0].textContent.startsWith("☰")) { btns[0].click(); await esperar(900); const op = [...document.querySelectorAll("#sheetL button")]; await esperar(300); (op.find((x) => re.test(x.textContent)) || op[0]).click(); }
-    else (btns.find((x) => re.test(x.textContent)) || btns[0]).click();
-    await libre(); return true;
-  }
+  /* ----- guía: en cada momento, la siguiente respuesta como botón dentro del chat ----- */
   function adjuntarFoto() {
-    const chip = [...document.querySelectorAll("#sugs button")].find((b) => /foto de ejemplo/i.test(b.textContent)); if (chip) { chip.click(); return; }
     const bin = atob(FOTO_EJEMPLO.split(",")[1]); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     foto = { blob: new Blob([u8], { type: "image/jpeg" }), url: FOTO_EJEMPLO }; $("prevImg").src = FOTO_EJEMPLO; $("prev").style.display = "flex";
   }
-  const PASOS = [
-    ["La clienta reporta la gotera", async () => { await tipear("Hola, me gotea el agua bajo el lavaplatos"); }],
-    ["Manda la foto y desde cuándo", async () => { adjuntarFoto(); await esperar(700); await tipear("Desde ayer en la noche"); }],
-    ["Elige el elemento en el plano", async () => { if (!(await elegir(/alimentaci|agua fr/i))) await tipear("Es la cañería del agua bajo el lavaplatos"); }],
-    ["Elige un horario", async () => { for (let k = 0; k < 3 && !caso; k++) { if (!(await elegir(/\d{4}-\d{2}-\d{2}|lun|mar|mi[eé]|jue|vie/i))) await tipear("El primer horario que tengas"); } }],
-    ["La inmobiliaria aprueba en el correo", async () => { if ($("inmo").hidden) { $("verInmo").click(); await esperar(1200); } window.aprobar(); await libre(); }],
-    ["El técnico termina la visita", async () => { $("evVisita").click(); await libre(); }],
-    ["La clienta confirma y evalúa", async () => { await elegir(/s[ií],? qued/i); await esperar(400); await elegir(/^5/); }],
-    ["Aviso de mantención", async () => { $("avisoMant").click(); await esperar(1200); }],
-    ["La clienta registra la mantención", async () => { await elegir(/ya lo hice/i); if (!(await elegir(/registrar sin foto/i))) await tipear("Registrar sin foto"); }],
-    ["Ficha «Mi depto al día»", async () => { await tipear("📋 Ver mi depto al día"); await esperar(900); const fb = [...document.querySelectorAll(".fi-bt")].pop(); if (fb) fb.click(); }],
-  ];
-  const bt = $("demoAuto");
-  function rotulo() { bt.disabled = corriendo; bt.textContent = corriendo ? `… ${PASOS[paso][0]}` : paso >= PASOS.length ? "↺ Empezar de nuevo" : `▶ Paso ${paso + 1} de ${PASOS.length} · ${PASOS[paso][0]}`; }
-  async function siguiente() {
-    if (corriendo) return;
-    if (!sample) { aviso("La demo todavía está cargando. Intenta de nuevo en un segundo."); return; }
-    if (paso >= PASOS.length) { paso = 0; window.reiniciar(); rotulo(); return; }
-    corriendo = true; rotulo();
-    if (paso === 0) { window.reiniciar(); await esperar(300); }
-    linea("Orquestador", `▶ paso ${paso + 1}: ${PASOS[paso][0]}`, null, "st");
-    try { await PASOS[paso][1](); } catch (e) { linea("Orquestador", "el paso falló: " + e.message, null, "x"); }
-    paso++; corriendo = false; rotulo();
-    if (paso >= PASOS.length) linea("Orquestador", "✓ fin de la demo: caso cerrado, informe enviado y ficha al día", null, "fin");
+  function chips(lista) {
+    $("sugs").replaceChildren(...lista.map(([txt, fn, cls]) => { const b = document.createElement("button"); b.textContent = txt; if (cls) b.className = cls; b.onclick = () => { if (ocupado) return; $("sugs").replaceChildren(); fn(); }; return b; }));
   }
-  bt.onclick = siguiente; $("nueva").onclick = () => window.reiniciar();
-  addEventListener("keydown", (e) => { if ((e.key === "ArrowRight" || e.key === "PageDown") && !/TEXTAREA|INPUT/.test(document.activeElement?.tagName || "")) { e.preventDefault(); siguiente(); } });
-  const _rein2 = window.reiniciar;
-  window.reiniciar = function () { _rein2(); if (!corriendo) { paso = 0; rotulo(); } };
-  rotulo();
+  const verInmo = () => { if ($("inmo").hidden) $("verInmo").click(); };
+  function guia() {
+    if (ocupado) return;
+    const hayBotones = [...document.querySelectorAll("#chat .bts")].some((b) => b.querySelector("button:not(:disabled)"));
+    if (turns.length && estado < 1 && !fotoEnviada && !flujoMant && !hayBotones)
+      return chips([["📷 Mandar foto + «Desde ayer en la noche»", () => { adjuntarFoto(); window.enviar("Desde ayer en la noche"); }]]);
+    if (estado === 3 && !aprobado) return chips([["🏢 Inmobiliaria: aprobar la visita desde el correo", () => { verInmo(); window.aprobar(); }, "rol"]]);
+    if (estado === 4 && aprobado && !$("evVisita").hidden) return chips([["🔧 Técnico: terminar la visita", () => $("evVisita").click(), "rol"]]);
+    if (estado >= 7 && !hayBotones) return chips([["🔔 Recibir aviso de mantención", () => $("avisoMant").click(), "rol"], ["📋 Ver mi depto al día", () => window.enviar("📋 Ver mi depto al día")]]);
+  }
+  window.agGuia = guia;
+  const _env2 = window.enviar;
+  window.enviar = async function (t, e) { if (!ocupado) $("sugs").replaceChildren(); await _env2(t, e); setTimeout(guia, 60); };
+  $("nueva").onclick = () => window.reiniciar();
 })();
