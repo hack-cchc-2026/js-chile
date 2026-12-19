@@ -116,7 +116,7 @@
 				"portal",
 				"cloudflare"
 			],
-			"resource": null,
+			"resource": "https://mcp.samuelangulo.com/mcp",
 			"sources": [
 				{
 					"id": "cf-portals",
@@ -141,7 +141,7 @@
 				"portal",
 				"cloudflare"
 			],
-			"resource": null,
+			"resource": "https://mcp.samuelangulo.com/mcp",
 			"sources": [
 				{
 					"id": "cf-portals",
@@ -159,14 +159,14 @@
 			"title": "Portal MCP JS Chile",
 			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
 			"section": "Examples",
-			"text": "```bash\nclaude mcp add --transport http js-chile https://mcp.<dominio>/mcp\n```\n\n[^cf-portals]: Cloudflare MCP server portals",
+			"text": "```bash\nclaude mcp add --transport http js-chile https://mcp.samuelangulo.com/mcp\n```\n\n[^cf-portals]: Cloudflare MCP server portals",
 			"tags": [
 				"mcp",
 				"gateway",
 				"portal",
 				"cloudflare"
 			],
-			"resource": null,
+			"resource": "https://mcp.samuelangulo.com/mcp",
 			"sources": [
 				{
 					"id": "cf-portals",

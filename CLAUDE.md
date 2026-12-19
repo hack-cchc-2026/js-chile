@@ -23,7 +23,7 @@ El gateway es un **MCP Server Portal** de Cloudflare (Zero Trust): un único end
  Clientes MCP (agente = LLM + loop + UI): Claude Code · Claude.ai · ChatGPT · Codex · Cursor
                      │ MCP (Streamable HTTP) + OAuth de Cloudflare Access
                      ▼
- MCP SERVER PORTAL  https://mcp.<dominio>/mcp   (Zero Trust › Access controls › MCP Portals)
+ MCP SERVER PORTAL  https://mcp.samuelangulo.com/mcp   (Zero Trust › Access controls › MCP Portals)
    · Login: Access, solo la lista de correos del equipo (policy en el portal y en cada servidor)
    · Catálogo: junta tools con prefijo {server_id}_  ·  Logs de cada llamada a tool
                      │ Authorization: Bearer <PORTAL_TOKEN de cada Worker>
@@ -52,12 +52,14 @@ El gateway es un **MCP Server Portal** de Cloudflare (Zero Trust): un único end
 - **Documenta cada servidor y tool en `data/mcps/`.**
 
 **Pendiente** (actualizar esta lista al avanzar):
-- Crear el portal en el dashboard (ver abajo).
+- Probar una llamada a tool por el portal con login real.
 - Borrar el Worker viejo `js-chile-mcp`, su KV `OAUTH_KV` y la OAuth App de GitHub cuando el portal funcione.
 - Tools de dominio.
 - Instrucciones del agente (`data/agent/`) en el portal.
 
-## Portal: cómo crearlo (dashboard de Cloudflare)
+## Portal: cómo se creó (dashboard de Cloudflare)
+
+Portal: **`https://mcp.samuelangulo.com/mcp`** (portal ID `js-chile`). Conectar: `claude mcp add --transport http js-chile https://mcp.samuelangulo.com/mcp`.
 
 La sesión de Wrangler no tiene permisos de Access ni de DNS, así que el portal se crea a mano desde el dashboard: [docs](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/).
 
@@ -75,7 +77,7 @@ La sesión de Wrangler no tiene permisos de Access ni de DNS, así que el portal
    - Agregar el servidor `conocimiento` y la policy "Equipo JS Chile".
    - Para Claude.ai, en *Advanced*, agregar el redirect URI `https://claude.ai/api/mcp/auth_callback`.
 6. **DNS:** si el portal responde 522, crear un CNAME **proxied** de `mcp` → `gateway.agents.cloudflare.com`.
-7. **Conectar:** `claude mcp add --transport http js-chile https://mcp.<dominio>/mcp`, y luego actualizar `resource` en `data/mcps/portal.md`.
+7. **Agregar un servidor nuevo:** *MCP servers › Add*. Usar Custom headers `Authorization: Bearer <PORTAL_TOKEN>` y agregarlo al portal `js-chile`.
 
 ## MCP de dominio: conocimiento (`mcps/conocimiento/`)
 

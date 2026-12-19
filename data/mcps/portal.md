@@ -3,7 +3,8 @@ type: MCP Portal
 title: Portal MCP JS Chile
 description: Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.
 tags: [mcp, gateway, portal, cloudflare]
-status: draft   # pasar a stable y agregar resource cuando el portal esté creado
+resource: https://mcp.samuelangulo.com/mcp
+status: draft   # pasar a stable cuando se confirme una llamada a tool con login real
 generated: { by: human:js-chile, at: 2026-12-18T00:00:00Z }
 sources:
   - { id: cf-portals, resource: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/, title: Cloudflare MCP server portals }
@@ -23,7 +24,7 @@ Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al portal. El port
 # Examples
 
 ```bash
-claude mcp add --transport http js-chile https://mcp.<dominio>/mcp
+claude mcp add --transport http js-chile https://mcp.samuelangulo.com/mcp
 ```
 
 [^cf-portals]: Cloudflare MCP server portals
