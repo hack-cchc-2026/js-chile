@@ -85,6 +85,17 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:1
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;z-index:20;transition:transform .25s;display:flex;gap:10px;align-items:center}
 .toast{visibility:hidden}.toast.on{transform:translateX(-50%);visibility:visible}.toast img{width:26px;height:26px;border-radius:50%}
 .nota{font-size:12.5px;color:var(--mute)}
+.rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.rk div{background:var(--soft);border-radius:16px;padding:12px 14px}.rk b{display:block;font:800 24px/1.1 Helvetica,Arial,sans-serif;color:var(--navy)}.rk span{color:var(--mute);font-size:12.5px}
+.rgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-bottom:14px}@media(max-width:820px){.rgrid{grid-template-columns:1fr}}
+#resPanel h3{font-size:14px;margin:0 0 10px;color:var(--navy)}
+.meses{display:flex;align-items:flex-end;gap:6px;height:150px;border-bottom:1px solid var(--line);padding-top:18px}
+.mes{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.mes i{display:block;width:100%;max-width:26px;background:var(--azul);border-radius:6px 6px 0 0}
+.mes em{font-style:normal;font-size:10.5px;color:var(--mute);margin-top:4px;white-space:nowrap}.mes small{font-size:10.5px;font-weight:700;color:var(--nar);margin-bottom:3px}
+.nt{display:grid;grid-template-columns:64px 1fr 36px;align-items:center;gap:8px;margin-bottom:8px;font-size:13.5px}.nt .bar{margin:0}.nt .bar i{background:var(--azul)}.nt.ok .bar i{background:#16a34a}.nt.mal .bar i{background:var(--rojo)}
+.ul{display:grid;grid-template-columns:96px 1fr auto auto;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.ul .st{color:var(--nar);letter-spacing:1px;white-space:nowrap}.ul small{color:var(--mute)}
 </style></head><body>
 <header>
   <div class="hd"><h1 class="sr">TopKey · Panel de postventa</h1><img src="__WM__" alt="TopKey"><span class="who">Panel de postventa · Inmobiliaria Aromos SpA (ficticia)</span>
@@ -105,6 +116,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:1
     <section class="panel"><h2>Contratistas</h2><p class="sub">Quién repara y cómo le va. Sirve para el cobro y para decidir a quién volver a contratar.</p><div id="contr"></div></section>
     <section class="panel"><h2>Qué falla más</h2><p class="sub">Partidas con más reclamos en el edificio. Úsalo para corregir el próximo proyecto.</p><div id="patron"></div></section>
   </div>
+  <section class="panel" id="resPanel"><h2>Tickets resueltos y satisfacción</h2><p class="sub">Cómo cierran los casos y qué tan conformes quedan los propietarios. La nota la pone el propietario en el mismo WhatsApp al cerrar (1 a 5).</p>
+    <div class="rk" id="rk"></div>
+    <div class="rgrid"><div><h3>Resueltos por mes y nota promedio</h3><div class="meses" id="meses"></div></div><div><h3>Notas de los propietarios</h3><div id="notas"></div></div></div>
+    <h3>Últimos resueltos</h3><div id="ultimos"></div>
+  </section>
   <section class="panel"><h2>Cómo se conecta la inmobiliaria</h2><p class="sub">La inmobiliaria no instala nada en los celulares de sus clientes: usa su número de WhatsApp y este panel.</p>
     <div class="pasos">
       <div class="paso"><em>1</em><b>Onboarding</b><p>Sube por edificio los planos, la planilla de propietarios y los contratistas. TopKey arma la ficha de cada depto.</p></div>
@@ -281,7 +297,27 @@ function abrir(c) {
 function cerrar() { $("velo").classList.remove("open"); $("drawer").classList.remove("open"); }
 $("velo").onclick = cerrar; document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 let tt; function toast(m) { $("toastT").textContent = m; $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("on"), 3200); }
-function todo() { seg(); kpis(); lista(); lado(); contratistas(); }
+function resueltos() {
+  const P = $("resPanel"); if (!P) return;
+  if (edSel === "B") { $("rk").replaceChildren(el("p", "nota", "Parque Los Boldos está en onboarding: todavía no tiene casos cerrados.")); $("meses").replaceChildren(); $("notas").replaceChildren(); $("ultimos").replaceChildren(); return; }
+  const cer = CASOS.filter((c) => c.estado === "cerrado"), sinV = CASOS.filter((c) => c.estado === "resuelto_manual");
+  const notas = cer.map((c) => c.nota).filter(Number.isFinite);
+  const prom = (a) => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1).replace(".", ",") : "-");
+  const pct = (n, d) => (d ? Math.round((n * 100) / d) + "%" : "-");
+  const total = cer.length + sinV.length;
+  const reab = cer.filter((c) => /reabiert/i.test(c.resultado || "")).length;
+  const sv = cer.filter((c) => /sin visita/i.test(c.resultado || "")).length + sinV.length;
+  const K = [[String(total), "Tickets resueltos"], [pct(notas.filter((n) => n >= 4).length, notas.length), "Satisfechos (nota 4 o 5)"], [prom(notas) + " / 5", "Nota promedio"], [pct(sv, total), "Resueltos sin visita"], [pct(cer.length - reab, cer.length), "Resueltos a la primera"], [prom(cer.map((c) => c.dias_solucion).filter(Number.isFinite)) + " días", "Tiempo promedio de cierre"]];
+  $("rk").replaceChildren(...K.map(([v, t]) => { const d = el("div"); d.append(el("b", null, v), el("span", null, t)); return d; }));
+  const g = {}; cer.forEach((c) => { const k = String(c.fecha || "").slice(0, 7); if (!k) return; (g[k] ||= { n: 0, notas: [] }); g[k].n++; if (Number.isFinite(c.nota)) g[k].notas.push(c.nota); });
+  const ks = Object.keys(g).sort().slice(-12); const max = Math.max(1, ...ks.map((k) => g[k].n));
+  $("meses").replaceChildren(...ks.map((k) => { const m = el("div", "mes"); m.title = g[k].n + " resueltos · nota " + prom(g[k].notas); const i = el("i"); i.style.height = Math.round((g[k].n / max) * 100) + "%"; m.append(el("small", null, prom(g[k].notas)), i, el("em", null, MES[+k.slice(5, 7) - 1] + " " + k.slice(2, 4))); return m; }));
+  const cuenta = [5, 4, 3, 2, 1].map((n) => [n, notas.filter((x) => x === n).length]); const mx = Math.max(1, ...cuenta.map((x) => x[1]));
+  $("notas").replaceChildren(...cuenta.map(([n, k]) => { const r = el("div", "nt" + (n >= 4 ? " ok" : n <= 2 ? " mal" : "")); const b = el("div", "bar"); const i = el("i"); i.style.width = Math.round((k * 100) / mx) + "%"; b.append(i); r.append(el("span", null, "★".repeat(n)), b, el("b", null, String(k))); return r; }));
+  const ult = [...cer].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 6);
+  $("ultimos").replaceChildren(...ult.map((c) => { const r = el("div", "ul"); r.style.cursor = "pointer"; r.onclick = () => abrir(c); const t = el("div"); t.append(el("b", null, c.descripcion || "-"), el("br"), el("small", null, (c.propietario || "") + " · " + (c.resultado || "") + (c.sub ? " · " + sinF(c.sub.nombre) : ""))); r.append(el("b", null, "Depto " + c.depto), t, el("small", null, (c.dias_solucion ?? "-") + " días"), el("span", "st", "★".repeat(c.nota || 0) + "☆".repeat(5 - (c.nota || 0)))); return r; }));
+}
+function todo() { seg(); kpis(); lista(); lado(); contratistas(); resueltos(); }
 todo();
 </script>
 <script>

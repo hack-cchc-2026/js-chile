@@ -9,7 +9,7 @@ Equipo JS Chile · Hack 2026 CChC · Track 03 "Agentes para la cadena de valor".
 | Pieza | Para quién | Fuente | HTML listo |
 |---|---|---|---|
 | **Chat TopKey** (WhatsApp simulado + consola de agentes + botones guía) | Propietario | `chat/` | `dist/chat.html` |
-| **Panel de postventa** (multi-edificio, mapa por piso, aprobación en 1 clic) | Inmobiliaria | `panel/` | `dist/panel.html` |
+| **Panel de postventa** (multi-edificio, mapa por piso, aprobación en 1 clic, tickets resueltos y satisfacción) | Inmobiliaria | `panel/` | `dist/panel.html` |
 | **Onboarding de la inmobiliaria** (empresa, proyecto y planos, propietarios, contratistas, garantías, canales) | Inmobiliaria | `onboarding/` | `dist/onboarding.html` |
 | **Mapa de punta a punta** (flujo en 4 carriles, qué existe hoy, referencias de UI) | Jurado / equipo | `mapa/` | `dist/mapa.html` |
 
@@ -72,6 +72,7 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 - **Mantenciones del propietario**: plan de 9 mantenciones sacado del manual, avisos proactivos ("Ya lo hice / Recordar en 7 días / ¿Cómo se hace?") y ficha "Mi depto al día" con garantías, mantenciones e historial. La garantía revisa si la falla tiene una mantención relacionada.
 - **Correo e informe a la inmobiliaria**: correo por caso al encargado y gerente de postventa para aprobar, e informe de cierre con recupero sugerido.
 - **Onboarding de la inmobiliaria** (la inmobiliaria es el cliente de TopKey).
+- **Tickets resueltos y satisfacción** en el panel: resueltos, % satisfechos, nota promedio, resueltos sin visita y a la primera, por mes y por nota, y últimos cerrados.
 - **Panel de la inmobiliaria**: multi-edificio, bandeja de casos con la conversación, mapa por piso, contratistas y "qué falla más" desde 60 casos históricos.
 - **Mapa de punta a punta** y referencias de UI de startups (Duolingo, Upkept, Clixifix, Fixflo, Plentific, Polygrade).
 - **Animaciones con Motion** en chat y panel.

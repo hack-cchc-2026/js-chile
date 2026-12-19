@@ -20,6 +20,9 @@
   }
   function barras() {
     Q("#patron .bar i").forEach((i, k) => { const w = i.style.width; animate(i, { width: ["0%", w] }, { duration: 0.8, delay: 0.1 + k * 0.07, ease: [0.22, 1, 0.36, 1] }); });
+    Q("#notas .bar i").forEach((i, k) => { const w = i.style.width; animate(i, { width: ["0%", w] }, { duration: 0.8, delay: 0.1 + k * 0.06, ease: [0.22, 1, 0.36, 1] }); });
+    Q("#meses .mes i").forEach((i, k) => { const h = i.style.height; animate(i, { height: ["0%", h] }, { duration: 0.7, delay: 0.05 + k * 0.04, ease: [0.22, 1, 0.36, 1] }); });
+    const ul = Q("#ultimos .ul, #rk > div"); if (ul.length) animate(ul, { opacity: [0, 1], y: [8, 0] }, { delay: stagger(0.04) });
     const r = Q("#contr tbody tr"); if (r.length) animate(r, { opacity: [0, 1] }, { delay: stagger(0.03) });
   }
   const _todo = window.todo, _lista = window.lista, _abrir = window.abrir, _toast = window.toast;
