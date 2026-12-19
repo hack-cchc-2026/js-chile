@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llave por WhatsApp: chat de prueba con el agente</title>
+<meta name="claude:search" content="Simulador de WhatsApp para probar en vivo el agente de postventa Llave: el chat conversa con Claude, que usa las tools de postventa del conector js-chile (o una copia local de los datos), muestra las tools usadas, el correo a la inmobiliaria y el informe de cierre. Edificio Mirador Los Aromos, garantía legal.">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#e9edff;--mute:#a9b3d9;--box:#14204d;--line:#2c3a78;--y:#f7e463;--t:#4fc1c6;--r:#e8452c;--b:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:0 auto;padding:22px 18px 50px}
+h1{font:800 clamp(24px,3.4vw,36px)/1.1 system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+p.lead{color:var(--mute);max-width:80ch;margin:0 0 14px}
+.ctrl{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.ctrl label{font-size:13px;color:var(--mute)}
+.ctrl input,.ctrl select{background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:14px system-ui}
+.ctrl input{width:150px}
+.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.badge.ok{border-color:var(--t);color:var(--t)}.badge.loc{border-color:var(--y);color:var(--y)}
+.note{background:#3a2a10;border-left:4px solid var(--y);padding:9px 13px;border-radius:6px;margin-bottom:12px;font-size:14px}
+.grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.phone{background:#000;border-radius:34px;padding:10px;box-shadow:0 10px 40px #0008;position:relative}
+.scr{background:#efeae2;border-radius:26px;overflow:hidden;height:720px;display:flex;flex-direction:column;position:relative}
+.wtop{background:#075e54;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--y);color:#0b1433;display:grid;place-items:center;font:800 16px system-ui}
+.wtop b{display:block;font-size:15px}.wtop span{font-size:12px;opacity:.85}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:7px 10px 5px;border-radius:9px;font-size:14px;line-height:1.4;color:#111b21;box-shadow:0 1px 1px #0002;white-space:pre-wrap;overflow-wrap:anywhere;animation:in .25s ease}
+.m.a{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.c{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.m .t{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+.m img{display:block;max-width:220px;max-height:220px;border-radius:6px;margin:2px 0 4px}
+.bts{display:flex;flex-direction:column;gap:4px;align-self:flex-start;width:84%}
+.bts button{background:#fff;color:#027eb5;text-align:center;padding:8px;border-radius:8px;font:500 14px system-ui;box-shadow:0 1px 1px #0002;border:0;cursor:pointer}
+.bts button:disabled{color:#8aa;cursor:default}
+.bts button.on{background:#027eb5;color:#fff}
+.sysm{align-self:center;background:#ffeecd;color:#54656f;font-size:12px;padding:4px 10px;border-radius:7px;text-align:center;max-width:90%}
+.typing{align-self:flex-start;background:#fff;color:#667781;font-size:13px;padding:7px 12px;border-radius:9px;box-shadow:0 1px 1px #0002}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8696a0;margin-right:3px;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.25}}
+.wbot{background:#f0f2f5;padding:8px;display:flex;gap:6px;align-items:flex-end}
+.wbot textarea{flex:1;resize:none;border:0;border-radius:20px;padding:9px 14px;font:14px system-ui;color:#111b21;background:#fff;max-height:110px;outline:none}
+.ib{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;flex:none;font-size:18px}
+.ib.cam{background:transparent;color:#54656f}.ib.send{background:#00a884;color:#fff}
+.ib:disabled{opacity:.4;cursor:default}
+.prev{display:none;align-items:center;gap:8px;background:#f0f2f5;padding:6px 10px 0;color:#54656f;font-size:12px}
+.prev img{height:46px;border-radius:5px}.prev button{border:0;background:none;color:#e8452c;cursor:pointer;font-size:12px}
+.sugs{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 0;background:#f0f2f5}
+.sugs button{flex:none;border:1px solid #c9d3d8;background:#fff;color:#075e54;border-radius:999px;padding:5px 10px;font:12px system-ui;cursor:pointer}
+.sheet{position:absolute;inset:0;background:#0007;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet div.in{background:#fff;color:#111b21;width:100%;border-radius:16px 16px 0 0;padding:12px 0 8px;max-height:70%;overflow-y:auto}
+.sheet h3{margin:0 16px 8px;font-size:15px}
+.sheet button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #eee;background:#fff;padding:12px 16px;font:15px system-ui;color:#111b21;cursor:pointer}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.panel{background:var(--box);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.panel h2{font:800 17px system-ui;margin:0 0 10px}
+.panel h2 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.states{display:flex;flex-wrap:wrap;gap:6px}
+.states span{font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.states span.done{background:#1d3a6b;color:var(--ink);border-color:#1d3a6b}
+.states span.now{background:var(--t);color:#0b1433;border-color:var(--t);font-weight:600}
+.log{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.log details{background:#0e1838;border-left:3px solid var(--t);padding:6px 9px;border-radius:4px}
+.log details.run{border-left-color:var(--y)}.log details.x{border-left-color:var(--r)}
+.log summary{cursor:pointer}.log pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:var(--mute);max-height:220px;overflow:auto}
+.mem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:13px}
+.mem div{background:#0e1838;padding:7px 9px;border-radius:5px}.mem b{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.mail{background:#fff;color:#1a1f36;border-radius:10px;padding:16px 18px;font-size:14px;animation:in .3s}
+.mail .hd{color:#5a6280;font-size:13px;border-bottom:1px solid #e3e6f0;padding-bottom:8px;margin-bottom:10px}
+.mail .hd b{color:#1a1f36}
+.mail pre{white-space:pre-wrap;font:14px/1.5 system-ui;margin:0 0 8px}
+.mail .bt{display:inline-block;background:#3b4fd8;color:#fff;padding:7px 13px;border-radius:6px;font:600 14px system-ui;margin:6px 8px 0 0;border:0;cursor:pointer}
+.mail .bt.o{background:#fff;color:#3b4fd8;border:1px solid #3b4fd8}
+.mail .bt:disabled{opacity:.45;cursor:default}
+.mail table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.mail td{border-top:1px solid #e3e6f0;padding:5px 6px;vertical-align:top}.mail td:first-child{color:#5a6280;width:38%}
+.empty{color:var(--mute);font-size:14px}
+.evs{display:flex;flex-wrap:wrap;gap:8px}
+ol.hp{margin:0;padding-left:20px;color:var(--mute);font-size:14px}ol.hp li{margin-bottom:4px}ol.hp b{color:var(--ink)}
+</style></head><body><main>
+<h1>Llave por WhatsApp: chat de prueba</h1>
+<p class="lead">Escribe como si fueras el propietario. El agente es Claude con las instrucciones de Llave y usa las tools de postventa del conector js-chile. A la derecha ves qué tools usó, el correo que le llegaría a la inmobiliaria y el informe de cierre. Nada se envía de verdad.</p>
+<div id="aviso" class="note" hidden></div>
+<div class="ctrl">
+  <label for="tel">Teléfono del cliente</label><input id="tel" value="+56900000804" autocomplete="off">
+  <label for="modo">Datos</label>
+  <select id="modo"><option value="auto">Conector js-chile (si está)</option><option value="local">Copia local de los datos</option></select>
+  <span id="fuente" class="badge">sin consultar</span>
+  <button class="btn sec" id="nueva">Nueva conversación</button>
+</div>
+<div class="grid">
+<div class="phone"><div class="scr">
+  <div class="wtop"><div class="av">L</div><div><b>Postventa Aromos · Llave</b><span id="estadoWa">en línea</span></div></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="sugs" id="sugs"></div>
+  <div class="prev" id="prev"><img id="prevImg" alt="Foto adjunta"><span>Foto lista para enviar</span><button id="quitar">Quitar</button></div>
+  <div class="wbot">
+    <button class="ib cam" id="cam" title="Adjuntar foto" aria-label="Adjuntar foto">📷</button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <textarea id="txt" rows="1" placeholder="Mensaje"></textarea>
+    <button class="ib send" id="send" title="Enviar" aria-label="Enviar">➤</button>
+  </div>
+  <div class="sheet" id="sheet"><div class="in"><h3 id="sheetT"></h3><div id="sheetL"></div></div></div>
+</div></div>
+<div>
+  <div class="panel"><h2>Estado del caso</h2><div class="states" id="states"></div></div>
+  <div class="panel"><h2>Simular lo que pasa fuera del chat</h2>
+    <div class="evs">
+      <button class="btn sec" id="evVisita" disabled>El técnico terminó la visita</button>
+      <button class="btn sec" id="parar" disabled>Detener respuesta</button>
+    </div>
+    <p class="empty" style="margin:8px 0 0">La aprobación de la inmobiliaria se hace con los botones del correo, más abajo.</p>
+  </div>
+  <div class="panel"><h2>Memoria del cliente<small>buscar_vivienda</small></h2><div id="memoria" class="empty">Se carga al primer mensaje.</div></div>
+  <div class="panel"><h2>Tools que usó el agente</h2><div class="log" id="log"><div class="empty">Todavía nada.</div></div></div>
+  <div class="panel"><h2>Correo a la inmobiliaria<small>encargado y gerente de postventa</small></h2><div id="correo" class="empty">Aparece cuando el agente prepara el caso.</div></div>
+  <div class="panel"><h2>Informe de cierre</h2><div id="informe" class="empty">Aparece cuando el cliente responde la encuesta.</div></div>
+  <div class="panel"><h2>Camino feliz</h2><ol class="hp">
+    <li><b>Toca la sugerencia</b> "Hola, me gotea el agua bajo el lavaplatos" (o escríbelo).</li>
+    <li>Llave te saluda por tu nombre y pide una foto y desde cuándo pasa. <b>Adjunta una foto</b> con 📷 (cualquiera sirve) o responde sin foto.</li>
+    <li>Llave revisa la ficha, la garantía y el responsable, y te ofrece <b>3 horarios</b> como botones. Elige uno.</li>
+    <li>A la derecha aparece el <b>correo a la inmobiliaria</b>. Toca <b>Aprobar y enviar orden</b>.</li>
+    <li>Llave te confirma la visita. Toca <b>El técnico terminó la visita</b>.</li>
+    <li>Responde <b>Sí, quedó bien</b> y elige tu nota en la lista. Se genera el <b>informe de cierre</b>.</li>
+  </ol></div>
+</div>
+</div>
+</main>
+<script type="application/json" id="edificio">{"_nota":"Generado por scripts/postventa/generar_edificio.py desde el paquete FICTICIO de la CChC. Propietarios, escrituras, subcontratos y casos son SIMULADOS.","proyecto":{"id":"mirador-los-aromos","nombre":"Edificio Mirador Los Aromos","direccion":"Los Aromos 1450, Ñuñoa (ficticia)","mandante":"Inmobiliaria Aromos SpA (ficticia)","constructora":"Constructora Cordillera Ltda. (ficticia)","arquitectura":"Oficina RQ Arquitectos (ficticia)","calculo_estructural":"Ingeniería Estructural Andes (ficticia)","recepcion_final":"2028-09-26","postventa_constructora_meses":12,"retencion_contrato":"5%, se libera en la recepción municipal (no queda para postventa)","provision_postventa_uf":2914,"valor_uf_clp":41000,"fecha_demo":"2030-06-08"},"tipologias":{"X01":{"codigo":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","recintos":[{"nombre":"Baño 1","m2":5.4,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Baño 2","m2":5.1,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":7.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":10.2,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":17.1,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dorm. Principal","m2":11.9,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 2","m2":9.5,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 3","m2":9,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]},"X02":{"codigo":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","recintos":[{"nombre":"Baño","m2":4.7,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":6.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":2.1,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":12.4,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio","m2":10.1,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]},"X03":{"codigo":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","recintos":[{"nombre":"Baño","m2":4.7,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":6.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":2.1,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":12.4,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio","m2":10.1,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]},"X04":{"codigo":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","recintos":[{"nombre":"Baño 1","m2":5.4,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Baño 2","m2":5.1,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":7.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":10.2,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":17.1,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dorm. Principal","m2":11.9,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 2","m2":9.5,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 3","m2":9,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]},"X05":{"codigo":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","recintos":[{"nombre":"Baño 1","m2":5.4,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Baño 2","m2":5.1,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":7.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":7.2,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":17.9,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dorm. Principal","m2":13.6,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 2","m2":11.1,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]},"X06":{"codigo":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","recintos":[{"nombre":"Baño 1","m2":5.4,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Baño 2","m2":5.1,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":7.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":7.2,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":17.9,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dorm. Principal","m2":13.6,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 2","m2":11.1,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]},"X07":{"codigo":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","recintos":[{"nombre":"Baño 1","m2":5.4,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Baño 2","m2":5.1,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":7.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":7.2,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":17.9,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dorm. Principal","m2":13.6,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 2","m2":11,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]},"X08":{"codigo":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","recintos":[{"nombre":"Baño 1","m2":5.4,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Baño 2","m2":5.1,"elementos":[{"elemento":"WC","partida":"4.15"},{"elemento":"Lavamanos","partida":"4.15"},{"elemento":"Ducha y grifería","partida":"4.15"},{"elemento":"Agua fría/caliente PPR","partida":"5.1"},{"elemento":"Desagüe PVC","partida":"5.2"},{"elemento":"Cerámica muros h=2,0 m","partida":"4.7"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"},{"elemento":"Extractor forzado","partida":"6.6"},{"elemento":"Puerta interior","partida":"4.12"}]},{"nombre":"Cocina","m2":7.8,"elementos":[{"elemento":"Lavaplatos y grifería","partida":"4.15"},{"elemento":"Alimentación agua fría/caliente","partida":"5.1"},{"elemento":"Desagüe y sifón","partida":"5.2"},{"elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13"},{"elemento":"Encimera de inducción (circuito C5)","partida":"6.1"},{"elemento":"Porcelanato piso","partida":"4.4"},{"elemento":"Cielo yeso-cartón RH","partida":"4.3"}]},{"nombre":"Acceso/Logia","m2":7.2,"elementos":[{"elemento":"Calefont ionizado 11 L","partida":"5.5"},{"elemento":"Red de gas interior","partida":"5.4"},{"elemento":"Conexión lavadora","partida":"5.1"},{"elemento":"Tablero eléctrico TD (C1 a C6, diferencial 30 mA)","partida":"6.1"},{"elemento":"Puerta de acceso","partida":"4.11"},{"elemento":"Citófono IP","partida":"6.3"}]},{"nombre":"Estar-Comedor","m2":17.8,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Terraza (impermeabilización y cerámica)","partida":"4.21"},{"elemento":"Muro perimetral H.A. + aislación EPS 40 mm","partida":"4.20"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dorm. Principal","m2":13.6,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]},{"nombre":"Dormitorio 2","m2":11.1,"elementos":[{"elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10"},{"elemento":"Piso fotolaminado","partida":"4.5"},{"elemento":"Pintura muros","partida":"4.8"},{"elemento":"Closet","partida":"4.14"},{"elemento":"Puerta interior","partida":"4.12"},{"elemento":"Tabique yeso-cartón","partida":"4.1"},{"elemento":"Enchufes y alumbrado","partida":"6.1"}]}]}},"pisos":{"1":{"pinturas_fin":"2027-12-22","holgura_dias":178,"ventanas_fin":"2027-12-30"},"2":{"pinturas_fin":"2028-01-04","holgura_dias":169,"ventanas_fin":"2028-01-12"},"3":{"pinturas_fin":"2028-01-17","holgura_dias":160,"ventanas_fin":"2028-01-25"},"4":{"pinturas_fin":"2028-01-28","holgura_dias":151,"ventanas_fin":"2028-02-07"},"5":{"pinturas_fin":"2028-02-10","holgura_dias":142,"ventanas_fin":"2028-02-18"},"6":{"pinturas_fin":"2028-02-23","holgura_dias":133,"ventanas_fin":"2028-03-02"},"7":{"pinturas_fin":"2028-03-07","holgura_dias":124,"ventanas_fin":"2028-03-15"},"8":{"pinturas_fin":"2028-03-20","holgura_dias":115,"ventanas_fin":"2028-03-28"},"9":{"pinturas_fin":"2028-03-31","holgura_dias":106,"ventanas_fin":"2028-04-10"},"10":{"pinturas_fin":"2028-04-13","holgura_dias":97,"ventanas_fin":"2028-04-24"},"11":{"pinturas_fin":"2028-04-27","holgura_dias":88,"ventanas_fin":"2028-05-08"},"12":{"pinturas_fin":"2028-05-12","holgura_dias":78,"ventanas_fin":"2028-05-22"},"13":{"pinturas_fin":"2028-05-19","holgura_dias":27,"ventanas_fin":"2028-05-29"},"14":{"pinturas_fin":"2028-05-26","holgura_dias":22,"ventanas_fin":"2028-06-05"}},"unidades":[{"depto":"105","piso":1,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Antonia Díaz (ficticio)","telefono":"+56900000105"},"escritura":"2028-10-17","inscripcion_cbr":"2028-11-18"},{"depto":"106","piso":1,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Hernández (ficticio)","telefono":"+56900000106"},"escritura":"2028-12-20","inscripcion_cbr":"2029-02-08"},{"depto":"107","piso":1,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Joaquín Valenzuela (ficticio)","telefono":"+56900000107"},"escritura":"2028-11-24","inscripcion_cbr":"2029-01-02"},{"depto":"108","piso":1,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Camila Díaz (ficticio)","telefono":"+56900000108"},"escritura":"2028-10-20","inscripcion_cbr":"2028-11-23"},{"depto":"201","piso":2,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"María Paz Araya (ficticio)","telefono":"+56900000201"},"escritura":"2028-12-15","inscripcion_cbr":"2029-01-30"},{"depto":"202","piso":2,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Javiera López (ficticio)","telefono":"+56900000202"},"escritura":"2028-10-13","inscripcion_cbr":"2028-11-18"},{"depto":"203","piso":2,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Antonia Muñoz (ficticio)","telefono":"+56900000203"},"escritura":"2028-12-24","inscripcion_cbr":"2029-02-10"},{"depto":"204","piso":2,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Sebastián Morales (ficticio)","telefono":"+56900000204"},"escritura":"2028-10-18","inscripcion_cbr":"2028-11-21"},{"depto":"205","piso":2,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Isidora Morales (ficticio)","telefono":"+56900000205"},"escritura":"2028-11-21","inscripcion_cbr":"2028-12-16"},{"depto":"206","piso":2,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Ignacio Torres (ficticio)","telefono":"+56900000206"},"escritura":"2028-12-12","inscripcion_cbr":"2029-01-19"},{"depto":"207","piso":2,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Araya (ficticio)","telefono":"+56900000207"},"escritura":"2028-10-19","inscripcion_cbr":"2028-11-16"},{"depto":"208","piso":2,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Vicente Araya (ficticio)","telefono":"+56900000208"},"escritura":"2028-11-26","inscripcion_cbr":"2029-01-02"},{"depto":"301","piso":3,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Benjamín Valenzuela (ficticio)","telefono":"+56900000301"},"escritura":"2029-01-09","inscripcion_cbr":"2029-02-18"},{"depto":"302","piso":3,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"María Paz Valenzuela (ficticio)","telefono":"+56900000302"},"escritura":"2028-11-26","inscripcion_cbr":"2028-12-28"},{"depto":"303","piso":3,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Antonia Díaz (ficticio)","telefono":"+56900000303"},"escritura":"2028-12-02","inscripcion_cbr":"2029-01-18"},{"depto":"304","piso":3,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Valentina Araya (ficticio)","telefono":"+56900000304"},"escritura":"2028-11-16","inscripcion_cbr":"2028-12-18"},{"depto":"305","piso":3,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Francisca Araya (ficticio)","telefono":"+56900000305"},"escritura":"2028-12-04","inscripcion_cbr":"2029-01-20"},{"depto":"306","piso":3,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Javiera Espinoza (ficticio)","telefono":"+56900000306"},"escritura":"2029-01-18","inscripcion_cbr":"2029-02-24"},{"depto":"307","piso":3,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Flores (ficticio)","telefono":"+56900000307"},"escritura":"2028-11-10","inscripcion_cbr":"2028-12-27"},{"depto":"308","piso":3,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Benjamín Silva (ficticio)","telefono":"+56900000308"},"escritura":"2028-11-13","inscripcion_cbr":"2028-12-17"},{"depto":"401","piso":4,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"José Soto (ficticio)","telefono":"+56900000401"},"escritura":"2028-12-01","inscripcion_cbr":"2029-01-15"},{"depto":"402","piso":4,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Antonia Araya (ficticio)","telefono":"+56900000402"},"escritura":"2028-12-15","inscripcion_cbr":"2029-01-20"},{"depto":"403","piso":4,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Joaquín Torres (ficticio)","telefono":"+56900000403"},"escritura":"2029-01-09","inscripcion_cbr":"2029-02-19"},{"depto":"404","piso":4,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Benjamín Espinoza (ficticio)","telefono":"+56900000404"},"escritura":"2028-12-16","inscripcion_cbr":"2029-01-31"},{"depto":"405","piso":4,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Catalina Torres (ficticio)","telefono":"+56900000405"},"escritura":"2029-01-10","inscripcion_cbr":"2029-03-01"},{"depto":"406","piso":4,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Antonia Sepúlveda (ficticio)","telefono":"+56900000406"},"escritura":"2028-10-23","inscripcion_cbr":"2028-12-01"},{"depto":"407","piso":4,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Benjamín Araya (ficticio)","telefono":"+56900000407"},"escritura":"2029-01-06","inscripcion_cbr":"2029-02-02"},{"depto":"408","piso":4,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Ignacio Díaz (ficticio)","telefono":"+56900000408"},"escritura":"2028-11-16","inscripcion_cbr":"2028-12-17"},{"depto":"501","piso":5,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Valentina Torres (ficticio)","telefono":"+56900000501"},"escritura":"2028-12-14","inscripcion_cbr":"2029-01-08"},{"depto":"502","piso":5,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Isidora Espinoza (ficticio)","telefono":"+56900000502"},"escritura":"2028-10-15","inscripcion_cbr":"2028-11-11"},{"depto":"503","piso":5,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Diego Díaz (ficticio)","telefono":"+56900000503"},"escritura":"2028-11-07","inscripcion_cbr":"2028-12-21"},{"depto":"504","piso":5,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Javiera López (ficticio)","telefono":"+56900000504"},"escritura":"2028-10-18","inscripcion_cbr":"2028-11-16"},{"depto":"505","piso":5,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Isidora Valenzuela (ficticio)","telefono":"+56900000505"},"escritura":"2028-10-22","inscripcion_cbr":"2028-12-10"},{"depto":"506","piso":5,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Valentina Espinoza (ficticio)","telefono":"+56900000506"},"escritura":"2029-01-16","inscripcion_cbr":"2029-02-17"},{"depto":"507","piso":5,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Vicente Flores (ficticio)","telefono":"+56900000507"},"escritura":"2028-11-05","inscripcion_cbr":"2028-12-09"},{"depto":"508","piso":5,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Matías Soto (ficticio)","telefono":"+56900000508"},"escritura":"2028-10-22","inscripcion_cbr":"2028-12-11"},{"depto":"601","piso":6,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Tomás Flores (ficticio)","telefono":"+56900000601"},"escritura":"2028-12-19","inscripcion_cbr":"2029-01-26"},{"depto":"602","piso":6,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Antonia Silva (ficticio)","telefono":"+56900000602"},"escritura":"2028-10-05","inscripcion_cbr":"2028-11-11"},{"depto":"603","piso":6,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Constanza Muñoz (ficticio)","telefono":"+56900000603"},"escritura":"2028-10-04","inscripcion_cbr":"2028-10-30"},{"depto":"604","piso":6,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Ignacio Rojas (ficticio)","telefono":"+56900000604"},"escritura":"2028-12-21","inscripcion_cbr":"2029-01-15"},{"depto":"605","piso":6,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Tomás Torres (ficticio)","telefono":"+56900000605"},"escritura":"2028-11-11","inscripcion_cbr":"2028-12-16"},{"depto":"606","piso":6,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Francisca Valenzuela (ficticio)","telefono":"+56900000606"},"escritura":"2029-01-16","inscripcion_cbr":"2029-03-01"},{"depto":"607","piso":6,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Isidora Flores (ficticio)","telefono":"+56900000607"},"escritura":"2028-12-05","inscripcion_cbr":"2029-01-05"},{"depto":"608","piso":6,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Francisca Castillo (ficticio)","telefono":"+56900000608"},"escritura":"2028-11-11","inscripcion_cbr":"2028-12-13"},{"depto":"701","piso":7,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Sebastián Fuentes (ficticio)","telefono":"+56900000701"},"escritura":"2028-11-03","inscripcion_cbr":"2028-11-29"},{"depto":"702","piso":7,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"José Espinoza (ficticio)","telefono":"+56900000702"},"escritura":"2028-10-06","inscripcion_cbr":"2028-11-01"},{"depto":"703","piso":7,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Fernanda Araya (ficticio)","telefono":"+56900000703"},"escritura":"2028-11-25","inscripcion_cbr":"2029-01-11"},{"depto":"704","piso":7,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Valentina Flores (ficticio)","telefono":"+56900000704"},"escritura":"2028-11-01","inscripcion_cbr":"2028-12-02"},{"depto":"705","piso":7,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Valentina Contreras (ficticio)","telefono":"+56900000705"},"escritura":"2028-12-17","inscripcion_cbr":"2029-02-01"},{"depto":"706","piso":7,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Javiera Hernández (ficticio)","telefono":"+56900000706"},"escritura":"2028-12-13","inscripcion_cbr":"2029-01-24"},{"depto":"707","piso":7,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Constanza Morales (ficticio)","telefono":"+56900000707"},"escritura":"2028-11-03","inscripcion_cbr":"2028-12-03"},{"depto":"708","piso":7,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Francisca Araya (ficticio)","telefono":"+56900000708"},"escritura":"2028-10-09","inscripcion_cbr":"2028-11-27"},{"depto":"801","piso":8,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Francisca Contreras (ficticio)","telefono":"+56900000801"},"escritura":"2028-12-10","inscripcion_cbr":"2029-01-14"},{"depto":"802","piso":8,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Felipe Flores (ficticio)","telefono":"+56900000802"},"escritura":"2028-11-15","inscripcion_cbr":"2029-01-04"},{"depto":"803","piso":8,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Felipe Silva (ficticio)","telefono":"+56900000803"},"escritura":"2028-11-09","inscripcion_cbr":"2028-12-11"},{"depto":"804","piso":8,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Francisca Rodríguez (ficticio)","telefono":"+56900000804"},"escritura":"2028-10-03","inscripcion_cbr":"2028-11-10"},{"depto":"805","piso":8,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Matías Rojas (ficticio)","telefono":"+56900000805"},"escritura":"2028-11-22","inscripcion_cbr":"2028-12-28"},{"depto":"806","piso":8,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Valenzuela (ficticio)","telefono":"+56900000806"},"escritura":"2028-12-12","inscripcion_cbr":"2029-01-31"},{"depto":"807","piso":8,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Vicente Sepúlveda (ficticio)","telefono":"+56900000807"},"escritura":"2028-11-04","inscripcion_cbr":"2028-12-16"},{"depto":"808","piso":8,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Fernanda Valenzuela (ficticio)","telefono":"+56900000808"},"escritura":"2028-12-24","inscripcion_cbr":"2029-01-27"},{"depto":"901","piso":9,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Sebastián Soto (ficticio)","telefono":"+56900000901"},"escritura":"2028-11-22","inscripcion_cbr":"2028-12-20"},{"depto":"902","piso":9,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Benjamín Contreras (ficticio)","telefono":"+56900000902"},"escritura":"2028-12-04","inscripcion_cbr":"2029-01-01"},{"depto":"903","piso":9,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Ignacio Contreras (ficticio)","telefono":"+56900000903"},"escritura":"2028-11-25","inscripcion_cbr":"2029-01-09"},{"depto":"904","piso":9,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Catalina Sepúlveda (ficticio)","telefono":"+56900000904"},"escritura":"2028-11-17","inscripcion_cbr":"2028-12-30"},{"depto":"905","piso":9,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Catalina Contreras (ficticio)","telefono":"+56900000905"},"escritura":"2028-12-10","inscripcion_cbr":"2029-01-12"},{"depto":"906","piso":9,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Benjamín Sepúlveda (ficticio)","telefono":"+56900000906"},"escritura":"2028-10-01","inscripcion_cbr":"2028-11-08"},{"depto":"907","piso":9,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Felipe Martínez (ficticio)","telefono":"+56900000907"},"escritura":"2029-01-02","inscripcion_cbr":"2029-01-27"},{"depto":"908","piso":9,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Valenzuela (ficticio)","telefono":"+56900000908"},"escritura":"2028-10-04","inscripcion_cbr":"2028-11-09"},{"depto":"1001","piso":10,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Vicente Castillo (ficticio)","telefono":"+56900001001"},"escritura":"2028-10-15","inscripcion_cbr":"2028-11-10"},{"depto":"1002","piso":10,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Vicente Silva (ficticio)","telefono":"+56900001002"},"escritura":"2029-01-11","inscripcion_cbr":"2029-02-24"},{"depto":"1003","piso":10,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Felipe López (ficticio)","telefono":"+56900001003"},"escritura":"2028-11-22","inscripcion_cbr":"2029-01-02"},{"depto":"1004","piso":10,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Constanza Morales (ficticio)","telefono":"+56900001004"},"escritura":"2028-11-09","inscripcion_cbr":"2028-12-15"},{"depto":"1005","piso":10,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Benjamín Rojas (ficticio)","telefono":"+56900001005"},"escritura":"2028-10-23","inscripcion_cbr":"2028-11-26"},{"depto":"1006","piso":10,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Felipe Morales (ficticio)","telefono":"+56900001006"},"escritura":"2028-11-10","inscripcion_cbr":"2028-12-29"},{"depto":"1007","piso":10,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"María Paz Espinoza (ficticio)","telefono":"+56900001007"},"escritura":"2028-11-19","inscripcion_cbr":"2028-12-24"},{"depto":"1008","piso":10,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Felipe Contreras (ficticio)","telefono":"+56900001008"},"escritura":"2028-10-02","inscripcion_cbr":"2028-11-15"},{"depto":"1101","piso":11,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Valentina Flores (ficticio)","telefono":"+56900001101"},"escritura":"2028-10-02","inscripcion_cbr":"2028-11-07"},{"depto":"1102","piso":11,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Tomás Rojas (ficticio)","telefono":"+56900001102"},"escritura":"2028-11-21","inscripcion_cbr":"2028-12-29"},{"depto":"1103","piso":11,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Benjamín Fuentes (ficticio)","telefono":"+56900001103"},"escritura":"2028-11-12","inscripcion_cbr":"2028-12-19"},{"depto":"1104","piso":11,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Diego Soto (ficticio)","telefono":"+56900001104"},"escritura":"2028-10-14","inscripcion_cbr":"2028-11-13"},{"depto":"1105","piso":11,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Espinoza (ficticio)","telefono":"+56900001105"},"escritura":"2028-11-22","inscripcion_cbr":"2028-12-29"},{"depto":"1106","piso":11,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Valentina Martínez (ficticio)","telefono":"+56900001106"},"escritura":"2028-12-26","inscripcion_cbr":"2029-01-20"},{"depto":"1107","piso":11,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Joaquín Hernández (ficticio)","telefono":"+56900001107"},"escritura":"2028-10-18","inscripcion_cbr":"2028-11-20"},{"depto":"1108","piso":11,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Isidora Muñoz (ficticio)","telefono":"+56900001108"},"escritura":"2029-01-05","inscripcion_cbr":"2029-02-04"},{"depto":"1201","piso":12,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Antonia Sepúlveda (ficticio)","telefono":"+56900001201"},"escritura":"2028-11-21","inscripcion_cbr":"2028-12-26"},{"depto":"1202","piso":12,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Catalina González (ficticio)","telefono":"+56900001202"},"escritura":"2028-11-25","inscripcion_cbr":"2029-01-10"},{"depto":"1203","piso":12,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Diego Araya (ficticio)","telefono":"+56900001203"},"escritura":"2028-12-21","inscripcion_cbr":"2029-01-16"},{"depto":"1204","piso":12,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Antonia Soto (ficticio)","telefono":"+56900001204"},"escritura":"2029-01-22","inscripcion_cbr":"2029-03-11"},{"depto":"1205","piso":12,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Ignacio Martínez (ficticio)","telefono":"+56900001205"},"escritura":"2029-01-13","inscripcion_cbr":"2029-02-24"},{"depto":"1206","piso":12,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Fernanda López (ficticio)","telefono":"+56900001206"},"escritura":"2028-12-11","inscripcion_cbr":"2029-01-16"},{"depto":"1207","piso":12,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Araya (ficticio)","telefono":"+56900001207"},"escritura":"2028-11-15","inscripcion_cbr":"2029-01-04"},{"depto":"1208","piso":12,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Fernanda Contreras (ficticio)","telefono":"+56900001208"},"escritura":"2028-11-10","inscripcion_cbr":"2028-12-25"},{"depto":"1301","piso":13,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"María Paz López (ficticio)","telefono":"+56900001301"},"escritura":"2028-11-16","inscripcion_cbr":"2028-12-27"},{"depto":"1302","piso":13,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"José Contreras (ficticio)","telefono":"+56900001302"},"escritura":"2028-12-26","inscripcion_cbr":"2029-01-22"},{"depto":"1303","piso":13,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Javiera Soto (ficticio)","telefono":"+56900001303"},"escritura":"2028-10-18","inscripcion_cbr":"2028-12-04"},{"depto":"1304","piso":13,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Sebastián Silva (ficticio)","telefono":"+56900001304"},"escritura":"2028-12-01","inscripcion_cbr":"2029-01-17"},{"depto":"1305","piso":13,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"José Fuentes (ficticio)","telefono":"+56900001305"},"escritura":"2028-11-19","inscripcion_cbr":"2028-12-26"},{"depto":"1306","piso":13,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Matías Flores (ficticio)","telefono":"+56900001306"},"escritura":"2028-11-17","inscripcion_cbr":"2028-12-15"},{"depto":"1307","piso":13,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Constanza Rodríguez (ficticio)","telefono":"+56900001307"},"escritura":"2028-10-24","inscripcion_cbr":"2028-12-05"},{"depto":"1308","piso":13,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Isidora Silva (ficticio)","telefono":"+56900001308"},"escritura":"2028-10-02","inscripcion_cbr":"2028-11-01"},{"depto":"1401","piso":14,"codigo_planta":"X01","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Sebastián Morales (ficticio)","telefono":"+56900001401"},"escritura":"2028-12-10","inscripcion_cbr":"2029-01-15"},{"depto":"1402","piso":14,"codigo_planta":"X02","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Fernanda Rojas (ficticio)","telefono":"+56900001402"},"escritura":"2028-10-13","inscripcion_cbr":"2028-11-26"},{"depto":"1403","piso":14,"codigo_planta":"X03","tipologia":"1D1B","m2_eje":36,"fachada":"norte","propietario":{"nombre":"Ignacio Espinoza (ficticio)","telefono":"+56900001403"},"escritura":"2028-11-14","inscripcion_cbr":"2028-12-14"},{"depto":"1404","piso":14,"codigo_planta":"X04","tipologia":"3D2B","m2_eje":76,"fachada":"norte","propietario":{"nombre":"Matías Rodríguez (ficticio)","telefono":"+56900001404"},"escritura":"2028-12-01","inscripcion_cbr":"2029-01-12"},{"depto":"1405","piso":14,"codigo_planta":"X05","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Felipe Flores (ficticio)","telefono":"+56900001405"},"escritura":"2028-10-01","inscripcion_cbr":"2028-11-16"},{"depto":"1406","piso":14,"codigo_planta":"X06","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"María Paz López (ficticio)","telefono":"+56900001406"},"escritura":"2028-12-21","inscripcion_cbr":"2029-01-17"},{"depto":"1407","piso":14,"codigo_planta":"X07","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Sebastián Soto (ficticio)","telefono":"+56900001407"},"escritura":"2028-10-07","inscripcion_cbr":"2028-11-20"},{"depto":"1408","piso":14,"codigo_planta":"X08","tipologia":"2D2B","m2_eje":68,"fachada":"sur","propietario":{"nombre":"Felipe Rodríguez (ficticio)","telefono":"+56900001408"},"escritura":"2028-11-05","inscripcion_cbr":"2028-12-15"}],"partidas":{"1.1":{"item":"1.1","descripcion":"Instalación de faenas (oficinas, bodegas, comedores, SSHH, vestidores)","unidad":"gl","cantidad":1,"pu_uf":4200,"capitulo":"OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"1.2":{"item":"1.2","descripcion":"Cierro provisorio de placa OSB h=2,4 m pintado","unidad":"ml","cantidad":164,"pu_uf":1.6,"capitulo":"OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"1.3":{"item":"1.3","descripcion":"Empalmes provisorios agua, alcantarillado y electricidad","unidad":"gl","cantidad":1,"pu_uf":520,"capitulo":"OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"1.4":{"item":"1.4","descripcion":"Grúa torre: transporte, montaje, desmontaje y arriendo","unidad":"mes","cantidad":15,"pu_uf":290,"capitulo":"OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"1.5":{"item":"1.5","descripcion":"Aseo permanente y retiro de escombros","unidad":"mes","cantidad":19,"pu_uf":85,"capitulo":"OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"1.6":{"item":"1.6","descripcion":"Elementos de seguridad colectiva (barandas, mallas, señalética)","unidad":"gl","cantidad":1,"pu_uf":1400,"capitulo":"OBRAS PROVISORIAS E INSTALACIÓN DE FAENAS","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"2.1":{"item":"2.1","descripcion":"Excavación masiva con retiro a botadero autorizado","unidad":"m3","cantidad":8432,"pu_uf":0.42,"capitulo":"MOVIMIENTO DE TIERRAS Y SOCALZADOS","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"2.2":{"item":"2.2","descripcion":"Excavación manual pilas de socalzado (1,2x1,5 m, h=7 m)","unidad":"m3","cantidad":621.6,"pu_uf":1.65,"capitulo":"MOVIMIENTO DE TIERRAS Y SOCALZADOS","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"2.3":{"item":"2.3","descripcion":"Hormigón H25 pilas de socalzado","unidad":"m3","cantidad":621.6,"pu_uf":3.9,"capitulo":"MOVIMIENTO DE TIERRAS Y SOCALZADOS","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"2.4":{"item":"2.4","descripcion":"Acero A630S pilas de socalzado","unidad":"kg","cantidad":27972,"pu_uf":0.0431,"capitulo":"MOVIMIENTO DE TIERRAS Y SOCALZADOS","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"2.5":{"item":"2.5","descripcion":"Excavación de fundaciones bajo sello","unidad":"m3","cantidad":207.36,"pu_uf":0.7,"capitulo":"MOVIMIENTO DE TIERRAS Y SOCALZADOS","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"2.6":{"item":"2.6","descripcion":"Relleno compactado con material de excavación (trasdós)","unidad":"m3","cantidad":236.8,"pu_uf":0.62,"capitulo":"MOVIMIENTO DE TIERRAS Y SOCALZADOS","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.1":{"item":"3.1","descripcion":"Emplantillado hormigón H5 e=0,05 m","unidad":"m3","cantidad":17.28,"pu_uf":3.1,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.2":{"item":"3.2","descripcion":"Hormigón H30 fundaciones","unidad":"m3","cantidad":207.36,"pu_uf":4.3,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.3":{"item":"3.3","descripcion":"Hormigón H30 muros perimetrales subterráneo e=0,25 m","unidad":"m3","cantidad":207.2,"pu_uf":4.239,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.4":{"item":"3.4","descripcion":"Hormigón H30 muros interiores subterráneo","unidad":"m3","cantidad":156.8,"pu_uf":4.239,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.5":{"item":"3.5","descripcion":"Hormigón H30 losas subterráneo e=0,18 m","unidad":"m3","cantidad":489.6,"pu_uf":4.4,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.6":{"item":"3.6","descripcion":"Radier hormigón H25 e=0,10 m con malla, nivel -2","unidad":"m2","cantidad":1360,"pu_uf":0.95,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.7":{"item":"3.7","descripcion":"Hormigón H30 muros perimetrales elevación","unidad":"m3","cantidad":631.18,"pu_uf":4.239,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.8":{"item":"3.8","descripcion":"Hormigón H30 muros interiores elevación","unidad":"m3","cantidad":849.66,"pu_uf":4.239,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.9":{"item":"3.9","descripcion":"Hormigón H30 losas elevación (incl. cubierta)","unidad":"m3","cantidad":1285.2,"pu_uf":4.4,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.10":{"item":"3.10","descripcion":"Escaleras de hormigón armado","unidad":"m3","cantidad":33.6,"pu_uf":4.9,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.11":{"item":"3.11","descripcion":"Acero A630S fundaciones (cuantía 55 kg/m3)","unidad":"kg","cantidad":11404.8,"pu_uf":0.0431,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.12":{"item":"3.12","descripcion":"Acero A630S muros (cuantía 85 kg/m3)","unidad":"kg","cantidad":156811.06,"pu_uf":0.0431,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.13":{"item":"3.13","descripcion":"Acero A630S losas y escaleras (cuantía 75 kg/m3)","unidad":"kg","cantidad":135630,"pu_uf":0.0431,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.14":{"item":"3.14","descripcion":"Moldaje muros (sistema industrializado, 2 caras)","unidad":"m2","cantidad":18033.96,"pu_uf":0.4771,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"3.15":{"item":"3.15","descripcion":"Moldaje losas (alzaprimas + vigas + tablero)","unidad":"m2","cantidad":11288,"pu_uf":0.68,"capitulo":"OBRA GRUESA","categoria_legal":"estructura","validar_legal":false,"subcontrato":"S01"},"4.1":{"item":"4.1","descripcion":"Tabiquería metalcon/volcometal con yeso-cartón (RH en zonas húmedas)","unidad":"m2","cantidad":6598.8,"pu_uf":0.6977,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S05"},"4.2":{"item":"4.2","descripcion":"Enlucido de losas y pintura látex cielos","unidad":"m2","cantidad":5823.23,"pu_uf":0.48,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S06"},"4.3":{"item":"4.3","descripcion":"Cielo falso yeso-cartón RH en baños y cocinas","unidad":"m2","cantidad":1790.78,"pu_uf":1.15,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S05"},"4.4":{"item":"4.4","descripcion":"Porcelanato 60x60 en zonas húmedas","unidad":"m2","cantidad":1790.78,"pu_uf":1.75,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S07"},"4.5":{"item":"4.5","descripcion":"Piso fotolaminado sobre manto acústico en recintos secos","unidad":"m2","cantidad":4905.23,"pu_uf":1.15,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S07"},"4.6":{"item":"4.6","descripcion":"Porcelanato en pasillos y hall de acceso","unidad":"m2","cantidad":952,"pu_uf":1.75,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S07"},"4.7":{"item":"4.7","descripcion":"Revestimiento cerámico muros de baños h=2,0 m","unidad":"m2","cantidad":3570.21,"pu_uf":1.45,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S07"},"4.8":{"item":"4.8","descripcion":"Pintura interior muros (esmalte al agua)","unidad":"m2","cantidad":20938.5,"pu_uf":0.27,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S06"},"4.9":{"item":"4.9","descripcion":"Fachada: pasta, imprimante y pintura elastomérica","unidad":"m2","cantidad":2598.96,"pu_uf":0.95,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S06"},"4.10":{"item":"4.10","descripcion":"Ventanas PVC termopanel con quincallería","unidad":"m2","cantidad":835.38,"pu_uf":6.8,"capitulo":"TERMINACIONES","categoria_legal":"elementos_constructivos","validar_legal":true,"subcontrato":"S08"},"4.11":{"item":"4.11","descripcion":"Puerta de acceso departamento (madera sólida, cerradura de seguridad)","unidad":"un","cantidad":108,"pu_uf":10.5,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S09"},"4.12":{"item":"4.12","descripcion":"Puertas interiores (MDF, marco y quincallería)","unidad":"un","cantidad":405,"pu_uf":4.8,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S09"},"4.13":{"item":"4.13","descripcion":"Muebles de cocina (base + mural, cubierta cuarzo)","unidad":"ml","cantidad":324,"pu_uf":10,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S09"},"4.14":{"item":"4.14","descripcion":"Closets en dormitorios","unidad":"un","cantidad":216,"pu_uf":14,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S09"},"4.15":{"item":"4.15","descripcion":"Artefactos sanitarios y grifería (set por baño)","unidad":"un","cantidad":189,"pu_uf":15,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S02"},"4.16":{"item":"4.16","descripcion":"Impermeabilización de cubierta y terrazas (membrana asfáltica)","unidad":"m2","cantidad":703.8,"pu_uf":1.35,"capitulo":"TERMINACIONES","categoria_legal":"elementos_constructivos","validar_legal":true,"subcontrato":"S10"},"4.17":{"item":"4.17","descripcion":"Barandas metálicas de escaleras y terrazas","unidad":"ml","cantidad":628.8,"pu_uf":2.6,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S01"},"4.18":{"item":"4.18","descripcion":"Demarcación y señalética estacionamientos","unidad":"un","cantidad":68,"pu_uf":1.2,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S01"},"4.19":{"item":"4.19","descripcion":"Hormigón afinado y sello en subterráneos","unidad":"m2","cantidad":2720,"pu_uf":0.35,"capitulo":"TERMINACIONES","categoria_legal":"terminaciones","validar_legal":false,"subcontrato":"S07"},"4.20":{"item":"4.20","descripcion":"Aislación térmica interior muros perimetrales (EPS 40 mm + yeso-cartón)","unidad":"m2","cantidad":2598.96,"pu_uf":1.05,"capitulo":"TERMINACIONES","categoria_legal":"elementos_constructivos","validar_legal":true,"subcontrato":"S05"},"4.21":{"item":"4.21","descripcion":"Terrazas: losa en voladizo, impermeabilización y cerámica antideslizante","unidad":"m2","cantidad":648,"pu_uf":5.2,"capitulo":"TERMINACIONES","categoria_legal":"elementos_constructivos","validar_legal":true,"subcontrato":"S10"},"5.1":{"item":"5.1","descripcion":"Agua potable fría y caliente (PPR) por departamento","unidad":"un","cantidad":108,"pu_uf":70,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S02"},"5.2":{"item":"5.2","descripcion":"Alcantarillado y ventilaciones (PVC sanitario) por departamento","unidad":"un","cantidad":108,"pu_uf":42,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S02"},"5.3":{"item":"5.3","descripcion":"Aguas lluvias (bajadas, canaletas, drenes)","unidad":"gl","cantidad":1,"pu_uf":560,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S02"},"5.4":{"item":"5.4","descripcion":"Red de gas natural interior y medidores","unidad":"un","cantidad":108,"pu_uf":24,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S03"},"5.5":{"item":"5.5","descripcion":"Calefont ionizado 11 L tiro forzado","unidad":"un","cantidad":108,"pu_uf":9.5,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S03"},"5.6":{"item":"5.6","descripcion":"Sala de bombas: estanque acumulación + equipo presurizador","unidad":"gl","cantidad":1,"pu_uf":2600,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S02"},"5.7":{"item":"5.7","descripcion":"Red húmeda y red seca contra incendio","unidad":"gl","cantidad":1,"pu_uf":1700,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S02"},"5.8":{"item":"5.8","descripcion":"Planta elevadora de aguas servidas subterráneo","unidad":"gl","cantidad":1,"pu_uf":620,"capitulo":"INSTALACIONES SANITARIAS Y GAS","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S02"},"6.1":{"item":"6.1","descripcion":"Instalación eléctrica interior por departamento (tablero, circuitos, artefactos)","unidad":"un","cantidad":108,"pu_uf":66,"capitulo":"INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S04"},"6.2":{"item":"6.2","descripcion":"Servicios comunes: alumbrado, TDA, tablero general y fuerza","unidad":"gl","cantidad":1,"pu_uf":3600,"capitulo":"INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S04"},"6.3":{"item":"6.3","descripcion":"Corrientes débiles: citofonía IP, CCTV, datos y TV","unidad":"un","cantidad":108,"pu_uf":15,"capitulo":"INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S04"},"6.4":{"item":"6.4","descripcion":"Empalme definitivo y medidores (incluye aporte a distribuidora)","unidad":"gl","cantidad":1,"pu_uf":2100,"capitulo":"INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S04"},"6.5":{"item":"6.5","descripcion":"Grupo electrógeno de emergencia 150 kVA","unidad":"gl","cantidad":1,"pu_uf":1250,"capitulo":"INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S04"},"6.6":{"item":"6.6","descripcion":"Extracción forzada baños y presurización de escalera","unidad":"gl","cantidad":1,"pu_uf":1350,"capitulo":"INSTALACIONES ELÉCTRICAS Y CORRIENTES DÉBILES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S04"},"7.1":{"item":"7.1","descripcion":"Ascensor 8 personas, 1,0 m/s, 16 paradas, sin sala de máquinas","unidad":"un","cantidad":2,"pu_uf":2250,"capitulo":"ASCENSORES Y ESPACIOS COMUNES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S11"},"7.2":{"item":"7.2","descripcion":"Habilitación espacios comunes piso 1 (hall doble altura, conserjería, sala multiuso)","unidad":"gl","cantidad":1,"pu_uf":9000,"capitulo":"ASCENSORES Y ESPACIOS COMUNES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S01"},"7.3":{"item":"7.3","descripcion":"Equipamiento en cubierta: piscina, quincho y gimnasio","unidad":"gl","cantidad":1,"pu_uf":7500,"capitulo":"ASCENSORES Y ESPACIOS COMUNES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S01"},"7.4":{"item":"7.4","descripcion":"Ductos y sala de basura, shafts cortafuego y bicicleteros","unidad":"gl","cantidad":1,"pu_uf":2200,"capitulo":"ASCENSORES Y ESPACIOS COMUNES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S01"},"7.5":{"item":"7.5","descripcion":"Extracción de monóxido de carbono en subterráneos","unidad":"gl","cantidad":1,"pu_uf":1600,"capitulo":"ASCENSORES Y ESPACIOS COMUNES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S01"},"7.6":{"item":"7.6","descripcion":"Aseo final, entrega y postventa (12 meses)","unidad":"gl","cantidad":1,"pu_uf":1100,"capitulo":"ASCENSORES Y ESPACIOS COMUNES","categoria_legal":"instalaciones","validar_legal":false,"subcontrato":"S01"},"8.1":{"item":"8.1","descripcion":"Pavimentos exteriores (accesos peatonales y vehiculares)","unidad":"m2","cantidad":534,"pu_uf":1.4,"capitulo":"OBRAS EXTERIORES","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"8.2":{"item":"8.2","descripcion":"Paisajismo y riego automático","unidad":"m2","cantidad":534,"pu_uf":0.85,"capitulo":"OBRAS EXTERIORES","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"},"8.3":{"item":"8.3","descripcion":"Cierros definitivos y portón vehicular automático","unidad":"ml","cantidad":164,"pu_uf":3.3,"capitulo":"OBRAS EXTERIORES","categoria_legal":"no_aplica","validar_legal":false,"subcontrato":"S01"}},"subcontratos":[{"id":"S01","nombre":"Constructora Cordillera (obra gruesa propia)","especialidad":"Obra gruesa","telefono":"+56900009000","correo":"postventa@s01.ficticio.cl"},{"id":"S02","nombre":"Sanitarias del Sur SpA","especialidad":"Agua potable, alcantarillado y artefactos","telefono":"+56900009001","correo":"postventa@s02.ficticio.cl"},{"id":"S03","nombre":"Gas y Calefont Andino Ltda.","especialidad":"Gas y calefont","telefono":"+56900009002","correo":"postventa@s03.ficticio.cl"},{"id":"S04","nombre":"Electricidad Pehuén SpA","especialidad":"Eléctricas y corrientes débiles","telefono":"+56900009003","correo":"postventa@s04.ficticio.cl"},{"id":"S05","nombre":"Tabiques y Cielos Maule SpA","especialidad":"Tabiquería, cielos y aislación","telefono":"+56900009004","correo":"postventa@s05.ficticio.cl"},{"id":"S06","nombre":"Pinturas Litoral Ltda.","especialidad":"Pinturas y fachada","telefono":"+56900009005","correo":"postventa@s06.ficticio.cl"},{"id":"S07","nombre":"Cerámicos y Pisos Biobío SpA","especialidad":"Pisos y revestimientos","telefono":"+56900009006","correo":"postventa@s07.ficticio.cl"},{"id":"S08","nombre":"Ventanas PVC Austral SpA","especialidad":"Ventanas","telefono":"+56900009007","correo":"postventa@s08.ficticio.cl"},{"id":"S09","nombre":"Carpintería Nativo Ltda.","especialidad":"Puertas, muebles y closets","telefono":"+56900009008","correo":"postventa@s09.ficticio.cl"},{"id":"S10","nombre":"Impermeabilizaciones Altiplano SpA","especialidad":"Impermeabilización y terrazas","telefono":"+56900009009","correo":"postventa@s10.ficticio.cl"},{"id":"S11","nombre":"Ascensores Cumbre SpA","especialidad":"Ascensores","telefono":"+56900009010","correo":"postventa@s11.ficticio.cl"}],"casos_previos":[{"id":"C0001","depto":"1004","fecha":"2028-11-25","descripcion":"Bisagra descolgada en mueble de cocina","recinto":"Cocina","elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13","subcontrato":"S09","resultado":"reparado","dias_solucion":5,"nota":5},{"id":"C0002","depto":"807","fecha":"2028-12-02","descripcion":"Calefont se apaga al abrir dos llaves","recinto":"Acceso/Logia","elemento":"Calefont ionizado 11 L","partida":"5.5","subcontrato":"S03","resultado":"reparado","dias_solucion":7,"nota":5},{"id":"C0003","depto":"507","fecha":"2028-12-07","descripcion":"Diferencial salta al usar encimera","recinto":"Cocina","elemento":"Encimera de inducción (circuito C5)","partida":"6.1","subcontrato":"S04","resultado":"reparado","dias_solucion":12,"nota":3},{"id":"C0004","depto":"204","fecha":"2028-12-15","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":4},{"id":"C0005","depto":"1102","fecha":"2028-12-30","descripcion":"Puerta interior roza el piso","recinto":"Dormitorio","elemento":"Puerta interior","partida":"4.12","subcontrato":"S09","resultado":"reparado","dias_solucion":5,"nota":4},{"id":"C0006","depto":"202","fecha":"2029-01-21","descripcion":"Diferencial salta al usar encimera","recinto":"Cocina","elemento":"Encimera de inducción (circuito C5)","partida":"6.1","subcontrato":"S04","resultado":"reparado","dias_solucion":12,"nota":4},{"id":"C0007","depto":"302","fecha":"2029-01-23","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":4},{"id":"C0008","depto":"1203","fecha":"2029-01-25","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":15,"nota":5},{"id":"C0009","depto":"902","fecha":"2029-01-31","descripcion":"Fisura en unión de placas de tabique","recinto":"Dormitorio","elemento":"Tabique yeso-cartón","partida":"4.1","subcontrato":"S05","resultado":"reparado","dias_solucion":5,"nota":4},{"id":"C0010","depto":"701","fecha":"2029-02-07","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":21,"nota":4},{"id":"C0011","depto":"1004","fecha":"2029-02-11","descripcion":"Calefont se apaga al abrir dos llaves","recinto":"Acceso/Logia","elemento":"Calefont ionizado 11 L","partida":"5.5","subcontrato":"S03","resultado":"reparado","dias_solucion":15,"nota":5},{"id":"C0012","depto":"405","fecha":"2029-02-16","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":4},{"id":"C0013","depto":"1406","fecha":"2029-02-18","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":4},{"id":"C0014","depto":"606","fecha":"2029-02-24","descripcion":"Diferencial salta al usar encimera","recinto":"Cocina","elemento":"Encimera de inducción (circuito C5)","partida":"6.1","subcontrato":"S04","resultado":"reparado","dias_solucion":9,"nota":3},{"id":"C0015","depto":"1103","fecha":"2029-03-10","descripcion":"Fisura en unión de placas de tabique","recinto":"Dormitorio","elemento":"Tabique yeso-cartón","partida":"4.1","subcontrato":"S05","resultado":"reabierto y reparado","dias_solucion":9,"nota":5},{"id":"C0016","depto":"607","fecha":"2029-03-16","descripcion":"Puerta interior roza el piso","recinto":"Dormitorio","elemento":"Puerta interior","partida":"4.12","subcontrato":"S09","resultado":"reabierto y reparado","dias_solucion":7,"nota":4},{"id":"C0017","depto":"906","fecha":"2029-03-19","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":5},{"id":"C0018","depto":"805","fecha":"2029-03-20","descripcion":"Diferencial salta al usar encimera","recinto":"Cocina","elemento":"Encimera de inducción (circuito C5)","partida":"6.1","subcontrato":"S04","resultado":"reparado","dias_solucion":7,"nota":5},{"id":"C0019","depto":"1204","fecha":"2029-03-26","descripcion":"Calefont se apaga al abrir dos llaves","recinto":"Acceso/Logia","elemento":"Calefont ionizado 11 L","partida":"5.5","subcontrato":"S03","resultado":"reparado","dias_solucion":3,"nota":4},{"id":"C0020","depto":"201","fecha":"2029-03-26","descripcion":"Calefont se apaga al abrir dos llaves","recinto":"Acceso/Logia","elemento":"Calefont ionizado 11 L","partida":"5.5","subcontrato":"S03","resultado":"reparado","dias_solucion":9,"nota":4},{"id":"C0021","depto":"1408","fecha":"2029-03-31","descripcion":"Pintura soplada por humedad en baño","recinto":"Baño 1","elemento":"Cielo yeso-cartón RH","partida":"4.3","subcontrato":"S05","resultado":"reparado","dias_solucion":21,"nota":3},{"id":"C0022","depto":"1102","fecha":"2029-04-15","descripcion":"Goteo en llave de paso bajo lavaplatos","recinto":"Cocina","elemento":"Alimentación agua fría/caliente","partida":"5.1","subcontrato":"S02","resultado":"reparado","dias_solucion":5,"nota":3},{"id":"C0023","depto":"1204","fecha":"2029-04-17","descripcion":"Diferencial salta al usar encimera","recinto":"Cocina","elemento":"Encimera de inducción (circuito C5)","partida":"6.1","subcontrato":"S04","resultado":"reparado","dias_solucion":5,"nota":4},{"id":"C0024","depto":"1305","fecha":"2029-04-20","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":5,"nota":4},{"id":"C0025","depto":"1305","fecha":"2029-05-01","descripcion":"Bisagra descolgada en mueble de cocina","recinto":"Cocina","elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13","subcontrato":"S09","resultado":"reparado","dias_solucion":9,"nota":4},{"id":"C0026","depto":"302","fecha":"2029-05-01","descripcion":"Pintura soplada por humedad en baño","recinto":"Baño","elemento":"Cielo yeso-cartón RH","partida":"4.3","subcontrato":"S05","resultado":"reparado","dias_solucion":21,"nota":5},{"id":"C0027","depto":"406","fecha":"2029-05-03","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":5},{"id":"C0028","depto":"1408","fecha":"2029-06-01","descripcion":"Diferencial salta al usar encimera","recinto":"Cocina","elemento":"Encimera de inducción (circuito C5)","partida":"6.1","subcontrato":"S04","resultado":"reabierto y reparado","dias_solucion":7,"nota":4},{"id":"C0029","depto":"807","fecha":"2029-06-12","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":4},{"id":"C0030","depto":"1201","fecha":"2029-06-15","descripcion":"Puerta interior roza el piso","recinto":"Dormitorio","elemento":"Puerta interior","partida":"4.12","subcontrato":"S09","resultado":"reabierto y reparado","dias_solucion":5,"nota":4},{"id":"C0031","depto":"304","fecha":"2029-06-20","descripcion":"Goteo en llave de paso bajo lavaplatos","recinto":"Cocina","elemento":"Alimentación agua fría/caliente","partida":"5.1","subcontrato":"S02","resultado":"reparado","dias_solucion":3,"nota":4},{"id":"C0032","depto":"107","fecha":"2029-06-21","descripcion":"Goteo en llave de paso bajo lavaplatos","recinto":"Cocina","elemento":"Alimentación agua fría/caliente","partida":"5.1","subcontrato":"S02","resultado":"reparado","dias_solucion":15,"nota":3},{"id":"C0033","depto":"202","fecha":"2029-07-04","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":15,"nota":4},{"id":"C0034","depto":"1208","fecha":"2029-07-15","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reabierto y reparado","dias_solucion":15,"nota":5},{"id":"C0035","depto":"507","fecha":"2029-07-26","descripcion":"Goteo en llave de paso bajo lavaplatos","recinto":"Cocina","elemento":"Alimentación agua fría/caliente","partida":"5.1","subcontrato":"S02","resultado":"reabierto y reparado","dias_solucion":7,"nota":4},{"id":"C0036","depto":"1102","fecha":"2029-07-31","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reabierto y reparado","dias_solucion":12,"nota":5},{"id":"C0037","depto":"808","fecha":"2029-09-07","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":4},{"id":"C0038","depto":"808","fecha":"2029-09-22","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reabierto y reparado","dias_solucion":12,"nota":3},{"id":"C0039","depto":"708","fecha":"2029-09-26","descripcion":"Fisura en unión de placas de tabique","recinto":"Dormitorio","elemento":"Tabique yeso-cartón","partida":"4.1","subcontrato":"S05","resultado":"reabierto y reparado","dias_solucion":3,"nota":5},{"id":"C0040","depto":"1401","fecha":"2029-10-08","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":7,"nota":4},{"id":"C0041","depto":"1201","fecha":"2029-10-12","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":3,"nota":3},{"id":"C0042","depto":"1404","fecha":"2029-11-01","descripcion":"Goteo en llave de paso bajo lavaplatos","recinto":"Cocina","elemento":"Alimentación agua fría/caliente","partida":"5.1","subcontrato":"S02","resultado":"reparado","dias_solucion":21,"nota":4},{"id":"C0043","depto":"1402","fecha":"2029-11-10","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":9,"nota":5},{"id":"C0044","depto":"1004","fecha":"2029-11-12","descripcion":"Goteo en llave de paso bajo lavaplatos","recinto":"Cocina","elemento":"Alimentación agua fría/caliente","partida":"5.1","subcontrato":"S02","resultado":"reabierto y reparado","dias_solucion":21,"nota":3},{"id":"C0045","depto":"1407","fecha":"2029-12-05","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":5},{"id":"C0046","depto":"703","fecha":"2029-12-16","descripcion":"Puerta interior roza el piso","recinto":"Dormitorio","elemento":"Puerta interior","partida":"4.12","subcontrato":"S09","resultado":"reparado","dias_solucion":12,"nota":5},{"id":"C0047","depto":"601","fecha":"2029-12-22","descripcion":"Diferencial salta al usar encimera","recinto":"Cocina","elemento":"Encimera de inducción (circuito C5)","partida":"6.1","subcontrato":"S04","resultado":"reabierto y reparado","dias_solucion":9,"nota":4},{"id":"C0048","depto":"708","fecha":"2030-01-03","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reabierto y reparado","dias_solucion":3,"nota":3},{"id":"C0049","depto":"408","fecha":"2030-01-04","descripcion":"Calefont se apaga al abrir dos llaves","recinto":"Acceso/Logia","elemento":"Calefont ionizado 11 L","partida":"5.5","subcontrato":"S03","resultado":"reparado","dias_solucion":15,"nota":4},{"id":"C0050","depto":"1101","fecha":"2030-01-07","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reabierto y reparado","dias_solucion":12,"nota":3},{"id":"C0051","depto":"405","fecha":"2030-01-22","descripcion":"Piso fotolaminado levantado junto a terraza","recinto":"Estar-Comedor","elemento":"Piso fotolaminado","partida":"4.5","subcontrato":"S07","resultado":"reparado","dias_solucion":12,"nota":4},{"id":"C0052","depto":"605","fecha":"2030-02-08","descripcion":"Fisura en unión de placas de tabique","recinto":"Dormitorio","elemento":"Tabique yeso-cartón","partida":"4.1","subcontrato":"S05","resultado":"reparado","dias_solucion":5,"nota":5},{"id":"C0053","depto":"1401","fecha":"2030-02-16","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reabierto y reparado","dias_solucion":3,"nota":3},{"id":"C0054","depto":"501","fecha":"2030-02-19","descripcion":"Puerta interior roza el piso","recinto":"Dormitorio","elemento":"Puerta interior","partida":"4.12","subcontrato":"S09","resultado":"reparado","dias_solucion":12,"nota":3},{"id":"C0055","depto":"1004","fecha":"2030-03-12","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reabierto y reparado","dias_solucion":9,"nota":3},{"id":"C0056","depto":"701","fecha":"2030-03-16","descripcion":"Fisura en unión de placas de tabique","recinto":"Dormitorio","elemento":"Tabique yeso-cartón","partida":"4.1","subcontrato":"S05","resultado":"reparado","dias_solucion":9,"nota":4},{"id":"C0057","depto":"1402","fecha":"2030-03-25","descripcion":"Condensación en ventanas en invierno (uso)","recinto":"Dormitorio","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":null,"subcontrato":null,"resultado":"uso y mantención, sin visita","dias_solucion":0,"nota":4},{"id":"C0058","depto":"1301","fecha":"2030-03-30","descripcion":"Bisagra descolgada en mueble de cocina","recinto":"Cocina","elemento":"Muebles base y mural, cubierta cuarzo","partida":"4.13","subcontrato":"S09","resultado":"reparado","dias_solucion":7,"nota":5},{"id":"C0059","depto":"108","fecha":"2030-04-20","descripcion":"Fisura en unión de placas de tabique","recinto":"Dormitorio","elemento":"Tabique yeso-cartón","partida":"4.1","subcontrato":"S05","resultado":"reparado","dias_solucion":12,"nota":4},{"id":"C0060","depto":"1303","fecha":"2030-04-21","descripcion":"Filtración en sello perimetral de ventana con lluvia","recinto":"Estar-Comedor","elemento":"Ventana PVC termopanel DVH 4-12-4","partida":"4.10","subcontrato":"S08","resultado":"reparado","dias_solucion":12,"nota":5}]}</script>
+<script type="application/json" id="kbmd">[{"titulo":"Manual del propietario – Edificio Mirador Los Aromos","texto":"\nRedactado por el equipo a partir de las especificaciones de la memoria del proyecto (ficticio). No reemplaza un manual real.\n\n# Condensación en ventanas\n\nLas ventanas son de PVC con termopanel (DVH 4-12-4). Si en invierno aparecen gotas **por dentro** del vidrio, sobre todo en la mañana, es condensación por la humedad del aire interior: **no es falla**. Recomendaciones: ventilar 10 minutos cada mañana, no secar ropa dentro, usar el extractor del baño al ducharse y secar los rieles para que no se manche el marco. Si el agua entra **desde afuera** o solo aparece con lluvia, puede ser el sello perimetral: eso sí se revisa (partida 4.10).\n\n# Humedad y pintura en baños\n\nLos baños tienen cielo de yeso-cartón resistente a la humedad y extracción forzada. Pintura soplada o manchas en el cielo después de ducharse suelen ser falta de ventilación: dejar el extractor funcionando 15 minutos después de la ducha. Si la mancha aparece sin uso del baño o crece, puede ser una filtración de la red sanitaria (shaft junto a los baños) y se revisa.\n\n# Fisuras en tabiques\n\nLos tabiques interiores son de perfiles metálicos con yeso-cartón. Fisuras finas y rectas en las uniones de placas son normales durante el primer año por el asentamiento del edificio y se reparan en la mantención de terminaciones. Una grieta en un muro de hormigón (muros perimetrales, divisorios entre deptos, pasillo o núcleo) se informa siempre: la revisa un técnico.\n\n# Perforar muros\n\nNo se permiten pasadas ni perforaciones grandes en los muros de hormigón sin aprobación del calculista (nota del plano de estructura). Para colgar cuadros o muebles livianos se usan tarugos adecuados; en tabiques, tarugos para yeso-cartón. Antes de perforar cerca de la cocina, los baños o la logia, revisar que no pasen cañerías.\n\n# Calefont\n\nCalefont ionizado de tiro forzado de 11 L/min en la logia. Si se apaga al abrir dos llaves de agua caliente a la vez, puede ser que se pida más caudal del que entrega: probar con una llave. Si no enciende, revisar que esté enchufado y que la llave de gas esté abierta. Nunca tapar la ventilación de la logia. Si hay olor a gas: cerrar la llave de gas, ventilar, no encender interruptores y llamar a emergencias.\n\n# Tablero eléctrico\n\nCada depto tiene un tablero con 6 circuitos (alumbrado, enchufes de estar y dormitorios, cocina, baños y logia, encimera de inducción, reserva), con protección diferencial de 30 mA. Si salta un diferencial: desenchufar lo último que se conectó y subirlo. Si salta de nuevo sin nada conectado, informarlo.\n\n# Agua: llaves de paso\n\nHay llave de paso general en el shaft (con medidor remarcador) y llaves bajo el lavaplatos y en cada baño. Ante una filtración, cerrar la llave del sector y avisar.\n\n# Pisos\n\nLos recintos secos tienen piso fotolaminado sobre manto acústico: no mojarlo, limpiar con paño húmedo bien estrujado y usar fieltro en las patas de los muebles. Si se levanta junto a la terraza después de lluvia, puede ser la impermeabilización de la terraza y se revisa.\n\n: Ficha y memorias del Edificio Mirador Los Aromos (CChC, ficticio)\n"},{"titulo":"Garantía legal de la vivienda nueva en Chile","texto":"\n# Quién responde ante el comprador\n\nEl **propietario primer vendedor** (la inmobiliaria) responde por todos los daños y perjuicios que provengan de fallas o defectos de la construcción, durante su ejecución o después de terminada (art. 18 LGUC, modificado por la Ley 20.016).\n\nLa inmobiliaria puede **repetir** contra los responsables: los constructores por fallas de ejecución y los proyectistas por errores de su especialidad (arquitecto, calculista). Las personas jurídicas responden solidariamente con el profesional que actúa por ellas. La escritura debe incluir la lista de proyectistas y constructores.\n\n# Plazos\n\n| Falla que afecta a… | Plazo | Desde |\n|---|---|---|\n| Estructura soportante | 10 años | Recepción definitiva de la Dirección de Obras Municipales |\n| Elementos constructivos o instalaciones (y fallas no comprendidas en los otros dos) | 5 años | Recepción definitiva municipal |\n| Terminaciones o acabados (pintura, estucos, cerrajería…) | 3 años | Inscripción del inmueble a nombre del comprador en el Conservador de Bienes Raíces |\n\nEl plazo de terminaciones **no** cuenta desde la recepción final, aunque algunas guías lo simplifiquen así.\n\n# Cómo lo aplica el agente\n\n- Clasifica cada partida del presupuesto: obra gruesa → estructura; capítulos de instalaciones → instalaciones; ventanas, impermeabilización, aislación y terrazas → elementos constructivos (supuesto a validar); resto de terminaciones → terminaciones.\n- La falla por uso o falta de mantención no está cubierta aunque el plazo esté vigente: ver el [Manual del propietario](/knowledge/postventa/manual-propietario.md).\n- El contrato de construcción puede obligar a la constructora a una postventa propia (en el Edificio Mirador Los Aromos, 12 meses desde la recepción). Durante ese período ejecuta la constructora; después ejecuta la inmobiliaria y repite.\n- El cálculo lo hace la tool `postventa_consultar_cobertura` del [MCP Postventa](/mcps/postventa.md).\n\n: CDE: responsabilidades en la Ley General de Urbanismo y Construcciones\n: Minvu: período de garantía de una vivienda\n"},{"titulo":"Edificio Mirador Los Aromos (proyecto de la demo)","texto":"\n# El proyecto\n\nEdificio habitacional en Ñuñoa de 14 pisos y 2 subterráneos, 108 deptos (26 de 1D1B, 56 de 2D2B y 26 de 3D2B), 8 por piso en la planta tipo (X01 a X08). Mandante Inmobiliaria Aromos SpA, constructora Constructora Cordillera Ltda., arquitectura Oficina RQ Arquitectos, cálculo Ingeniería Estructural Andes. Recepción final programada el 26-09-2028. Todo es ficticio.\n\n# De dónde sale la ficha digital\n\n- **Planos DXF:** códigos de depto, tipología y recintos con m² (ARQ-01); artefactos, agua, alcantarillado y shaft (SAN-01); tableros y circuitos (ELE-01/02); tipos de muro y la prohibición de perforar sin el calculista (EST-01).\n- **Presupuesto:** 71 partidas con precio unitario; la categoría legal se deriva del capítulo.\n- **Carta Gantt:** fecha de término de pinturas y ventanas en cada piso, con su holgura.\n- **Evaluación inmobiliaria:** escrituración 40/30/20/10% en los 4 meses después de la recepción, retención y provisión de postventa.\n\nLo genera `scripts/postventa/generar_edificio.py`.\n\n# Qué se simuló\n\nEl paquete no trae personas ni operación de postventa. Se simuló, de forma determinista:\n\n- Propietarios (nombres marcados como ficticios) y teléfonos `+569000` + número de depto.\n- Fecha de escritura e inscripción en el Conservador por depto, según el calendario de escrituración.\n- 11 subcontratos asignados a las partidas.\n- 60 casos previos, con un patrón a propósito: más fallas de ventanas en la fachada norte de los pisos 10 a 14.\n- Que el piso 1 tiene los deptos X05 a X08.\n- La fecha \"hoy\" de la demo (tool `postventa_proyecto`).\n\n# Hallazgos para postventa\n\n- **La retención de 5% se libera en la recepción municipal**: en postventa ya no hay retención de la que descontar. El recupero debe salir de una boleta de garantía, de otro contrato vigente con el subcontrato o de un cobro directo.\n- **El contrato incluye 12 meses de postventa de la constructora** (ítem 7.6, 1.100 UF).\n- **La provisión de postventa de la inmobiliaria es 0,5% de las ventas**, unas 2.914 UF.\n\nVer también: [Garantía legal](/knowledge/postventa/garantia-legal.md) y [MCP Postventa](/mcps/postventa.md).\n\n: Hack 2026 CChC – Documentación tipo de proyectos (ficticia)\n"}]</script>
+<script>
+// Lógica de postventa sobre la ficha digital del edificio (edificio.generated.json).
+// Funciones puras: sin red ni estado, para testearlas sin Worker.
+// shortcut: datos en un JSON estático y sin escritura; los casos nuevos vivirán en D1 cuando exista el Worker de canales.
+
+                       
+	             
+	                    
+	               
+	                 
+	              
+	                 
+	                                
+	                       
+	                    
+  
+                                                                                                                        
+                                                                                                          
+                                                                                                                    
+                      
+	              
+	             
+	                      
+	                  
+	               
+	                
+	                                                  
+	                  
+	                        
+  
+                                                                                                                 
+                    
+	           
+	              
+	              
+	                    
+	                
+	                 
+	                       
+	                           
+	                  
+	                      
+	             
+  
+                        
+	           
+		           
+		               
+		                  
+		                 
+		                     
+		                     
+		                            
+		                        
+		                                     
+		                           
+		                               
+		                     
+		                   
+	  
+	                                      
+	                                                                                               
+	                   
+	                                  
+	                            
+	                      
+  
+
+/** Art. 18 LGUC (Ley 20.016): plazo y desde qué fecha se cuenta. */
+const PLAZOS                                                                                                                               = {
+	estructura: { anios: 10, desde: "recepcion_final", texto: "estructura soportante" },
+	instalaciones: { anios: 5, desde: "recepcion_final", texto: "instalaciones" },
+	elementos_constructivos: { anios: 5, desde: "recepcion_final", texto: "elementos constructivos" },
+	terminaciones: { anios: 3, desde: "inscripcion_cbr", texto: "terminaciones o acabados" },
+};
+
+const norm = (s        ) =>
+	s
+		.toLowerCase()
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.trim();
+const soloDigitos = (s        ) => s.replace(/\D/g, "");
+const sumarAnios = (iso        , n        ) => {
+	const d = new Date(`${iso}T00:00:00Z`);
+	d.setUTCFullYear(d.getUTCFullYear() + n);
+	return d.toISOString().slice(0, 10);
+};
+const sumarMeses = (iso        , n        ) => {
+	const d = new Date(`${iso}T00:00:00Z`);
+	d.setUTCMonth(d.getUTCMonth() + n);
+	return d.toISOString().slice(0, 10);
+};
+const diasEntre = (a        , b        ) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+
+function crearPostventa(ed          ) {
+	const hoyDemo = ed.proyecto.fecha_demo;
+	const sub = (id               ) => ed.subcontratos.find((s) => s.id === id) ?? null;
+
+	/** Por teléfono (compara los últimos 8 dígitos) o por número de depto ("804", "depto 804"). */
+	function buscarVivienda(q                                       ) {
+		let u                    ;
+		if (q.telefono) {
+			const t = soloDigitos(q.telefono).slice(-8);
+			u = ed.unidades.find((x) => soloDigitos(x.propietario.telefono).endsWith(t));
+		}
+		if (!u && q.depto) {
+			const d = soloDigitos(q.depto);
+			u = ed.unidades.find((x) => x.depto === d);
+		}
+		if (!u) return null;
+		const casos = ed.casos_previos.filter((c) => c.depto === u.depto);
+		return { proyecto: ed.proyecto.nombre, recepcion_final: ed.proyecto.recepcion_final, ...u, casos_previos: casos };
+	}
+
+	/** Recintos y elementos del depto (todos o uno), con partida, subcontrato y fechas de terminación del piso. */
+	function fichaDepto(depto        , recinto         ) {
+		const u = ed.unidades.find((x) => x.depto === soloDigitos(depto));
+		if (!u) return null;
+		const t = ed.tipologias[u.codigo_planta];
+		const recintos = t.recintos
+			.filter((r) => !recinto || norm(r.nombre).includes(norm(recinto)) || norm(recinto).includes(norm(r.nombre)))
+			.map((r) => ({
+				...r,
+				elementos: r.elementos.map((e) => {
+					const p = ed.partidas[e.partida];
+					return { ...e, descripcion_partida: p?.descripcion, categoria_legal: p?.categoria_legal, subcontrato: sub(p?.subcontrato ?? null)?.nombre };
+				}),
+			}));
+		return {
+			depto: u.depto,
+			piso: u.piso,
+			tipologia: u.tipologia,
+			m2_eje: u.m2_eje,
+			fachada: u.fachada,
+			obra_del_piso: ed.pisos[String(u.piso)] ?? null,
+			recintos,
+		};
+	}
+
+	/** Encuentra la partida por número ("4.10") o por nombre de elemento ("ventana"). */
+	function resolverPartida(ref        )                 {
+		if (ed.partidas[ref.trim()]) return ed.partidas[ref.trim()];
+		const q = norm(ref);
+		for (const t of Object.values(ed.tipologias))
+			for (const r of t.recintos)
+				for (const e of r.elementos) if (norm(e.elemento).includes(q)) return ed.partidas[e.partida] ?? null;
+		return Object.values(ed.partidas).find((p) => norm(p.descripcion).includes(q)) ?? null;
+	}
+
+	/** Cobertura legal de una partida en un depto, a una fecha (por defecto la fecha de la demo). */
+	function consultarCobertura(depto        , partidaRef        , fecha = hoyDemo) {
+		const u = ed.unidades.find((x) => x.depto === soloDigitos(depto));
+		const p = resolverPartida(partidaRef);
+		if (!u || !p) return { error: !u ? `No existe el depto ${depto}` : `No encuentro la partida "${partidaRef}"` };
+		if (p.categoria_legal === "no_aplica") return { partida: p.item, cubierto: false, motivo: "La partida no queda en la vivienda (obra provisoria)." };
+		const regla = PLAZOS[p.categoria_legal];
+		const inicio = regla.desde === "recepcion_final" ? ed.proyecto.recepcion_final : u.inscripcion_cbr;
+		const vence = sumarAnios(inicio, regla.anios);
+		const finConstructora = sumarMeses(ed.proyecto.recepcion_final, ed.proyecto.postventa_constructora_meses);
+		const vigente = fecha <= vence;
+		return {
+			depto: u.depto,
+			partida: p.item,
+			descripcion: p.descripcion,
+			categoria_legal: p.categoria_legal,
+			plazo: `${regla.anios} años (${regla.texto}) desde ${regla.desde === "recepcion_final" ? "la recepción final municipal" : "la inscripción en el Conservador a nombre del comprador"}`,
+			desde: inicio,
+			vence,
+			fecha_consulta: fecha,
+			cubierto: vigente,
+			dias_restantes: vigente ? diasEntre(fecha, vence) : 0,
+			quien_ejecuta:
+				fecha <= finConstructora
+					? `Constructora (postventa de ${ed.proyecto.postventa_constructora_meses} meses del contrato, hasta ${finConstructora})`
+					: "Inmobiliaria, que luego puede repetir contra la constructora o los proyectistas",
+			responde_ante_el_cliente: `${ed.proyecto.mandante}, como propietario primer vendedor`,
+			advertencia: p.validar_legal ? "Clasificación a validar por el abogado de la inmobiliaria (podría ser terminación, 3 años)." : undefined,
+			nota: "Si la falla es por uso o falta de mantención, no está cubierta aunque el plazo esté vigente.",
+		};
+	}
+
+	/** Quién ejecutó la partida y su historial de casos. */
+	function buscarResponsable(partidaRef        ) {
+		const p = resolverPartida(partidaRef);
+		if (!p) return null;
+		const s = sub(p.subcontrato);
+		const casos = ed.casos_previos.filter((c) => c.subcontrato === p.subcontrato);
+		return {
+			partida: p.item,
+			descripcion: p.descripcion,
+			subcontrato: s,
+			casos_previos_del_subcontrato: casos.length,
+			reaperturas: casos.filter((c) => c.resultado.includes("reabierto")).length,
+			nota_promedio: casos.length ? +(casos.reduce((a, c) => a + c.nota, 0) / casos.length).toFixed(1) : null,
+			recupero: `La ${ed.proyecto.retencion_contrato}. El costo se recupera con boleta de garantía, descuento en otro contrato vigente o cobro directo.`,
+			proyectistas: { arquitectura: ed.proyecto.arquitectura, calculo: ed.proyecto.calculo_estructural },
+		};
+	}
+
+	/** Valoriza la reparación con el precio unitario del contrato. */
+	function valorizar(partidaRef        , cantidad        ) {
+		const p = resolverPartida(partidaRef);
+		if (!p) return null;
+		const uf = +(p.pu_uf * cantidad).toFixed(2);
+		return {
+			partida: p.item,
+			descripcion: p.descripcion,
+			unidad: p.unidad,
+			cantidad,
+			pu_uf: p.pu_uf,
+			total_uf: uf,
+			total_clp: Math.round(uf * ed.proyecto.valor_uf_clp),
+			valor_uf_clp: ed.proyecto.valor_uf_clp,
+			fuente: "Precio unitario del presupuesto de construcción (01_Presupuesto)",
+		};
+	}
+
+	/** Tres bloques de visita hábiles desde una fecha (agenda simulada y determinista). */
+	function horarios(subcontratoId        , desde = hoyDemo) {
+		const s = sub(subcontratoId);
+		if (!s) return null;
+		const bloques = ["09:00-11:00", "11:00-13:00", "15:00-17:00"];
+		const out           = [];
+		const d = new Date(`${desde}T00:00:00Z`);
+		let i = Number(subcontratoId.slice(1));
+		while (out.length < 3) {
+			d.setUTCDate(d.getUTCDate() + 1);
+			const dow = d.getUTCDay();
+			if (dow === 0 || dow === 6) continue;
+			out.push(`${d.toISOString().slice(0, 10)} ${bloques[i++ % 3]}`);
+		}
+		return { subcontrato: s.nombre, horarios: out, nota: "Agenda simulada para la demo." };
+	}
+
+	/** Patrones para el agente de calidad: por partida, subcontrato, fachada y piso. */
+	function patrones() {
+		const fallas = ed.casos_previos.filter((c) => c.partida);
+		const contar = (k                     ) =>
+			Object.entries(
+				fallas.reduce                        ((a, c) => {
+					a[k(c)] = (a[k(c)] ?? 0) + 1;
+					return a;
+				}, {}),
+			)
+				.sort((a, b) => b[1] - a[1])
+				.map(([clave, casos]) => ({ clave, casos }));
+		const u = (c      ) => ed.unidades.find((x) => x.depto === c.depto) ;
+		const porPartida = contar((c) => `${c.partida} ${ed.partidas[c.partida ].descripcion}`);
+		const ventanas = fallas.filter((c) => c.partida === "4.10");
+		return {
+			total_casos: ed.casos_previos.length,
+			sin_visita_por_uso: ed.casos_previos.length - fallas.length,
+			por_partida: porPartida,
+			por_subcontrato: contar((c) => sub(c.subcontrato) .nombre),
+			ventanas_por_fachada_y_altura: contar((c) => `fachada ${u(c).fachada}, pisos ${u(c).piso >= 10 ? "10-14" : "1-9"}`).filter((x) =>
+				ventanas.some((v) => `fachada ${u(v).fachada}, pisos ${u(v).piso >= 10 ? "10-14" : "1-9"}` === x.clave),
+			),
+			nota_promedio: +(ed.casos_previos.reduce((a, c) => a + c.nota, 0) / ed.casos_previos.length).toFixed(2),
+			dias_solucion_promedio: +(fallas.reduce((a, c) => a + c.dias_solucion, 0) / fallas.length).toFixed(1),
+		};
+	}
+
+	/** Arma el caso completo en borrador: cobertura, responsable, horarios y mensajes. No envía nada. */
+	function prepararCaso(a                                                                                                              ) {
+		const viv = buscarVivienda({ depto: a.depto });
+		const cob = consultarCobertura(a.depto, a.partida, a.fecha);
+		const resp = buscarResponsable(a.partida);
+		if (!viv || "error" in cob || !resp) return { error: "error" in cob ? cob.error : "Depto o partida no encontrados" };
+		const val = a.cantidad ? valorizar(a.partida, a.cantidad) : null;
+		const hor = cob.cubierto ? horarios(resp.subcontrato .id, a.fecha) : null;
+		const previos = viv.casos_previos.length;
+		return {
+			resumen: { depto: viv.depto, propietario: viv.propietario, descripcion: a.descripcion, recinto: a.recinto ?? null, casos_previos: previos },
+			cobertura: cob,
+			responsable: resp.subcontrato,
+			valorizacion: val,
+			horarios: hor?.horarios ?? [],
+			borrador_correo_inmobiliaria: {
+				asunto: `Depto ${viv.depto} · ${a.descripcion} · ${cob.cubierto ? "cubierto" : "fuera de plazo"}`,
+				cuerpo: [
+					`Cliente: ${viv.propietario.nombre} · ${previos ? `${previos + 1}.º reclamo` : "primer reclamo"}`,
+					`Falla: ${a.descripcion}${a.recinto ? ` (${a.recinto})` : ""}`,
+					`Cobertura: ${cob.plazo}; vence ${cob.vence} → ${cob.cubierto ? "CUBIERTO" : "VENCIDO"}`,
+					`Ejecuta: ${cob.quien_ejecuta}`,
+					`Responsable sugerido: ${resp.subcontrato .nombre} (partida ${resp.partida})`,
+					val ? `Valorización: ${val.total_uf} UF (${val.cantidad} ${val.unidad} × ${val.pu_uf} UF)` : null,
+					cob.advertencia ?? null,
+				]
+					.filter(Boolean)
+					.join("\n"),
+				botones: cob.cubierto ? ["Aprobar y enviar orden", "Cambiar algo"] : ["Rechazar con explicación", "Revisar igual", "Llamar al cliente"],
+			},
+			borrador_whatsapp_cliente: cob.cubierto
+				? `Revisé tu caso: ${a.descripcion.toLowerCase()} está cubierto por la garantía de ${PLAZOS[cob.categoria_legal                       ].texto} hasta el ${cob.vence}. ¿Qué horario te acomoda para la visita?`
+				: `Revisé tu caso: la garantía de ${PLAZOS[cob.categoria_legal                       ].texto} venció el ${cob.vence}. Le pasé tu caso al equipo de postventa para que lo revise y te responda.`,
+			requiere_aprobacion: true,
+			nota: "Borrador: nada se envió. El envío real lo hará el Worker de canales (WhatsApp y correo).",
+		};
+	}
+
+	return { buscarVivienda, fichaDepto, resolverPartida, consultarCobertura, buscarResponsable, valorizar, horarios, patrones, prepararCaso, hoyDemo };
+}
+
+</script>
+<script>
+"use strict";
+const SERVER = "Samuel-angulo MCP";
+const $ = (id) => document.getElementById(id);
+const ED = JSON.parse($("edificio").textContent);
+const PV = crearPostventa(ED);
+const KB = JSON.parse($("kbmd").textContent).flatMap((d) =>
+  d.texto.split(/\n(?=# )/).map((s) => ({ doc: d.titulo, texto: s.trim() })).filter((s) => s.texto.length > 40));
+
+/* ---------- datos: conector o copia local ---------- */
+let mcp = null, sample = null, limites = null, fuenteActual = null;
+const NO_CONECTOR = ["not_in_manifest", "server_not_connected", "server_not_found", "not_granted", "capability_disabled", "capability_removed", "blocked_by_policy", "needs_reauth", "selection_required", "consent_required", "self_only"];
+function setFuente(f) {
+  fuenteActual = f;
+  const b = $("fuente");
+  b.textContent = f === "conector" ? "Conector js-chile en vivo" : "Copia local (mismos datos del repo)";
+  b.className = "badge " + (f === "conector" ? "ok" : "loc");
+}
+const LOCAL = {
+  postventa_proyecto: () => ED.proyecto,
+  postventa_buscar_vivienda: (a) => PV.buscarVivienda(a) || err("No encontré una vivienda con ese teléfono o depto; pide edificio y número de depto"),
+  postventa_ficha_depto: (a) => PV.fichaDepto(String(a.depto), a.recinto) || err("No encontré el depto " + a.depto),
+  postventa_consultar_cobertura: (a) => PV.consultarCobertura(String(a.depto), String(a.partida), a.fecha),
+  postventa_buscar_responsable: (a) => PV.buscarResponsable(String(a.partida)) || err("No encontré la partida " + a.partida),
+  postventa_valorizar_reparacion: (a) => PV.valorizar(String(a.partida), Number(a.cantidad)) || err("No encontré la partida " + a.partida),
+  postventa_horarios_disponibles: (a) => PV.horarios(String(a.subcontrato), a.desde) || err("No encontré el subcontrato " + a.subcontrato),
+  postventa_preparar_caso: (a) => PV.prepararCaso(a),
+  conocimiento_buscar: (a) => buscarKB(String(a.consulta || ""), Number(a.limite) || 3),
+};
+function err(m) { throw new Error(m); }
+function normKB(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function buscarKB(q, n) {
+  const ts = normKB(q).split(/\W+/).filter((t) => t.length > 3);
+  return KB.map((s) => { const x = normKB(s.texto); return { s, p: ts.reduce((a, t) => a + (x.includes(t) ? 1 : 0), 0) }; })
+    .filter((r) => r.p > 0).sort((a, b) => b.p - a.p).slice(0, n)
+    .map((r) => ({ documento: r.s.doc, fragmento: r.s.texto.slice(0, 900) }));
+}
+async function backend(tool, input) {
+  if ($("modo").value !== "local" && mcp && fuenteActual !== "local-forzado") {
+    try {
+      const r = await mcp.callTool(SERVER, tool, input);
+      setFuente("conector");
+      let p = r.payload;
+      if (typeof p === "string") { try { p = JSON.parse(p); } catch {} }
+      return p;
+    } catch (e) {
+      if (e && e.code === "tool_error") throw new Error(e.message || "La tool respondió con error");
+      if (!(e && NO_CONECTOR.includes(e.code))) throw new Error("Conector: " + ((e && e.message) || "error"));
+      fuenteActual = "local-forzado";
+      logSys("El conector js-chile no está disponible aquí (" + e.code + "). Sigo con la copia local de los datos.");
+    }
+  }
+  setFuente("local");
+  if (fuenteActual !== "local") fuenteActual = "local-forzado";
+  return LOCAL[tool](input);
+}
+
+/* ---------- tools que ve el agente ---------- */
+const S = (props, req) => ({ type: "object", properties: props, required: req || [] });
+const str = (d) => ({ type: "string", description: d });
+const TOOLS = [
+  ["postventa_ficha_depto", "Ficha del depto sacada de los planos: recintos y en cada uno los elementos con su partida del presupuesto, categoría legal y subcontrato. Úsala para diagnosticar qué elemento falló.", S({ depto: str('Depto, ej. "804"'), recinto: str('Opcional: "Cocina", "Baño 1", "Baño 2", "Dormitorio 1", "Estar-Comedor", "Acceso/Logia"') }, ["depto"])],
+  ["postventa_consultar_cobertura", "Aplica la garantía legal (art. 18 LGUC) a una partida del depto: plazo, desde cuándo corre, vencimiento, si está cubierto y quién ejecuta. Nunca calcules plazos a mano.", S({ depto: str("Depto"), partida: str('Ítem ("5.1") o elemento ("ventana")') }, ["depto", "partida"])],
+  ["postventa_buscar_responsable", "Subcontrato que ejecutó la partida (id, nombre, contacto) y su historial de casos.", S({ partida: str('Ítem ("5.1") o elemento') }, ["partida"])],
+  ["postventa_horarios_disponibles", "Tres bloques de visita del subcontrato para ofrecerlos como botones.", S({ subcontrato: str('ID, ej. "S02"') }, ["subcontrato"])],
+  ["postventa_preparar_caso", "Arma el caso completo: resumen, cobertura, responsable, valorización y el borrador del correo a la inmobiliaria para que lo apruebe. No envía nada.", S({ depto: str("Depto"), descripcion: str("Falla en pocas palabras"), partida: str("Ítem o elemento"), recinto: str("Recinto"), cantidad: { type: "number", description: "Cantidad a reparar (opcional)" } }, ["depto", "descripcion", "partida"])],
+  ["conocimiento_buscar", "Busca en el manual del propietario y la guía de garantía legal. Úsala si parece uso o mantención (condensación, ventilación, golpes).", S({ consulta: str("Qué buscar"), limite: { type: "number" } }, ["consulta"])],
+];
+function toolsParaAgente(signal) {
+  return TOOLS.map(([name, description, inputSchema]) => ({
+    name, description, inputSchema,
+    async execute(input) {
+      const row = logTool(name, input);
+      try {
+        if (signal.aborted) throw new Error("cancelado");
+        const out = await backend(name, input || {});
+        row.done(out);
+        alUsarTool(name, input || {}, out);
+        const s = JSON.stringify(out);
+        return s.length > 30000 ? s.slice(0, 30000) : out;
+      } catch (e) { row.fail(e.message); throw e; }
+    },
+  }));
+}
+
+/* ---------- estado ---------- */
+const ESTADOS = ["recibido", "diagnosticado", "cobertura", "agendado", "aprobado", "en visita", "cerrado", "encuestado"];
+let estado = -1, turns = [], vivienda = null, proyecto = null, ocupado = false, ctl = null;
+let foto = null, caso = null, horarioElegido = null, nota = null, aprobado = false;
+function setEstado(i) {
+  estado = Math.max(estado, i);
+  $("states").replaceChildren(...ESTADOS.map((s, k) => { const e = document.createElement("span"); e.textContent = s; if (k < estado) e.className = "done"; if (k === estado) e.className = "now"; return e; }));
+}
+function alUsarTool(name, input, out) {
+  if (name === "postventa_ficha_depto" || name === "conocimiento_buscar") setEstado(1);
+  if (name === "postventa_consultar_cobertura" || name === "postventa_buscar_responsable") setEstado(2);
+  if (name === "postventa_preparar_caso") { caso = out; setEstado(3); mostrarCorreo(); }
+}
+
+/* ---------- UI del chat ---------- */
+const hora = () => new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+function conNegritas(el, texto) {
+  texto.split(/(\*[^*\n]+\*)/).forEach((p) => {
+    if (/^\*[^*\n]+\*$/.test(p)) { const b = document.createElement("b"); b.textContent = p.slice(1, -1); el.append(b); }
+    else el.append(document.createTextNode(p));
+  });
+}
+function burbuja(lado, texto, imgUrl) {
+  const m = document.createElement("div"); m.className = "m " + lado;
+  if (imgUrl) { const i = document.createElement("img"); i.src = imgUrl; i.alt = "Foto enviada"; m.append(i); }
+  if (texto) conNegritas(m, texto);
+  const t = document.createElement("span"); t.className = "t"; t.textContent = hora() + (lado === "c" ? " ✓✓" : ""); m.append(t);
+  $("chat").append(m); scroll(); return m;
+}
+function sysm(texto) { const d = document.createElement("div"); d.className = "sysm"; d.textContent = texto; $("chat").append(d); scroll(); }
+function scroll() { const c = $("chat"); c.scrollTop = c.scrollHeight; }
+function opciones(tipo, items, titulo) {
+  const w = document.createElement("div"); w.className = "bts";
+  if (tipo === "botones") {
+    items.slice(0, 3).forEach((it) => {
+      const b = document.createElement("button"); b.textContent = it;
+      b.onclick = () => { if (ocupado) return; w.querySelectorAll("button").forEach((x) => (x.disabled = true)); b.className = "on"; enviar(it); };
+      w.append(b);
+    });
+  } else {
+    const b = document.createElement("button"); b.textContent = "☰ " + (titulo || "Ver opciones");
+    b.onclick = () => abrirLista(titulo, items.slice(0, 10), (it) => { b.disabled = true; b.textContent = "☰ " + it; enviar(it); });
+    w.append(b);
+  }
+  $("chat").append(w); scroll();
+}
+function abrirLista(titulo, items, cb) {
+  $("sheetT").textContent = titulo || "Elige una opción";
+  $("sheetL").replaceChildren(...items.map((it) => { const b = document.createElement("button"); b.textContent = it; b.onclick = () => { $("sheet").classList.remove("open"); cb(it); }; return b; }));
+  $("sheet").classList.add("open");
+}
+$("sheet").onclick = (e) => { if (e.target.id === "sheet") $("sheet").classList.remove("open"); };
+function sugerir(lista) {
+  $("sugs").replaceChildren(...lista.map((s) => { const b = document.createElement("button"); b.textContent = s; b.onclick = () => { if (!ocupado) enviar(s); }; return b; }));
+}
+
+/* ---------- panel ---------- */
+let logVacio = true;
+function logTool(name, input) {
+  if (logVacio) { $("log").replaceChildren(); logVacio = false; }
+  const d = document.createElement("details"); d.className = "run";
+  const s = document.createElement("summary"); s.textContent = "⏳ " + name + " " + JSON.stringify(input || {});
+  const pre = document.createElement("pre"); pre.textContent = "esperando respuesta…";
+  d.append(s, pre); $("log").append(d); $("log").scrollTop = $("log").scrollHeight;
+  return {
+    done(out) { d.className = ""; s.textContent = "✓ " + name + " " + JSON.stringify(input || {}); pre.textContent = JSON.stringify(out, null, 1); },
+    fail(m) { d.className = "x"; s.textContent = "✗ " + name + " " + JSON.stringify(input || {}); pre.textContent = m; },
+  };
+}
+function logSys(m) {
+  if (logVacio) { $("log").replaceChildren(); logVacio = false; }
+  const d = document.createElement("details"); d.className = "x"; const s = document.createElement("summary"); s.textContent = "ℹ " + m; d.append(s); $("log").append(d);
+}
+function memoria() {
+  if (!vivienda) { $("memoria").textContent = "No encontré ese teléfono en el edificio."; $("memoria").className = "empty"; return; }
+  const v = vivienda, f = [["Propietario", v.propietario?.nombre], ["Depto", v.depto + " · piso " + v.piso + " · fachada " + v.fachada], ["Tipología", v.tipologia + " · " + v.m2_eje + " m²"], ["Recepción final", v.recepcion_final], ["Escritura", v.escritura], ["Inscripción CBR", v.inscripcion_cbr], ["Casos previos", String((v.casos_previos || []).length)], ["Hoy (demo)", proyecto?.fecha_demo || "-"]];
+  $("memoria").className = "mem";
+  $("memoria").replaceChildren(...f.map(([k, x]) => { const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = k; d.append(b, document.createTextNode(x ?? "-")); return d; }));
+}
+function mostrarCorreo() {
+  const c = caso?.borrador_correo_inmobiliaria; if (!c) return;
+  const w = document.createElement("div"); w.className = "mail";
+  const hd = document.createElement("div"); hd.className = "hd";
+  const linea = (k, v) => { const p = document.createElement("div"); const b = document.createElement("b"); b.textContent = k + " "; p.append(b, document.createTextNode(v)); return p; };
+  hd.append(linea("De:", "Llave <postventa@llave.demo>"), linea("Para:", "Encargado de postventa · CC gerente de postventa"), linea("Asunto:", c.asunto));
+  const pre = document.createElement("pre"); pre.textContent = c.cuerpo + (horarioElegido ? "\nHorario elegido por el cliente: " + horarioElegido : "") + (caso.valorizacion ? "\nValorización para recupero: " + caso.valorizacion.total_uf + " UF (" + fmtClp(caso.valorizacion.total_clp) + ")" : "");
+  const bs = document.createElement("div");
+  (c.botones || ["Aprobar y enviar orden", "Cambiar algo"]).forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "bt" + (i ? " o" : ""); b.textContent = t;
+    b.onclick = () => { bs.querySelectorAll("button").forEach((x) => (x.disabled = true)); i === 0 ? aprobar() : evento("El encargado de postventa pidió revisar el caso antes de aprobar (botón «" + t + "»). Dile al cliente con calma que una persona del equipo revisará su caso hoy y lo contactará."); };
+    bs.append(b);
+  });
+  w.append(hd, pre, bs); $("correo").className = ""; $("correo").replaceChildren(w);
+}
+const fmtClp = (n) => "$" + Number(n || 0).toLocaleString("es-CL");
+function aprobar() {
+  aprobado = true; setEstado(4); $("evVisita").disabled = false;
+  sysm("La inmobiliaria aprobó la orden desde el correo");
+  evento("El encargado de postventa aprobó la orden desde el correo. La orden de trabajo se envió a " + (caso?.responsable?.nombre || "el subcontrato") + (horarioElegido ? " para el bloque «" + horarioElegido + "»" : "") + ". Confírmale la visita al cliente en un mensaje corto: quién va, cuándo, y que te avise si no puede.");
+}
+function informe() {
+  const v = vivienda || {}, cb = caso?.cobertura || {}, r = caso?.responsable || {}, val = caso?.valorizacion;
+  const filas = [["Cliente", (v.propietario?.nombre || "-") + " · depto " + (v.depto || "-")], ["Falla", (caso?.resumen?.descripcion || "-") + " (" + (caso?.resumen?.recinto || "-") + ")"], ["Partida", (cb.partida || "-") + " · " + (cb.descripcion || "")], ["Garantía", (cb.plazo || "-") + "; vence " + (cb.vence || "-")], ["Ejecutó la reparación", r.nombre || "-"], ["Visita", horarioElegido || "-"], ["Aprobación", aprobado ? "Aprobado por el encargado desde el correo" : "-"], ["Recupero sugerido", val ? val.total_uf + " UF (" + fmtClp(val.total_clp) + ") a " + (r.nombre || "-") : "Se valoriza con la cantidad que informe el técnico"], ["Conformidad del cliente", "Sí, quedó bien"], ["Nota del cliente", nota || "-"]];
+  const w = document.createElement("div"); w.className = "mail";
+  const hd = document.createElement("div"); hd.className = "hd"; hd.textContent = "Para: encargado y gerente de postventa · Asunto: Caso cerrado · Depto " + (v.depto || "") + " · " + (caso?.resumen?.descripcion || "");
+  const t = document.createElement("table");
+  filas.forEach(([k, x]) => { const tr = t.insertRow(); tr.insertCell().textContent = k; tr.insertCell().textContent = x; });
+  w.append(hd, t); $("informe").className = ""; $("informe").replaceChildren(w);
+}
+
+/* ---------- el agente ---------- */
+function reglas() {
+  const v = vivienda ? JSON.stringify(vivienda) : "NO ENCONTRADO: pide edificio y número de depto";
+  return `Eres Llave, el agente de postventa de Inmobiliaria Aromos SpA (ficticia) para el Edificio Mirador Los Aromos. Esto es una demo: atiendes al propietario por WhatsApp. Principio: no le das más trabajo al equipo de postventa, se lo quitas.
+
+HOY (fecha de la demo): ${proyecto?.fecha_demo || "2030-06-08"}. Usa esa fecha como hoy.
+CLIENTE (ya identificado por su teléfono con postventa_buscar_vivienda, no lo vuelvas a buscar): ${v}
+
+CÓMO ESCRIBIR
+- Español de Chile, cálido y breve (máximo 70 palabras por mensaje). Es WhatsApp: sin títulos ni tablas ni markdown; para resaltar usa *así*. Máximo un emoji.
+- Un mensaje = un paso; termina con el siguiente paso o una pregunta.
+- No escribas nada antes de usar tools: primero usa las tools y después escribe SOLO el mensaje para el cliente.
+- Si ofreces opciones, la última línea del mensaje debe ser exactamente una de estas:
+  [BOTONES] opción 1 | opción 2 | opción 3      (máximo 3 opciones, cada una de máximo 20 caracteres)
+  [LISTA] Texto del botón | opción 1 | opción 2 | ...   (hasta 10 opciones)
+- Fechas en formato corto en español, por ejemplo "lun 10 jun, 15:00-17:00".
+
+CAMINO DEL CASO
+1. Primer mensaje con una falla: saluda por el nombre, muestra que entendiste y pide en UN mensaje una foto y desde cuándo pasa (y el recinto si no está claro). Si el cliente no tiene foto, sigue igual.
+2. Con la información: usa postventa_ficha_depto con el recinto para elegir la partida del elemento que falla; luego postventa_consultar_cobertura y postventa_buscar_responsable; si está cubierto, postventa_horarios_disponibles con el id del subcontrato. Escríbele en 2 o 3 líneas qué viste en la foto (si hay), que está cubierto por la garantía de qué y hasta cuándo, y quién irá. Ofrece los 3 horarios como [BOTONES].
+3. Cuando elija horario: usa postventa_preparar_caso (depto, descripción corta, partida, recinto). Dile que dejaste la visita reservada y que la inmobiliaria la confirma en minutos. Sin opciones.
+4. Los mensajes que empiezan con [SISTEMA] son avisos internos, no del cliente; reacciona escribiéndole al cliente lo que corresponde.
+5. Tras la visita: pregunta si quedó resuelto con [BOTONES] Sí, quedó bien | Sigue el problema
+6. Si quedó bien: pide nota con [LISTA] Elegir nota (1 a 5) | 5 · Excelente | 4 · Buena | 3 · Regular | 2 · Mala | 1 · Muy mala
+7. Con la nota: agradece y cierra en una línea. Si la nota es 1 o 2, di que una persona del equipo lo llamará. Si sigue el problema, reabre con prioridad y di que una persona lo llamará hoy.
+
+REGLAS
+- Para cobertura usa solo postventa_consultar_cobertura; nunca calcules plazos a mano. Explica el plazo con la fecha desde la que corre.
+- Si es uso o mantención (condensación, falta de ventilación, golpes), responde con el manual (conocimiento_buscar) y cierra sin visita.
+- No inventes cifras, nombres, fechas ni horarios: todo sale de las tools.
+- Emergencia de agua, gas o electricidad: primero dile que cierre la llave de paso o baje el automático.
+- No hables de UF, valorizaciones ni cobros al subcontrato con el cliente.
+- Si amenaza con demanda o SERNAC, o discute una cobertura vencida, di que lo llamará una persona del equipo.`;
+}
+function parsear(texto) {
+  const lineas = texto.trim().split("\n");
+  let tipo = null, items = [], titulo = "";
+  for (let i = lineas.length - 1; i >= Math.max(0, lineas.length - 3); i--) {
+    const m = lineas[i].match(/^\s*\[(BOTONES|LISTA)\]\s*(.+)$/i);
+    if (m) {
+      const partes = m[2].split("|").map((s) => s.trim()).filter(Boolean);
+      tipo = m[1].toUpperCase() === "BOTONES" ? "botones" : "lista";
+      if (tipo === "lista") { titulo = partes.shift() || "Ver opciones"; }
+      items = partes; lineas.splice(i, 1); break;
+    }
+  }
+  return { cuerpo: lineas.join("\n").trim(), tipo, items, titulo };
+}
+function typing(on) {
+  let t = $("typingEl");
+  if (on && !t) { t = document.createElement("div"); t.id = "typingEl"; t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i> escribiendo"; $("chat").append(t); scroll(); }
+  if (!on && t) t.remove();
+  $("estadoWa").textContent = on ? "escribiendo…" : "en línea";
+}
+function bloquear(on) { ocupado = on; $("send").disabled = on; $("cam").disabled = on || !limites?.images; $("parar").disabled = !on; }
+
+async function enviar(texto, esEvento) {
+  texto = (texto || "").trim();
+  if (ocupado || (!texto && !foto)) return;
+  if (!sample) { aviso("El chat necesita abrirse dentro de Claude (claude.ai o la app) para poder hablar con el agente."); return; }
+  const f = foto; quitarFoto();
+  if (!esEvento) {
+    burbuja("c", texto, f?.url);
+    $("txt").value = ""; sugerir([]);
+    if (estado < 0) setEstado(0);
+    if (/^s[ií],? qued/i.test(texto)) setEstado(6);
+    if (/^[1-5] ·/.test(texto)) { nota = texto; setEstado(7); informe(); }
+    if (/^sigue el problema/i.test(texto)) { sysm("Caso reabierto con prioridad"); }
+    if (horarioCandidato(texto)) horarioElegido = texto;
+  }
+  bloquear(true); typing(true);
+  try {
+    if (!proyecto) {
+      try { proyecto = await backend("postventa_proyecto", {}); } catch { proyecto = ED.proyecto; }
+      try { vivienda = await backend("postventa_buscar_vivienda", { telefono: $("tel").value }); } catch { vivienda = null; }
+      memoria();
+    }
+    const contenido = esEvento ? "[SISTEMA] " + texto : (texto || "(sin texto)") + (f ? "\n(El cliente adjuntó una foto; la ves en este mensaje.)" : "");
+    turns.push({ role: "user", content: contenido });
+    while (turns.length > 24) turns.splice(0, 2);
+    ctl = new AbortController();
+    const opts = { signal: ctl.signal, tools: toolsParaAgente(ctl.signal) };
+    if (f) opts.images = [f.blob];
+    const entrada = [{ role: "user", content: reglas() }, { role: "assistant", content: "Entendido. Atiendo al cliente por WhatsApp siguiendo esas reglas." }, ...turns];
+    const { text } = await sample(entrada, opts);
+    const final = ultimaRonda(text);
+    turns.push({ role: "assistant", content: final });
+    const p = parsear(final);
+    typing(false);
+    if (p.cuerpo) burbuja("a", p.cuerpo);
+    if (p.tipo && p.items.length) opciones(p.tipo, p.items, p.titulo);
+  } catch (e) {
+    typing(false);
+    turns.pop();
+    const c = e && e.code;
+    if (c === "cancelled") sysm("Respuesta detenida");
+    else if (c === "not_granted" || c === "sampling_disabled" || c === "not_declared") aviso("No hay permiso para usar Claude desde esta página. Recárgala y acepta el permiso para probar el chat.");
+    else if (c === "rate_limited") sysm("Demasiadas consultas seguidas. Espera un momento y vuelve a enviar.");
+    else if (c === "tools_unavailable") aviso("Esta app de Claude no permite que la página use tools. Prueba en claude.ai desde el navegador o en la app de escritorio actualizada.");
+    else if (c === "images_unavailable" || c === "image_rejected") sysm("No pude enviar la foto. Prueba con otra o envía solo el texto.");
+    else sysm("No pude responder (" + (c || "error") + "). Vuelve a enviar el mensaje.");
+  } finally { bloquear(false); ctl = null; }
+}
+function ultimaRonda(t) {
+  // Con tools, el texto trae todas las rondas separadas por una línea en blanco; si el modelo narró antes de usar tools, nos quedamos con lo que viene después.
+  const partes = t.split(/\n\s*\n/);
+  if (partes.length > 1 && /^(voy a|déjame|reviso|consulto|un momento)/i.test(partes[0].trim()) ) return partes.slice(1).join("\n\n");
+  return t;
+}
+function horarioCandidato(t) { return /\d{1,2}[:.]\d{2}/.test(t) && /(lun|mar|mi[eé]|jue|vie|s[aá]b|\d{4}-\d{2}-\d{2}|jun|jul)/i.test(t); }
+function evento(t) { enviar(t, true); }
+function aviso(t) { const a = $("aviso"); a.textContent = t; a.hidden = false; }
+
+/* ---------- foto ---------- */
+function quitarFoto() { foto = null; $("prev").style.display = "none"; $("file").value = ""; }
+$("quitar").onclick = quitarFoto;
+$("cam").onclick = () => $("file").click();
+$("file").onchange = () => {
+  const b = $("file").files[0]; if (!b) return;
+  const lim = limites?.images;
+  if (lim && b.size > lim.maxInputBytes) { sysm("Esa foto es muy pesada. Prueba con otra."); return; }
+  const r = new FileReader();
+  r.onload = () => { foto = { blob: b, url: r.result }; $("prevImg").src = r.result; $("prev").style.display = "flex"; $("txt").focus(); };
+  r.readAsDataURL(b);
+};
+
+/* ---------- controles ---------- */
+$("send").onclick = () => enviar($("txt").value);
+$("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar($("txt").value); } });
+$("parar").onclick = () => ctl?.abort();
+$("evVisita").onclick = () => { $("evVisita").disabled = true; setEstado(5); sysm("El técnico marcó la visita como terminada"); evento("El técnico de " + (caso?.responsable?.nombre || "el subcontrato") + " marcó la visita como terminada y subió la foto de cierre. Pregúntale al cliente si quedó resuelto (paso 5)."); };
+$("modo").onchange = () => { fuenteActual = $("modo").value === "local" ? "local" : null; reiniciar(); };
+$("nueva").onclick = reiniciar;
+function reiniciar() {
+  ctl?.abort();
+  turns = []; vivienda = null; proyecto = null; caso = null; horarioElegido = null; nota = null; aprobado = false; estado = -1;
+  if ($("modo").value === "local") fuenteActual = "local"; else if (fuenteActual === "local") fuenteActual = null;
+  $("chat").replaceChildren(); sysm("Los mensajes son una simulación: nada sale a WhatsApp ni a correos reales.");
+  $("log").replaceChildren(); const e = document.createElement("div"); e.className = "empty"; e.textContent = "Todavía nada."; $("log").append(e); logVacio = true;
+  $("memoria").className = "empty"; $("memoria").textContent = "Se carga al primer mensaje.";
+  $("correo").className = "empty"; $("correo").textContent = "Aparece cuando el agente prepara el caso.";
+  $("informe").className = "empty"; $("informe").textContent = "Aparece cuando el cliente responde la encuesta.";
+  $("evVisita").disabled = true; quitarFoto(); setEstado(-1);
+  sugerir(["Hola, me gotea el agua bajo el lavaplatos", "Me sale agua por dentro de la ventana en las mañanas", "Se cayó un pedazo de cerámica del baño"]);
+}
+reiniciar();
+setEstado(-1);
+bloquear(false);
+
+(async () => {
+  const use = (n) => (window.claude && typeof window.claude.use === "function" ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
+  [sample, mcp] = await Promise.all([use("sample"), use("mcp")]);
+  if (!sample) { aviso("Para chatear con el agente, abre esta página dentro de Claude (claude.ai o la app). Fuera de Claude se ve la interfaz pero el agente no responde."); $("send").disabled = true; return; }
+  limites = await sample.limits().catch(() => null);
+  if (!limites?.tools) aviso("Esta vista de Claude no permite que la página use tools, así que el agente no podrá consultar la ficha. Prueba en claude.ai desde el navegador o en la app de escritorio actualizada.");
+  $("cam").disabled = !limites?.images;
+  if (!mcp) { setFuente("local"); fuenteActual = fuenteActual || "local-forzado"; }
+})();
+</script>
+</body></html>

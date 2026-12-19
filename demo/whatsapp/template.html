@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llave por WhatsApp: chat de prueba con el agente</title>
+<meta name="claude:search" content="Simulador de WhatsApp para probar en vivo el agente de postventa Llave: el chat conversa con Claude, que usa las tools de postventa del conector js-chile (o una copia local de los datos), muestra las tools usadas, el correo a la inmobiliaria y el informe de cierre. Edificio Mirador Los Aromos, garantía legal.">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#e9edff;--mute:#a9b3d9;--box:#14204d;--line:#2c3a78;--y:#f7e463;--t:#4fc1c6;--r:#e8452c;--b:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1280px;margin:0 auto;padding:22px 18px 50px}
+h1{font:800 clamp(24px,3.4vw,36px)/1.1 system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+p.lead{color:var(--mute);max-width:80ch;margin:0 0 14px}
+.ctrl{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.ctrl label{font-size:13px;color:var(--mute)}
+.ctrl input,.ctrl select{background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:14px system-ui}
+.ctrl input{width:150px}
+.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.badge.ok{border-color:var(--t);color:var(--t)}.badge.loc{border-color:var(--y);color:var(--y)}
+.note{background:#3a2a10;border-left:4px solid var(--y);padding:9px 13px;border-radius:6px;margin-bottom:12px;font-size:14px}
+.grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.phone{background:#000;border-radius:34px;padding:10px;box-shadow:0 10px 40px #0008;position:relative}
+.scr{background:#efeae2;border-radius:26px;overflow:hidden;height:720px;display:flex;flex-direction:column;position:relative}
+.wtop{background:#075e54;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--y);color:#0b1433;display:grid;place-items:center;font:800 16px system-ui}
+.wtop b{display:block;font-size:15px}.wtop span{font-size:12px;opacity:.85}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:7px 10px 5px;border-radius:9px;font-size:14px;line-height:1.4;color:#111b21;box-shadow:0 1px 1px #0002;white-space:pre-wrap;overflow-wrap:anywhere;animation:in .25s ease}
+.m.a{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.c{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.m .t{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+.m img{display:block;max-width:220px;max-height:220px;border-radius:6px;margin:2px 0 4px}
+.bts{display:flex;flex-direction:column;gap:4px;align-self:flex-start;width:84%}
+.bts button{background:#fff;color:#027eb5;text-align:center;padding:8px;border-radius:8px;font:500 14px system-ui;box-shadow:0 1px 1px #0002;border:0;cursor:pointer}
+.bts button:disabled{color:#8aa;cursor:default}
+.bts button.on{background:#027eb5;color:#fff}
+.sysm{align-self:center;background:#ffeecd;color:#54656f;font-size:12px;padding:4px 10px;border-radius:7px;text-align:center;max-width:90%}
+.typing{align-self:flex-start;background:#fff;color:#667781;font-size:13px;padding:7px 12px;border-radius:9px;box-shadow:0 1px 1px #0002}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8696a0;margin-right:3px;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.25}}
+.wbot{background:#f0f2f5;padding:8px;display:flex;gap:6px;align-items:flex-end}
+.wbot textarea{flex:1;resize:none;border:0;border-radius:20px;padding:9px 14px;font:14px system-ui;color:#111b21;background:#fff;max-height:110px;outline:none}
+.ib{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;flex:none;font-size:18px}
+.ib.cam{background:transparent;color:#54656f}.ib.send{background:#00a884;color:#fff}
+.ib:disabled{opacity:.4;cursor:default}
+.prev{display:none;align-items:center;gap:8px;background:#f0f2f5;padding:6px 10px 0;color:#54656f;font-size:12px}
+.prev img{height:46px;border-radius:5px}.prev button{border:0;background:none;color:#e8452c;cursor:pointer;font-size:12px}
+.sugs{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 0;background:#f0f2f5}
+.sugs button{flex:none;border:1px solid #c9d3d8;background:#fff;color:#075e54;border-radius:999px;padding:5px 10px;font:12px system-ui;cursor:pointer}
+.sheet{position:absolute;inset:0;background:#0007;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet div.in{background:#fff;color:#111b21;width:100%;border-radius:16px 16px 0 0;padding:12px 0 8px;max-height:70%;overflow-y:auto}
+.sheet h3{margin:0 16px 8px;font-size:15px}
+.sheet button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #eee;background:#fff;padding:12px 16px;font:15px system-ui;color:#111b21;cursor:pointer}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.panel{background:var(--box);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.panel h2{font:800 17px system-ui;margin:0 0 10px}
+.panel h2 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.states{display:flex;flex-wrap:wrap;gap:6px}
+.states span{font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.states span.done{background:#1d3a6b;color:var(--ink);border-color:#1d3a6b}
+.states span.now{background:var(--t);color:#0b1433;border-color:var(--t);font-weight:600}
+.log{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.log details{background:#0e1838;border-left:3px solid var(--t);padding:6px 9px;border-radius:4px}
+.log details.run{border-left-color:var(--y)}.log details.x{border-left-color:var(--r)}
+.log summary{cursor:pointer}.log pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:var(--mute);max-height:220px;overflow:auto}
+.mem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:13px}
+.mem div{background:#0e1838;padding:7px 9px;border-radius:5px}.mem b{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.mail{background:#fff;color:#1a1f36;border-radius:10px;padding:16px 18px;font-size:14px;animation:in .3s}
+.mail .hd{color:#5a6280;font-size:13px;border-bottom:1px solid #e3e6f0;padding-bottom:8px;margin-bottom:10px}
+.mail .hd b{color:#1a1f36}
+.mail pre{white-space:pre-wrap;font:14px/1.5 system-ui;margin:0 0 8px}
+.mail .bt{display:inline-block;background:#3b4fd8;color:#fff;padding:7px 13px;border-radius:6px;font:600 14px system-ui;margin:6px 8px 0 0;border:0;cursor:pointer}
+.mail .bt.o{background:#fff;color:#3b4fd8;border:1px solid #3b4fd8}
+.mail .bt:disabled{opacity:.45;cursor:default}
+.mail table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.mail td{border-top:1px solid #e3e6f0;padding:5px 6px;vertical-align:top}.mail td:first-child{color:#5a6280;width:38%}
+.empty{color:var(--mute);font-size:14px}
+.evs{display:flex;flex-wrap:wrap;gap:8px}
+ol.hp{margin:0;padding-left:20px;color:var(--mute);font-size:14px}ol.hp li{margin-bottom:4px}ol.hp b{color:var(--ink)}
+</style></head><body><main>
+<h1>Llave por WhatsApp: chat de prueba</h1>
+<p class="lead">Escribe como si fueras el propietario. El agente es Claude con las instrucciones de Llave y usa las tools de postventa del conector js-chile. A la derecha ves qué tools usó, el correo que le llegaría a la inmobiliaria y el informe de cierre. Nada se envía de verdad.</p>
+<div id="aviso" class="note" hidden></div>
+<div class="ctrl">
+  <label for="tel">Teléfono del cliente</label><input id="tel" value="+56900000804" autocomplete="off">
+  <label for="modo">Datos</label>
+  <select id="modo"><option value="auto">Conector js-chile (si está)</option><option value="local">Copia local de los datos</option></select>
+  <span id="fuente" class="badge">sin consultar</span>
+  <button class="btn sec" id="nueva">Nueva conversación</button>
+</div>
+<div class="grid">
+<div class="phone"><div class="scr">
+  <div class="wtop"><div class="av">L</div><div><b>Postventa Aromos · Llave</b><span id="estadoWa">en línea</span></div></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="sugs" id="sugs"></div>
+  <div class="prev" id="prev"><img id="prevImg" alt="Foto adjunta"><span>Foto lista para enviar</span><button id="quitar">Quitar</button></div>
+  <div class="wbot">
+    <button class="ib cam" id="cam" title="Adjuntar foto" aria-label="Adjuntar foto">📷</button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <textarea id="txt" rows="1" placeholder="Mensaje"></textarea>
+    <button class="ib send" id="send" title="Enviar" aria-label="Enviar">➤</button>
+  </div>
+  <div class="sheet" id="sheet"><div class="in"><h3 id="sheetT"></h3><div id="sheetL"></div></div></div>
+</div></div>
+<div>
+  <div class="panel"><h2>Estado del caso</h2><div class="states" id="states"></div></div>
+  <div class="panel"><h2>Simular lo que pasa fuera del chat</h2>
+    <div class="evs">
+      <button class="btn sec" id="evVisita" disabled>El técnico terminó la visita</button>
+      <button class="btn sec" id="parar" disabled>Detener respuesta</button>
+    </div>
+    <p class="empty" style="margin:8px 0 0">La aprobación de la inmobiliaria se hace con los botones del correo, más abajo.</p>
+  </div>
+  <div class="panel"><h2>Memoria del cliente<small>buscar_vivienda</small></h2><div id="memoria" class="empty">Se carga al primer mensaje.</div></div>
+  <div class="panel"><h2>Tools que usó el agente</h2><div class="log" id="log"><div class="empty">Todavía nada.</div></div></div>
+  <div class="panel"><h2>Correo a la inmobiliaria<small>encargado y gerente de postventa</small></h2><div id="correo" class="empty">Aparece cuando el agente prepara el caso.</div></div>
+  <div class="panel"><h2>Informe de cierre</h2><div id="informe" class="empty">Aparece cuando el cliente responde la encuesta.</div></div>
+  <div class="panel"><h2>Camino feliz</h2><ol class="hp">
+    <li><b>Toca la sugerencia</b> "Hola, me gotea el agua bajo el lavaplatos" (o escríbelo).</li>
+    <li>Llave te saluda por tu nombre y pide una foto y desde cuándo pasa. <b>Adjunta una foto</b> con 📷 (cualquiera sirve) o responde sin foto.</li>
+    <li>Llave revisa la ficha, la garantía y el responsable, y te ofrece <b>3 horarios</b> como botones. Elige uno.</li>
+    <li>A la derecha aparece el <b>correo a la inmobiliaria</b>. Toca <b>Aprobar y enviar orden</b>.</li>
+    <li>Llave te confirma la visita. Toca <b>El técnico terminó la visita</b>.</li>
+    <li>Responde <b>Sí, quedó bien</b> y elige tu nota en la lista. Se genera el <b>informe de cierre</b>.</li>
+  </ol></div>
+</div>
+</div>
+</main>
+<script type="application/json" id="edificio">__EDIFICIO__</script>
+<script type="application/json" id="kbmd">__KB__</script>
+<script>
+__ENGINE__
+</script>
+<script>
+"use strict";
+const SERVER = "Samuel-angulo MCP";
+const $ = (id) => document.getElementById(id);
+const ED = JSON.parse($("edificio").textContent);
+const PV = crearPostventa(ED);
+const KB = JSON.parse($("kbmd").textContent).flatMap((d) =>
+  d.texto.split(/\n(?=# )/).map((s) => ({ doc: d.titulo, texto: s.trim() })).filter((s) => s.texto.length > 40));
+
+/* ---------- datos: conector o copia local ---------- */
+let mcp = null, sample = null, limites = null, fuenteActual = null;
+const NO_CONECTOR = ["not_in_manifest", "server_not_connected", "server_not_found", "not_granted", "capability_disabled", "capability_removed", "blocked_by_policy", "needs_reauth", "selection_required", "consent_required", "self_only"];
+function setFuente(f) {
+  fuenteActual = f;
+  const b = $("fuente");
+  b.textContent = f === "conector" ? "Conector js-chile en vivo" : "Copia local (mismos datos del repo)";
+  b.className = "badge " + (f === "conector" ? "ok" : "loc");
+}
+const LOCAL = {
+  postventa_proyecto: () => ED.proyecto,
+  postventa_buscar_vivienda: (a) => PV.buscarVivienda(a) || err("No encontré una vivienda con ese teléfono o depto; pide edificio y número de depto"),
+  postventa_ficha_depto: (a) => PV.fichaDepto(String(a.depto), a.recinto) || err("No encontré el depto " + a.depto),
+  postventa_consultar_cobertura: (a) => PV.consultarCobertura(String(a.depto), String(a.partida), a.fecha),
+  postventa_buscar_responsable: (a) => PV.buscarResponsable(String(a.partida)) || err("No encontré la partida " + a.partida),
+  postventa_valorizar_reparacion: (a) => PV.valorizar(String(a.partida), Number(a.cantidad)) || err("No encontré la partida " + a.partida),
+  postventa_horarios_disponibles: (a) => PV.horarios(String(a.subcontrato), a.desde) || err("No encontré el subcontrato " + a.subcontrato),
+  postventa_preparar_caso: (a) => PV.prepararCaso(a),
+  conocimiento_buscar: (a) => buscarKB(String(a.consulta || ""), Number(a.limite) || 3),
+};
+function err(m) { throw new Error(m); }
+function normKB(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function buscarKB(q, n) {
+  const ts = normKB(q).split(/\W+/).filter((t) => t.length > 3);
+  return KB.map((s) => { const x = normKB(s.texto); return { s, p: ts.reduce((a, t) => a + (x.includes(t) ? 1 : 0), 0) }; })
+    .filter((r) => r.p > 0).sort((a, b) => b.p - a.p).slice(0, n)
+    .map((r) => ({ documento: r.s.doc, fragmento: r.s.texto.slice(0, 900) }));
+}
+async function backend(tool, input) {
+  if ($("modo").value !== "local" && mcp && fuenteActual !== "local-forzado") {
+    try {
+      const r = await mcp.callTool(SERVER, tool, input);
+      setFuente("conector");
+      let p = r.payload;
+      if (typeof p === "string") { try { p = JSON.parse(p); } catch {} }
+      return p;
+    } catch (e) {
+      if (e && e.code === "tool_error") throw new Error(e.message || "La tool respondió con error");
+      if (!(e && NO_CONECTOR.includes(e.code))) throw new Error("Conector: " + ((e && e.message) || "error"));
+      fuenteActual = "local-forzado";
+      logSys("El conector js-chile no está disponible aquí (" + e.code + "). Sigo con la copia local de los datos.");
+    }
+  }
+  setFuente("local");
+  if (fuenteActual !== "local") fuenteActual = "local-forzado";
+  return LOCAL[tool](input);
+}
+
+/* ---------- tools que ve el agente ---------- */
+const S = (props, req) => ({ type: "object", properties: props, required: req || [] });
+const str = (d) => ({ type: "string", description: d });
+const TOOLS = [
+  ["postventa_ficha_depto", "Ficha del depto sacada de los planos: recintos y en cada uno los elementos con su partida del presupuesto, categoría legal y subcontrato. Úsala para diagnosticar qué elemento falló.", S({ depto: str('Depto, ej. "804"'), recinto: str('Opcional: "Cocina", "Baño 1", "Baño 2", "Dormitorio 1", "Estar-Comedor", "Acceso/Logia"') }, ["depto"])],
+  ["postventa_consultar_cobertura", "Aplica la garantía legal (art. 18 LGUC) a una partida del depto: plazo, desde cuándo corre, vencimiento, si está cubierto y quién ejecuta. Nunca calcules plazos a mano.", S({ depto: str("Depto"), partida: str('Ítem ("5.1") o elemento ("ventana")') }, ["depto", "partida"])],
+  ["postventa_buscar_responsable", "Subcontrato que ejecutó la partida (id, nombre, contacto) y su historial de casos.", S({ partida: str('Ítem ("5.1") o elemento') }, ["partida"])],
+  ["postventa_horarios_disponibles", "Tres bloques de visita del subcontrato para ofrecerlos como botones.", S({ subcontrato: str('ID, ej. "S02"') }, ["subcontrato"])],
+  ["postventa_preparar_caso", "Arma el caso completo: resumen, cobertura, responsable, valorización y el borrador del correo a la inmobiliaria para que lo apruebe. No envía nada.", S({ depto: str("Depto"), descripcion: str("Falla en pocas palabras"), partida: str("Ítem o elemento"), recinto: str("Recinto"), cantidad: { type: "number", description: "Cantidad a reparar (opcional)" } }, ["depto", "descripcion", "partida"])],
+  ["conocimiento_buscar", "Busca en el manual del propietario y la guía de garantía legal. Úsala si parece uso o mantención (condensación, ventilación, golpes).", S({ consulta: str("Qué buscar"), limite: { type: "number" } }, ["consulta"])],
+];
+function toolsParaAgente(signal) {
+  return TOOLS.map(([name, description, inputSchema]) => ({
+    name, description, inputSchema,
+    async execute(input) {
+      const row = logTool(name, input);
+      try {
+        if (signal.aborted) throw new Error("cancelado");
+        const out = await backend(name, input || {});
+        row.done(out);
+        alUsarTool(name, input || {}, out);
+        const s = JSON.stringify(out);
+        return s.length > 30000 ? s.slice(0, 30000) : out;
+      } catch (e) { row.fail(e.message); throw e; }
+    },
+  }));
+}
+
+/* ---------- estado ---------- */
+const ESTADOS = ["recibido", "diagnosticado", "cobertura", "agendado", "aprobado", "en visita", "cerrado", "encuestado"];
+let estado = -1, turns = [], vivienda = null, proyecto = null, ocupado = false, ctl = null;
+let foto = null, caso = null, horarioElegido = null, nota = null, aprobado = false;
+function setEstado(i) {
+  estado = Math.max(estado, i);
+  $("states").replaceChildren(...ESTADOS.map((s, k) => { const e = document.createElement("span"); e.textContent = s; if (k < estado) e.className = "done"; if (k === estado) e.className = "now"; return e; }));
+}
+function alUsarTool(name, input, out) {
+  if (name === "postventa_ficha_depto" || name === "conocimiento_buscar") setEstado(1);
+  if (name === "postventa_consultar_cobertura" || name === "postventa_buscar_responsable") setEstado(2);
+  if (name === "postventa_preparar_caso") { caso = out; setEstado(3); mostrarCorreo(); }
+}
+
+/* ---------- UI del chat ---------- */
+const hora = () => new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+function conNegritas(el, texto) {
+  texto.split(/(\*[^*\n]+\*)/).forEach((p) => {
+    if (/^\*[^*\n]+\*$/.test(p)) { const b = document.createElement("b"); b.textContent = p.slice(1, -1); el.append(b); }
+    else el.append(document.createTextNode(p));
+  });
+}
+function burbuja(lado, texto, imgUrl) {
+  const m = document.createElement("div"); m.className = "m " + lado;
+  if (imgUrl) { const i = document.createElement("img"); i.src = imgUrl; i.alt = "Foto enviada"; m.append(i); }
+  if (texto) conNegritas(m, texto);
+  const t = document.createElement("span"); t.className = "t"; t.textContent = hora() + (lado === "c" ? " ✓✓" : ""); m.append(t);
+  $("chat").append(m); scroll(); return m;
+}
+function sysm(texto) { const d = document.createElement("div"); d.className = "sysm"; d.textContent = texto; $("chat").append(d); scroll(); }
+function scroll() { const c = $("chat"); c.scrollTop = c.scrollHeight; }
+function opciones(tipo, items, titulo) {
+  const w = document.createElement("div"); w.className = "bts";
+  if (tipo === "botones") {
+    items.slice(0, 3).forEach((it) => {
+      const b = document.createElement("button"); b.textContent = it;
+      b.onclick = () => { if (ocupado) return; w.querySelectorAll("button").forEach((x) => (x.disabled = true)); b.className = "on"; enviar(it); };
+      w.append(b);
+    });
+  } else {
+    const b = document.createElement("button"); b.textContent = "☰ " + (titulo || "Ver opciones");
+    b.onclick = () => abrirLista(titulo, items.slice(0, 10), (it) => { b.disabled = true; b.textContent = "☰ " + it; enviar(it); });
+    w.append(b);
+  }
+  $("chat").append(w); scroll();
+}
+function abrirLista(titulo, items, cb) {
+  $("sheetT").textContent = titulo || "Elige una opción";
+  $("sheetL").replaceChildren(...items.map((it) => { const b = document.createElement("button"); b.textContent = it; b.onclick = () => { $("sheet").classList.remove("open"); cb(it); }; return b; }));
+  $("sheet").classList.add("open");
+}
+$("sheet").onclick = (e) => { if (e.target.id === "sheet") $("sheet").classList.remove("open"); };
+function sugerir(lista) {
+  $("sugs").replaceChildren(...lista.map((s) => { const b = document.createElement("button"); b.textContent = s; b.onclick = () => { if (!ocupado) enviar(s); }; return b; }));
+}
+
+/* ---------- panel ---------- */
+let logVacio = true;
+function logTool(name, input) {
+  if (logVacio) { $("log").replaceChildren(); logVacio = false; }
+  const d = document.createElement("details"); d.className = "run";
+  const s = document.createElement("summary"); s.textContent = "⏳ " + name + " " + JSON.stringify(input || {});
+  const pre = document.createElement("pre"); pre.textContent = "esperando respuesta…";
+  d.append(s, pre); $("log").append(d); $("log").scrollTop = $("log").scrollHeight;
+  return {
+    done(out) { d.className = ""; s.textContent = "✓ " + name + " " + JSON.stringify(input || {}); pre.textContent = JSON.stringify(out, null, 1); },
+    fail(m) { d.className = "x"; s.textContent = "✗ " + name + " " + JSON.stringify(input || {}); pre.textContent = m; },
+  };
+}
+function logSys(m) {
+  if (logVacio) { $("log").replaceChildren(); logVacio = false; }
+  const d = document.createElement("details"); d.className = "x"; const s = document.createElement("summary"); s.textContent = "ℹ " + m; d.append(s); $("log").append(d);
+}
+function memoria() {
+  if (!vivienda) { $("memoria").textContent = "No encontré ese teléfono en el edificio."; $("memoria").className = "empty"; return; }
+  const v = vivienda, f = [["Propietario", v.propietario?.nombre], ["Depto", v.depto + " · piso " + v.piso + " · fachada " + v.fachada], ["Tipología", v.tipologia + " · " + v.m2_eje + " m²"], ["Recepción final", v.recepcion_final], ["Escritura", v.escritura], ["Inscripción CBR", v.inscripcion_cbr], ["Casos previos", String((v.casos_previos || []).length)], ["Hoy (demo)", proyecto?.fecha_demo || "-"]];
+  $("memoria").className = "mem";
+  $("memoria").replaceChildren(...f.map(([k, x]) => { const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = k; d.append(b, document.createTextNode(x ?? "-")); return d; }));
+}
+function mostrarCorreo() {
+  const c = caso?.borrador_correo_inmobiliaria; if (!c) return;
+  const w = document.createElement("div"); w.className = "mail";
+  const hd = document.createElement("div"); hd.className = "hd";
+  const linea = (k, v) => { const p = document.createElement("div"); const b = document.createElement("b"); b.textContent = k + " "; p.append(b, document.createTextNode(v)); return p; };
+  hd.append(linea("De:", "Llave <postventa@llave.demo>"), linea("Para:", "Encargado de postventa · CC gerente de postventa"), linea("Asunto:", c.asunto));
+  const pre = document.createElement("pre"); pre.textContent = c.cuerpo + (horarioElegido ? "\nHorario elegido por el cliente: " + horarioElegido : "") + (caso.valorizacion ? "\nValorización para recupero: " + caso.valorizacion.total_uf + " UF (" + fmtClp(caso.valorizacion.total_clp) + ")" : "");
+  const bs = document.createElement("div");
+  (c.botones || ["Aprobar y enviar orden", "Cambiar algo"]).forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "bt" + (i ? " o" : ""); b.textContent = t;
+    b.onclick = () => { bs.querySelectorAll("button").forEach((x) => (x.disabled = true)); i === 0 ? aprobar() : evento("El encargado de postventa pidió revisar el caso antes de aprobar (botón «" + t + "»). Dile al cliente con calma que una persona del equipo revisará su caso hoy y lo contactará."); };
+    bs.append(b);
+  });
+  w.append(hd, pre, bs); $("correo").className = ""; $("correo").replaceChildren(w);
+}
+const fmtClp = (n) => "$" + Number(n || 0).toLocaleString("es-CL");
+function aprobar() {
+  aprobado = true; setEstado(4); $("evVisita").disabled = false;
+  sysm("La inmobiliaria aprobó la orden desde el correo");
+  evento("El encargado de postventa aprobó la orden desde el correo. La orden de trabajo se envió a " + (caso?.responsable?.nombre || "el subcontrato") + (horarioElegido ? " para el bloque «" + horarioElegido + "»" : "") + ". Confírmale la visita al cliente en un mensaje corto: quién va, cuándo, y que te avise si no puede.");
+}
+function informe() {
+  const v = vivienda || {}, cb = caso?.cobertura || {}, r = caso?.responsable || {}, val = caso?.valorizacion;
+  const filas = [["Cliente", (v.propietario?.nombre || "-") + " · depto " + (v.depto || "-")], ["Falla", (caso?.resumen?.descripcion || "-") + " (" + (caso?.resumen?.recinto || "-") + ")"], ["Partida", (cb.partida || "-") + " · " + (cb.descripcion || "")], ["Garantía", (cb.plazo || "-") + "; vence " + (cb.vence || "-")], ["Ejecutó la reparación", r.nombre || "-"], ["Visita", horarioElegido || "-"], ["Aprobación", aprobado ? "Aprobado por el encargado desde el correo" : "-"], ["Recupero sugerido", val ? val.total_uf + " UF (" + fmtClp(val.total_clp) + ") a " + (r.nombre || "-") : "Se valoriza con la cantidad que informe el técnico"], ["Conformidad del cliente", "Sí, quedó bien"], ["Nota del cliente", nota || "-"]];
+  const w = document.createElement("div"); w.className = "mail";
+  const hd = document.createElement("div"); hd.className = "hd"; hd.textContent = "Para: encargado y gerente de postventa · Asunto: Caso cerrado · Depto " + (v.depto || "") + " · " + (caso?.resumen?.descripcion || "");
+  const t = document.createElement("table");
+  filas.forEach(([k, x]) => { const tr = t.insertRow(); tr.insertCell().textContent = k; tr.insertCell().textContent = x; });
+  w.append(hd, t); $("informe").className = ""; $("informe").replaceChildren(w);
+}
+
+/* ---------- el agente ---------- */
+function reglas() {
+  const v = vivienda ? JSON.stringify(vivienda) : "NO ENCONTRADO: pide edificio y número de depto";
+  return `Eres Llave, el agente de postventa de Inmobiliaria Aromos SpA (ficticia) para el Edificio Mirador Los Aromos. Esto es una demo: atiendes al propietario por WhatsApp. Principio: no le das más trabajo al equipo de postventa, se lo quitas.
+
+HOY (fecha de la demo): ${proyecto?.fecha_demo || "2030-06-08"}. Usa esa fecha como hoy.
+CLIENTE (ya identificado por su teléfono con postventa_buscar_vivienda, no lo vuelvas a buscar): ${v}
+
+CÓMO ESCRIBIR
+- Español de Chile, cálido y breve (máximo 70 palabras por mensaje). Es WhatsApp: sin títulos ni tablas ni markdown; para resaltar usa *así*. Máximo un emoji.
+- Un mensaje = un paso; termina con el siguiente paso o una pregunta.
+- No escribas nada antes de usar tools: primero usa las tools y después escribe SOLO el mensaje para el cliente.
+- Si ofreces opciones, la última línea del mensaje debe ser exactamente una de estas:
+  [BOTONES] opción 1 | opción 2 | opción 3      (máximo 3 opciones, cada una de máximo 20 caracteres)
+  [LISTA] Texto del botón | opción 1 | opción 2 | ...   (hasta 10 opciones)
+- Fechas en formato corto en español, por ejemplo "lun 10 jun, 15:00-17:00".
+
+CAMINO DEL CASO
+1. Primer mensaje con una falla: saluda por el nombre, muestra que entendiste y pide en UN mensaje una foto y desde cuándo pasa (y el recinto si no está claro). Si el cliente no tiene foto, sigue igual.
+2. Con la información: usa postventa_ficha_depto con el recinto para elegir la partida del elemento que falla; luego postventa_consultar_cobertura y postventa_buscar_responsable; si está cubierto, postventa_horarios_disponibles con el id del subcontrato. Escríbele en 2 o 3 líneas qué viste en la foto (si hay), que está cubierto por la garantía de qué y hasta cuándo, y quién irá. Ofrece los 3 horarios como [BOTONES].
+3. Cuando elija horario: usa postventa_preparar_caso (depto, descripción corta, partida, recinto). Dile que dejaste la visita reservada y que la inmobiliaria la confirma en minutos. Sin opciones.
+4. Los mensajes que empiezan con [SISTEMA] son avisos internos, no del cliente; reacciona escribiéndole al cliente lo que corresponde.
+5. Tras la visita: pregunta si quedó resuelto con [BOTONES] Sí, quedó bien | Sigue el problema
+6. Si quedó bien: pide nota con [LISTA] Elegir nota (1 a 5) | 5 · Excelente | 4 · Buena | 3 · Regular | 2 · Mala | 1 · Muy mala
+7. Con la nota: agradece y cierra en una línea. Si la nota es 1 o 2, di que una persona del equipo lo llamará. Si sigue el problema, reabre con prioridad y di que una persona lo llamará hoy.
+
+REGLAS
+- Para cobertura usa solo postventa_consultar_cobertura; nunca calcules plazos a mano. Explica el plazo con la fecha desde la que corre.
+- Si es uso o mantención (condensación, falta de ventilación, golpes), responde con el manual (conocimiento_buscar) y cierra sin visita.
+- No inventes cifras, nombres, fechas ni horarios: todo sale de las tools.
+- Emergencia de agua, gas o electricidad: primero dile que cierre la llave de paso o baje el automático.
+- No hables de UF, valorizaciones ni cobros al subcontrato con el cliente.
+- Si amenaza con demanda o SERNAC, o discute una cobertura vencida, di que lo llamará una persona del equipo.`;
+}
+function parsear(texto) {
+  const lineas = texto.trim().split("\n");
+  let tipo = null, items = [], titulo = "";
+  for (let i = lineas.length - 1; i >= Math.max(0, lineas.length - 3); i--) {
+    const m = lineas[i].match(/^\s*\[(BOTONES|LISTA)\]\s*(.+)$/i);
+    if (m) {
+      const partes = m[2].split("|").map((s) => s.trim()).filter(Boolean);
+      tipo = m[1].toUpperCase() === "BOTONES" ? "botones" : "lista";
+      if (tipo === "lista") { titulo = partes.shift() || "Ver opciones"; }
+      items = partes; lineas.splice(i, 1); break;
+    }
+  }
+  return { cuerpo: lineas.join("\n").trim(), tipo, items, titulo };
+}
+function typing(on) {
+  let t = $("typingEl");
+  if (on && !t) { t = document.createElement("div"); t.id = "typingEl"; t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i> escribiendo"; $("chat").append(t); scroll(); }
+  if (!on && t) t.remove();
+  $("estadoWa").textContent = on ? "escribiendo…" : "en línea";
+}
+function bloquear(on) { ocupado = on; $("send").disabled = on; $("cam").disabled = on || !limites?.images; $("parar").disabled = !on; }
+
+async function enviar(texto, esEvento) {
+  texto = (texto || "").trim();
+  if (ocupado || (!texto && !foto)) return;
+  if (!sample) { aviso("El chat necesita abrirse dentro de Claude (claude.ai o la app) para poder hablar con el agente."); return; }
+  const f = foto; quitarFoto();
+  if (!esEvento) {
+    burbuja("c", texto, f?.url);
+    $("txt").value = ""; sugerir([]);
+    if (estado < 0) setEstado(0);
+    if (/^s[ií],? qued/i.test(texto)) setEstado(6);
+    if (/^[1-5] ·/.test(texto)) { nota = texto; setEstado(7); informe(); }
+    if (/^sigue el problema/i.test(texto)) { sysm("Caso reabierto con prioridad"); }
+    if (horarioCandidato(texto)) horarioElegido = texto;
+  }
+  bloquear(true); typing(true);
+  try {
+    if (!proyecto) {
+      try { proyecto = await backend("postventa_proyecto", {}); } catch { proyecto = ED.proyecto; }
+      try { vivienda = await backend("postventa_buscar_vivienda", { telefono: $("tel").value }); } catch { vivienda = null; }
+      memoria();
+    }
+    const contenido = esEvento ? "[SISTEMA] " + texto : (texto || "(sin texto)") + (f ? "\n(El cliente adjuntó una foto; la ves en este mensaje.)" : "");
+    turns.push({ role: "user", content: contenido });
+    while (turns.length > 24) turns.splice(0, 2);
+    ctl = new AbortController();
+    const opts = { signal: ctl.signal, tools: toolsParaAgente(ctl.signal) };
+    if (f) opts.images = [f.blob];
+    const entrada = [{ role: "user", content: reglas() }, { role: "assistant", content: "Entendido. Atiendo al cliente por WhatsApp siguiendo esas reglas." }, ...turns];
+    const { text } = await sample(entrada, opts);
+    const final = ultimaRonda(text);
+    turns.push({ role: "assistant", content: final });
+    const p = parsear(final);
+    typing(false);
+    if (p.cuerpo) burbuja("a", p.cuerpo);
+    if (p.tipo && p.items.length) opciones(p.tipo, p.items, p.titulo);
+  } catch (e) {
+    typing(false);
+    turns.pop();
+    const c = e && e.code;
+    if (c === "cancelled") sysm("Respuesta detenida");
+    else if (c === "not_granted" || c === "sampling_disabled" || c === "not_declared") aviso("No hay permiso para usar Claude desde esta página. Recárgala y acepta el permiso para probar el chat.");
+    else if (c === "rate_limited") sysm("Demasiadas consultas seguidas. Espera un momento y vuelve a enviar.");
+    else if (c === "tools_unavailable") aviso("Esta app de Claude no permite que la página use tools. Prueba en claude.ai desde el navegador o en la app de escritorio actualizada.");
+    else if (c === "images_unavailable" || c === "image_rejected") sysm("No pude enviar la foto. Prueba con otra o envía solo el texto.");
+    else sysm("No pude responder (" + (c || "error") + "). Vuelve a enviar el mensaje.");
+  } finally { bloquear(false); ctl = null; }
+}
+function ultimaRonda(t) {
+  // Con tools, el texto trae todas las rondas separadas por una línea en blanco; si el modelo narró antes de usar tools, nos quedamos con lo que viene después.
+  const partes = t.split(/\n\s*\n/);
+  if (partes.length > 1 && /^(voy a|déjame|reviso|consulto|un momento)/i.test(partes[0].trim()) ) return partes.slice(1).join("\n\n");
+  return t;
+}
+function horarioCandidato(t) { return /\d{1,2}[:.]\d{2}/.test(t) && /(lun|mar|mi[eé]|jue|vie|s[aá]b|\d{4}-\d{2}-\d{2}|jun|jul)/i.test(t); }
+function evento(t) { enviar(t, true); }
+function aviso(t) { const a = $("aviso"); a.textContent = t; a.hidden = false; }
+
+/* ---------- foto ---------- */
+function quitarFoto() { foto = null; $("prev").style.display = "none"; $("file").value = ""; }
+$("quitar").onclick = quitarFoto;
+$("cam").onclick = () => $("file").click();
+$("file").onchange = () => {
+  const b = $("file").files[0]; if (!b) return;
+  const lim = limites?.images;
+  if (lim && b.size > lim.maxInputBytes) { sysm("Esa foto es muy pesada. Prueba con otra."); return; }
+  const r = new FileReader();
+  r.onload = () => { foto = { blob: b, url: r.result }; $("prevImg").src = r.result; $("prev").style.display = "flex"; $("txt").focus(); };
+  r.readAsDataURL(b);
+};
+
+/* ---------- controles ---------- */
+$("send").onclick = () => enviar($("txt").value);
+$("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar($("txt").value); } });
+$("parar").onclick = () => ctl?.abort();
+$("evVisita").onclick = () => { $("evVisita").disabled = true; setEstado(5); sysm("El técnico marcó la visita como terminada"); evento("El técnico de " + (caso?.responsable?.nombre || "el subcontrato") + " marcó la visita como terminada y subió la foto de cierre. Pregúntale al cliente si quedó resuelto (paso 5)."); };
+$("modo").onchange = () => { fuenteActual = $("modo").value === "local" ? "local" : null; reiniciar(); };
+$("nueva").onclick = reiniciar;
+function reiniciar() {
+  ctl?.abort();
+  turns = []; vivienda = null; proyecto = null; caso = null; horarioElegido = null; nota = null; aprobado = false; estado = -1;
+  if ($("modo").value === "local") fuenteActual = "local"; else if (fuenteActual === "local") fuenteActual = null;
+  $("chat").replaceChildren(); sysm("Los mensajes son una simulación: nada sale a WhatsApp ni a correos reales.");
+  $("log").replaceChildren(); const e = document.createElement("div"); e.className = "empty"; e.textContent = "Todavía nada."; $("log").append(e); logVacio = true;
+  $("memoria").className = "empty"; $("memoria").textContent = "Se carga al primer mensaje.";
+  $("correo").className = "empty"; $("correo").textContent = "Aparece cuando el agente prepara el caso.";
+  $("informe").className = "empty"; $("informe").textContent = "Aparece cuando el cliente responde la encuesta.";
+  $("evVisita").disabled = true; quitarFoto(); setEstado(-1);
+  sugerir(["Hola, me gotea el agua bajo el lavaplatos", "Me sale agua por dentro de la ventana en las mañanas", "Se cayó un pedazo de cerámica del baño"]);
+}
+reiniciar();
+setEstado(-1);
+bloquear(false);
+
+(async () => {
+  const use = (n) => (window.claude && typeof window.claude.use === "function" ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
+  [sample, mcp] = await Promise.all([use("sample"), use("mcp")]);
+  if (!sample) { aviso("Para chatear con el agente, abre esta página dentro de Claude (claude.ai o la app). Fuera de Claude se ve la interfaz pero el agente no responde."); $("send").disabled = true; return; }
+  limites = await sample.limits().catch(() => null);
+  if (!limites?.tools) aviso("Esta vista de Claude no permite que la página use tools, así que el agente no podrá consultar la ficha. Prueba en claude.ai desde el navegador o en la app de escritorio actualizada.");
+  $("cam").disabled = !limites?.images;
+  if (!mcp) { setFuente("local"); fuenteActual = fuenteActual || "local-forzado"; }
+})();
+</script>
+</body></html>
