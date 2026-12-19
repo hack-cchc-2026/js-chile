@@ -30,23 +30,5 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validar bundle OKF (data/)
-        run: node scripts/okf-check.mjs
-
-      - name: Backend (data/ → KB)
-        working-directory: backend
-        run: npm ci && npm test
-
-      # shortcut: despliega todos los Workers en cada push (son pocos); filtrar por carpeta si crecen.
-      # Los dominios van antes que el gateway, que los llama por Service Binding.
-      - name: Dominio conocimiento
-        working-directory: mcps/conocimiento
-        run: npm ci && npm test && npm run type-check && npm run deploy
-
-      - name: Dominio postventa
-        working-directory: mcps/postventa
-        run: npm ci && npm test && npm run type-check && npm run deploy
-
-      - name: Gateway
-        working-directory: mcps/gateway
-        run: npm ci && npm test && npm run type-check && npm run deploy
+      # Valida data/, corre tests y despliega los dominios de mcps/ y al final el gateway.
+      - run: bash scripts/deploy.sh

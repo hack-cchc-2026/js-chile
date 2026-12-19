@@ -54,7 +54,6 @@ Un **Worker gateway** (`mcps/gateway`, desplegado como `js-chile-mcp`) es el ún
 3. En `mcps/gateway/src/upstream.ts`, agrega `<server_id>: "<DOMINIO>"` en `DOMINIOS`. El `server_id` va en kebab-case y **sin guiones bajos**.
 4. En el gateway, corre `npx wrangler types` y `npm run deploy`.
 5. Documenta el dominio en `data/mcps/` y en la tabla de `data/mcps/gateway.md`.
-6. Agrega su paso de deploy en `.github/workflows/deploy.yml`, antes del gateway.
 
 **Reglas:**
 - Escribe descripciones claras en las tools: el modelo elige cuál usar leyéndolas.
@@ -74,7 +73,7 @@ Un **Worker gateway** (`mcps/gateway`, desplegado como `js-chile-mcp`) es el ún
 Cada push a `main` que toque `mcps/`, `data/`, `backend/` o `scripts/` corre en GitHub Actions: `okf-check`, los tests y el type-check, y luego despliega **primero los dominios y después el gateway**. Si algo falla, no se despliega. También se lanza a mano desde la pestaña Actions (`workflow_dispatch`).
 
 - **Secrets del repo** (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (plantilla "Edit Cloudflare Workers") y `CLOUDFLARE_ACCOUNT_ID`.
-- **Dominio nuevo:** agrega su paso en el workflow, antes del paso `Gateway`.
+- **Desplegar a mano:** `scripts/deploy.sh` (lo mismo que corre el workflow). Toma solo cada carpeta de `mcps/`, así que un dominio nuevo no requiere tocar nada.
 - Los secrets de cada Worker siguen en Cloudflare (`wrangler secret put`). El deploy no los toca.
 
 ## Gateway (`mcps/gateway/`)
