@@ -1079,8 +1079,7 @@ bloquear(false);
     mostrar_ficha_depto: "Mantención", mantenciones_del_depto: "Mantención", registrar_mantencion: "Mantención", programar_recordatorio: "Mantención",
   };
   const COL = { MCP: "#22c55e", Local: "#94a3b8", Orquestador: "#FD884C", Recepción: "#7dd3fc", Diagnóstico: "#c4b5fd", Garantía: "#86efac", Agenda: "#fcd34d", Caso: "#f9a8d4", Mantención: "#5eead4", Inmobiliaria: "#ffffff", Contratista: "#fda4af", Claude: "#D3DAE6" };
-  const t0 = performance.now();
-  const reloj = () => { const s = (performance.now() - t0) / 1000; return String(Math.floor(s / 60)).padStart(2, "0") + ":" + (s % 60).toFixed(1).padStart(4, "0"); };
+  const reloj = () => { const d = new Date(); return d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + "." + String(d.getMilliseconds()).padStart(3, "0"); };
   const caja = $("agLog");
   function linea(agente, texto, detalle, cls) {
     const d = document.createElement(detalle ? "details" : "div"); d.className = "ag " + (cls || "");
