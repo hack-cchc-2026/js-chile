@@ -24,7 +24,7 @@ El gateway es un **MCP Server Portal** de Cloudflare (Zero Trust): un único end
                      │ MCP (Streamable HTTP) + OAuth de Cloudflare Access
                      ▼
  MCP SERVER PORTAL  https://mcp.samuelangulo.com/mcp   (Zero Trust › Access controls › MCP Portals)
-   · Login: Access, solo la lista de correos del equipo (policy en el portal y en cada servidor)
+   · Login: Access con GitHub; solo entran los correos de la lista (policy en el portal y en cada servidor)
    · Catálogo: junta tools con prefijo {server_id}_  ·  Logs de cada llamada a tool
                      │ Authorization: Bearer <PORTAL_TOKEN de cada Worker>
         ┌────────────┴─────────────┬──────────────────────────┐
@@ -36,7 +36,7 @@ El gateway es un **MCP Server Portal** de Cloudflare (Zero Trust): un único end
 ```
 
 **Flujo de una petición:**
-1. El cliente se conecta al portal, y Access le pide login. Solo entran los correos de la lista.
+1. El cliente se conecta al portal y Access pide iniciar sesión con GitHub. Solo entran los correos de la lista, que tienen que ser el correo de la cuenta de GitHub.
 2. `tools/list` devuelve las tools de todos los servidores, cada una con el prefijo de su servidor (`conocimiento_buscar`).
 3. El modelo elige una tool, y el portal la reenvía al Worker de ese dominio con su token Bearer.
 4. El Worker responde, y el portal registra la llamada en sus logs.
@@ -64,8 +64,11 @@ Portal: **`https://mcp.samuelangulo.com/mcp`** (portal ID `js-chile`). Conectar:
 La sesión de Wrangler no tiene permisos de Access ni de DNS, así que el portal se crea a mano desde el dashboard: [docs](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/).
 
 1. **Zero Trust:** activarlo si no está activo y elegir el team name.
-2. **Login:** en *Settings › Authentication*, activar **One-time PIN** (código por correo), o GitHub o Google si se prefiere.
-3. **Política reutilizable:** en *Access controls › Policies*, crear "Equipo JS Chile" con Action **Allow** e Include **Emails** con la lista de correos del equipo.
+2. **Login con GitHub:**
+   - Crear una OAuth App en GitHub con callback `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`. El team domain está en *Zero Trust › Settings*.
+   - En *Zero Trust › Integrations › Identity providers › Add › GitHub*, pegar el Client ID y el secret, y probarlo con **Test**.
+   - En la aplicación de Access del portal (*Access controls › Applications*), dejar solo **GitHub** en *Login methods*.
+3. **Política reutilizable:** en *Access controls › Policies*, crear "Equipo JS Chile" con Action **Allow** e Include **Emails** con la lista de correos del equipo. Cada correo tiene que ser el que GitHub entrega para esa cuenta. Para dar acceso a alguien, se agrega su correo aquí; no hay que tocar código.
 4. **Servidor:** en *Access controls › MCP Portals › MCP servers › Add*:
    - Server ID: `conocimiento`
    - URL: `https://js-chile-conocimiento.samuel-angulo.workers.dev/mcp`

@@ -10,10 +10,10 @@ sources:
   - { id: cf-portals, resource: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/, title: Cloudflare MCP server portals }
 # Extensiones del equipo
 transport: streamable-http
-auth: cloudflare-access (lista de correos)
+auth: cloudflare-access + github (lista de correos)
 ---
 
-Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al portal. El portal hace el login con Cloudflare Access (lista de correos del equipo), junta las tools de cada servidor de dominio con el prefijo `{server_id}_` y las enruta.[^cf-portals]
+Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al portal. El portal hace el login con Cloudflare Access usando GitHub, y solo deja entrar a la lista de correos del equipo; junta las tools de cada servidor de dominio con el prefijo `{server_id}_` y las enruta.[^cf-portals]
 
 # Servidores
 

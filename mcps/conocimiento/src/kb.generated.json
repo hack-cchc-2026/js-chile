@@ -109,7 +109,7 @@
 			"title": "Portal MCP JS Chile",
 			"description": "Punto de entrada único (Cloudflare MCP Server Portal) que junta todos los MCP de dominio del equipo.",
 			"section": "Portal MCP JS Chile",
-			"text": "Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al portal. El portal hace el login con Cloudflare Access (lista de correos del equipo), junta las tools de cada servidor de dominio con el prefijo `{server_id}_` y las enruta.[^cf-portals]",
+			"text": "Los clientes (Claude, ChatGPT, Codex…) se conectan **solo** al portal. El portal hace el login con Cloudflare Access usando GitHub, y solo deja entrar a la lista de correos del equipo; junta las tools de cada servidor de dominio con el prefijo `{server_id}_` y las enruta.[^cf-portals]",
 			"tags": [
 				"mcp",
 				"gateway",
