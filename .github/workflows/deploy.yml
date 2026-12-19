@@ -43,6 +43,10 @@ jobs:
         working-directory: mcps/conocimiento
         run: npm ci && npm test && npm run type-check && npm run deploy
 
+      - name: Dominio postventa
+        working-directory: mcps/postventa
+        run: npm ci && npm test && npm run type-check && npm run deploy
+
       - name: Gateway
         working-directory: mcps/gateway
         run: npm ci && npm test && npm run type-check && npm run deploy
