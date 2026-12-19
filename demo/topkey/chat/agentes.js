@@ -7,14 +7,14 @@
     postventa_horarios_disponibles: "Agenda", postventa_preparar_caso: "Caso",
     mostrar_ficha_depto: "Mantención", mantenciones_del_depto: "Mantención", registrar_mantencion: "Mantención", programar_recordatorio: "Mantención",
   };
-  const COL = { Guion: "#fcd34d", MCP: "#22c55e", Local: "#94a3b8", Orquestador: "#FD884C", Recepción: "#7dd3fc", Diagnóstico: "#c4b5fd", Garantía: "#86efac", Agenda: "#fcd34d", Caso: "#f9a8d4", Mantención: "#5eead4", Inmobiliaria: "#ffffff", Contratista: "#fda4af", Claude: "#D3DAE6" };
+  const COL = { Guion: "#b45309", MCP: "#15803d", Local: "#64748b", Orquestador: "#E0662A", Recepción: "#0369a1", Diagnóstico: "#6d28d9", Garantía: "#15803d", Agenda: "#b45309", Caso: "#be185d", Mantención: "#0f766e", Inmobiliaria: "#0B1F3A", Contratista: "#b91c1c", Claude: "#2356B2" };
   const reloj = () => { const d = new Date(); return d.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + "." + String(d.getMilliseconds()).padStart(3, "0"); };
   const caja = $("agLog");
   function linea(agente, texto, detalle, cls) {
     const d = document.createElement(detalle ? "details" : "div"); d.className = "ag " + (cls || "");
     const s = document.createElement(detalle ? "summary" : "span");
     const h = document.createElement("i"); h.textContent = reloj();
-    const b = document.createElement("b"); b.textContent = agente; b.style.color = COL[agente] || "#fff";
+    const b = document.createElement("b"); b.textContent = agente; b.style.color = COL[agente] || "#0B1F3A";
     s.append(h, b, document.createTextNode(" " + texto)); d.append(s);
     if (detalle) { const p = document.createElement("pre"); p.textContent = typeof detalle === "string" ? detalle : JSON.stringify(detalle, null, 1); d.append(p); }
     caja.append(d); caja.scrollTop = caja.scrollHeight; return { d, s };
