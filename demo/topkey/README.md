@@ -79,3 +79,13 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 - No se envía nada real: ni WhatsApp ni correos. El rol de administrador del edificio (áreas comunes) está diseñado pero no construido.
 - Las herramientas de tarjetas (plano, garantía, ficha, mantenciones) corren en la página; las de datos van al MCP.
 - El panel usa casos de ejemplo y todavía no lee los casos creados en el chat.
+
+## Guion de 3 minutos (lo que se dice, se ve)
+
+1. **Problema (30 s)**: la inmobiliaria responde por la garantía legal y reserva 2.914 UF de postventa en este edificio; hoy todo se hace a mano y 1 de cada 4 casos se reabre.
+2. **Propietario (60 s)**: "▶ Demo automática". Francisca (depto 804) reporta la gotera; Toki le muestra su plano, la garantía y los horarios. Señalar la consola: cada agente y cada llamada al MCP.
+3. **Inmobiliaria (45 s)**: el correo llega resuelto y se aprueba en 1 clic; al cerrar llega el informe con el recupero. Mostrar el panel.
+4. **Mantención (15 s)**: aviso proactivo y ficha "Mi depto al día": el propietario no pierde su garantía por falta de mantención.
+5. **Cierre (30 s)**: la garantía está en código con tests, una persona aprueba siempre, y lo pendiente es el Worker de canales (WhatsApp y correo reales).
+
+**Plan B**: si falla la red o Claude en vivo, mostrar el video del camino feliz grabado antes (pendiente de grabar).
