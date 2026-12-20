@@ -73,6 +73,7 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 - **Correo e informe a la inmobiliaria**: correo por caso al encargado y gerente de postventa para aprobar, e informe de cierre con recupero sugerido.
 - **Onboarding de la inmobiliaria** (la inmobiliaria es el cliente de TopKey).
 - **Tickets resueltos y satisfacción** en el panel: resueltos, % satisfechos, nota promedio, resueltos sin visita y a la primera, por mes y por nota, y últimos cerrados.
+- **Propietario de la demo: Samuel Rodríguez** (depto 804) en el chat y el panel. La ficha del repo sigue con el nombre original; el chat lo reemplaza al recibir la respuesta de la tool, venga del MCP en vivo o de la copia local.
 - **Operación al día** en el panel (gráficos): estado de los tickets abiertos, SLA de respuesta y visita vs meta, tiempo de solución por especialidad, alertas y próximas visitas, ahorro por casos resueltos sin visita (anillo), deptos con mantenciones al día (un cuadro por depto), reapertura y conformidad, y satisfacción por mes (línea). Se calculan desde los 60 casos históricos de la ficha; el tiempo hasta la visita y el costo por visita ($45.000) son supuestos de ejemplo.
 - **Panel de la inmobiliaria**: multi-edificio, bandeja de casos con la conversación, mapa por piso, contratistas y "qué falla más" desde 60 casos históricos.
 - **Mapa de punta a punta** y referencias de UI de startups (Duolingo, Upkept, Clixifix, Fixflo, Plentific, Polygrade).
@@ -90,7 +91,7 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 ## Guion de 3 minutos (lo que se dice, se ve)
 
 1. **Problema (30 s)**: la inmobiliaria responde por la garantía legal y reserva 2.914 UF de postventa en este edificio; hoy todo se hace a mano y 1 de cada 4 casos se reabre.
-2. **Propietario (60 s)**: tocar la primera sugerencia y seguir con los botones del chat. Francisca (depto 804) reporta la gotera; Toki le muestra su plano, la garantía y los horarios. Señalar la consola: cada agente y cada llamada al MCP.
+2. **Propietario (60 s)**: tocar la primera sugerencia y seguir con los botones del chat. Samuel (depto 804) reporta la gotera; Toki le muestra su plano, la garantía y los horarios. Señalar la consola: cada agente y cada llamada al MCP.
 3. **Inmobiliaria (45 s)**: el correo llega resuelto y se aprueba en 1 clic; al cerrar llega el informe con el recupero. Mostrar el panel.
 4. **Mantención (15 s)**: aviso proactivo y ficha "Mi depto al día": el propietario no pierde su garantía por falta de mantención.
 5. **Cierre (30 s)**: la garantía está en código con tests, una persona aprueba siempre, y lo pendiente es el Worker de canales (WhatsApp y correo reales).

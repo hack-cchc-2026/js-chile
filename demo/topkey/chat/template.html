@@ -272,7 +272,10 @@ function buscarKB(q, n) {
     .filter((r) => r.p > 0).sort((a, b) => b.p - a.p).slice(0, n)
     .map((r) => ({ documento: r.s.doc, fragmento: r.s.texto.slice(0, 900) }));
 }
-async function backend(tool, input) {
+/* El propietario de la demo (depto 804) se presenta como Samuel, también cuando el dato viene del MCP en vivo. */
+const demoNombre = (x) => { try { return x == null ? x : JSON.parse(JSON.stringify(x).replaceAll("Francisca Rodríguez", "Samuel Rodríguez")); } catch { return x; } };
+async function backend(tool, input) { return demoNombre(await backend0(tool, input)); }
+async function backend0(tool, input) {
   if ($("modo").value !== "local" && mcp && fuenteActual !== "local-forzado") {
     try {
       const r = await mcp.callTool(SERVER, tool, input);

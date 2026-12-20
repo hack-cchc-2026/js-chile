@@ -184,7 +184,7 @@ __ENGINE__
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-const ED = JSON.parse($("edificio").textContent), PV = crearPostventa(ED), HOY = ED.proyecto.fecha_demo;
+const ED = JSON.parse($("edificio").textContent.replaceAll("Francisca Rodríguez", "Samuel Rodríguez")) /* propietario de la demo (depto 804) */, PV = crearPostventa(ED), HOY = ED.proyecto.fecha_demo;
 const TOKI = "__TOKI__";
 const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sept","oct","nov","dic"];
 const f = (iso) => { if (!iso) return "-"; const [y, m, d] = iso.split("-").map(Number); return `${d} ${MES[m - 1]} ${y}`; };
@@ -203,7 +203,7 @@ let edSel = "A";
 /* ---------- casos abiertos de ejemplo (con su chat) ---------- */
 const ABIERTOS = [
   { id: "C0061", depto: "804", partida: "5.1", recinto: "Cocina", descripcion: "Filtración bajo el lavaplatos", estado: "por_aprobar", horario: "lun 10 jun, 15:00-17:00", hace: "hace 6 min",
-    chat: [["c", "Hola, me gotea el agua bajo el lavaplatos"], ["a", "Hola Francisca 👋 Lamento lo del lavaplatos. ¿Me mandas una foto y me cuentas desde cuándo pasa?"], ["f", "📷 Foto"], ["c", "Desde ayer en la noche"], ["a", "📐 Plano de tu depto 804 · Cocina"], ["b", "☰ ¿Qué está fallando? → Alimentación agua fría/caliente"], ["a", "🛡️ Revisión de tu garantía: instalaciones vigente hasta el 26 sept 2033. Tu mantención de llaves de paso está al día."], ["a", "Va Sanitarias del Sur. ¿Qué horario te acomoda?"], ["b", "lun 10 jun, 15:00"], ["a", "Listo, dejé tu visita reservada. La inmobiliaria la confirma en minutos."]] },
+    chat: [["c", "Hola, me gotea el agua bajo el lavaplatos"], ["a", "Hola Samuel 👋 Lamento lo del lavaplatos. ¿Me mandas una foto y me cuentas desde cuándo pasa?"], ["f", "📷 Foto"], ["c", "Desde ayer en la noche"], ["a", "📐 Plano de tu depto 804 · Cocina"], ["b", "☰ ¿Qué está fallando? → Alimentación agua fría/caliente"], ["a", "🛡️ Revisión de tu garantía: instalaciones vigente hasta el 26 sept 2033. Tu mantención de llaves de paso está al día."], ["a", "Va Sanitarias del Sur. ¿Qué horario te acomoda?"], ["b", "lun 10 jun, 15:00"], ["a", "Listo, dejé tu visita reservada. La inmobiliaria la confirma en minutos."]] },
   { id: "C0062", depto: "305", partida: "3.8", recinto: "Estar-Comedor", descripcion: "Grieta diagonal en muro de hormigón", estado: "por_aprobar", horario: "mar 11 jun, 09:00-11:00", hace: "hace 40 min", alerta: "Muro de hormigón: va a estructura. Conviene que lo vea el calculista además del contratista.",
     chat: [["c", "Me apareció una grieta en el muro del living"], ["a", "Hola Francisca. ¿Me mandas una foto de cerca, con algo para comparar el tamaño?"], ["f", "📷 Foto"], ["a", "📐 Plano de tu depto 305 · Estar-Comedor"], ["b", "☰ Muro de hormigón"], ["a", "🛡️ Estructura: garantía de 10 años, vigente hasta el 26 sept 2038. Lo revisará un técnico."], ["b", "mar 11 jun, 09:00"], ["a", "Listo, la inmobiliaria confirma la visita en minutos."]] },
   { id: "C0063", depto: "1102", partida: "4.2", recinto: "Baño", descripcion: "Pintura soplada en cielo del baño", estado: "en_curso", horario: "mié 12 jun, 11:00-13:00", hace: "ayer", mant: "Limpiar rejilla del extractor: atrasada",
