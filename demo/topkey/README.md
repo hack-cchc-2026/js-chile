@@ -73,6 +73,7 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 - **Correo e informe a la inmobiliaria**: correo por caso al encargado y gerente de postventa para aprobar, e informe de cierre con recupero sugerido.
 - **Onboarding de la inmobiliaria** (la inmobiliaria es el cliente de TopKey).
 - **Tickets resueltos y satisfacción** en el panel: resueltos, % satisfechos, nota promedio, resueltos sin visita y a la primera, por mes y por nota, y últimos cerrados.
+- **Operación al día** en el panel (gráficos): estado de los tickets abiertos, SLA de respuesta y visita vs meta, tiempo de solución por especialidad, alertas y próximas visitas, ahorro por casos resueltos sin visita (anillo), deptos con mantenciones al día (un cuadro por depto), reapertura y conformidad, y satisfacción por mes (línea). Se calculan desde los 60 casos históricos de la ficha; el tiempo hasta la visita y el costo por visita ($45.000) son supuestos de ejemplo.
 - **Panel de la inmobiliaria**: multi-edificio, bandeja de casos con la conversación, mapa por piso, contratistas y "qué falla más" desde 60 casos históricos.
 - **Mapa de punta a punta** y referencias de UI de startups (Duolingo, Upkept, Clixifix, Fixflo, Plentific, Polygrade).
 - **Animaciones con Motion** en chat y panel.

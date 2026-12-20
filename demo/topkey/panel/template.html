@@ -96,6 +96,34 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:1
 .nt{display:grid;grid-template-columns:64px 1fr 36px;align-items:center;gap:8px;margin-bottom:8px;font-size:13.5px}.nt .bar{margin:0}.nt .bar i{background:var(--azul)}.nt.ok .bar i{background:#16a34a}.nt.mal .bar i{background:var(--rojo)}
 .ul{display:grid;grid-template-columns:96px 1fr auto auto;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
 .ul .st{color:var(--nar);letter-spacing:1px;white-space:nowrap}.ul small{color:var(--mute)}
+
+/* operación al día */
+.op{display:flex;flex-direction:column;gap:18px}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.g3,.g4{grid-template-columns:1fr}}
+.cap{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.op h3{font:800 17px Helvetica,Arial,sans-serif;color:var(--navy);margin:0 0 14px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}@media(max-width:760px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.pipe div b{font:800 24px Helvetica,Arial,sans-serif;color:var(--navy);margin-right:6px}.pipe div span{font-size:13px;color:#334155}
+.pipe div i{display:block;height:5px;border-radius:3px;margin-top:6px}
+.sla{display:flex;flex-direction:column;gap:16px}.sla b{display:block;font:800 28px/1.1 Helvetica,Arial,sans-serif;color:var(--navy)}
+.sla small{display:block;color:var(--mute);font-size:12.5px}.sla .bar{height:6px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;margin-top:4px}
+.p-ok{background:#dcfce7;color:#166534}.p-mal{background:#fde2e1;color:#b42318}.p-in{background:#e3ecfb;color:#173d80}
+.esp{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) 54px;gap:10px;align-items:center;margin-bottom:12px;font-size:14px}
+.esp .tr{height:12px;background:#eef2f7;border-radius:6px;overflow:hidden}.esp .tr i{display:block;height:100%;border-radius:6px;background:var(--azul)}
+.esp.top .tr i{background:var(--nar)}.esp b{text-align:right;color:var(--navy)}
+.big{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.big b{font:800 34px Helvetica,Arial,sans-serif;color:var(--navy)}.big small{color:var(--mute);font-size:12.5px}
+.oscuro{background:var(--navy);color:#fff}.oscuro .cap{color:var(--nar)}.oscuro h3{color:#fff}
+.al{display:flex;gap:12px;align-items:center;background:#ffffff12;border-radius:12px;padding:10px 12px;margin-bottom:8px;border:0;color:#fff;width:100%;text-align:left;cursor:pointer;font-size:13.5px}
+.al:hover{background:#ffffff22}.al em{font:800 20px Helvetica,Arial,sans-serif;font-style:normal;color:var(--nar);min-width:22px}.al small{display:block;color:#b8c3d6;font-size:12px}
+.naranja{background:#fff1e8}.naranja .cap{color:#9a3d0d}
+.ring{display:flex;gap:16px;align-items:center;margin:6px 0 12px}.ring svg{flex:none}.ring b{display:block;font:800 26px Helvetica,Arial,sans-serif;color:var(--navy)}.ring small{color:#9a3d0d;font-size:12.5px;font-weight:700}
+.waf{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin:4px 0 12px}.waf i{aspect-ratio:1;border-radius:3px;background:var(--azul)}.waf i.no{background:#fdbf9c}
+.mini{font-size:12.5px;color:var(--mute)}.oscuro .mini{color:#b8c3d6}
+.vs{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px}.vs.mal{background:#fdeceb}.vs b{font:800 24px Helvetica,Arial,sans-serif}.vs .bar{height:6px;margin-top:8px}
+.linea svg{width:100%;height:auto;display:block}
 </style></head><body>
 <header>
   <div class="hd"><h1 class="sr">TopKey · Panel de postventa</h1><img src="__WM__" alt="TopKey"><span class="who">Panel de postventa · Inmobiliaria Aromos SpA (ficticia)</span>
@@ -104,6 +132,20 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:1
 </header>
 <main>
   <section class="kpis" id="kpis"></section>
+  <section class="op" id="op">
+    <section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><p class="cap">Estado de los tickets abiertos</p><span class="mini" id="opTot"></span></div><div class="pipe" id="pipe"></div></section>
+    <div class="g3">
+      <section class="panel"><p class="cap">SLA y tiempos · vs meta</p><h3>Respuesta y visita</h3><div class="sla" id="sla"></div></section>
+      <section class="panel"><p class="cap">Eficiencia</p><h3>Tiempo de solución por especialidad</h3><div class="big" id="espBig"></div><div id="esp"></div></section>
+      <section class="panel oscuro"><p class="cap">Hoy · en vivo</p><h3>Alertas que requieren atención</h3><div id="alertas"></div><p class="cap" style="margin-top:14px">Próximas visitas</p><div id="visitas"></div></section>
+    </div>
+    <div class="g4">
+      <section class="panel naranja"><p class="cap">Ahorro estimado</p><h3>Resuelto sin visita</h3><div id="ahorro"></div></section>
+      <section class="panel"><p class="cap">Garantías</p><h3>Deptos con mantenciones al día</h3><div id="waf"></div></section>
+      <section class="panel"><p class="cap">Calidad del servicio</p><h3>Reapertura y conformidad</h3><div id="reap"></div></section>
+      <section class="panel"><p class="cap">Calidad del servicio</p><h3>Satisfacción en el tiempo</h3><div class="linea" id="linea"></div></section>
+    </div>
+  </section>
   <div class="two">
     <section class="panel">
       <h2>Casos</h2><p class="sub">Cada caso llega por WhatsApp con el chat, la foto y la garantía ya revisada. Ábrelo para ver todo y aprobar.</p>
@@ -317,7 +359,77 @@ function resueltos() {
   const ult = [...cer].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 6);
   $("ultimos").replaceChildren(...ult.map((c) => { const r = el("div", "ul"); r.style.cursor = "pointer"; r.onclick = () => abrir(c); const t = el("div"); t.append(el("b", null, c.descripcion || "-"), el("br"), el("small", null, (c.propietario || "") + " · " + (c.resultado || "") + (c.sub ? " · " + sinF(c.sub.nombre) : ""))); r.append(el("b", null, "Depto " + c.depto), t, el("small", null, (c.dias_solucion ?? "-") + " días"), el("span", "st", "★".repeat(c.nota || 0) + "☆".repeat(5 - (c.nota || 0)))); return r; }));
 }
-function todo() { seg(); kpis(); lista(); lado(); contratistas(); resueltos(); }
+
+/* ---------- operación al día (gráficos) ---------- */
+const COSTO_VISITA = 45000; // supuesto de ejemplo: costo promedio de una visita técnica
+function operacion() {
+  const ids = ["visitas", "pipe", "sla", "esp", "espBig", "alertas", "ahorro", "waf", "reap", "linea"];
+  if (edSel === "B") { ids.forEach((i) => $(i).replaceChildren()); $("opTot").textContent = ""; $("pipe").append(el("p", "nota", "Parque Los Boldos está en onboarding: los gráficos se llenan con su primer caso.")); return; }
+  const cer = CASOS.filter((c) => c.estado === "cerrado"), sinV = CASOS.filter((c) => c.estado === "resuelto_manual");
+  const ab = CASOS.filter((c) => c.estado === "por_aprobar" || c.estado === "en_curso");
+  const prom = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0); const fx = (n) => n.toFixed(1).replace(".", ",");
+  const bar = (pct, color) => { const b = el("div", "bar"); const i = el("i"); i.style.width = Math.max(0, Math.min(100, pct)) + "%"; if (color) i.style.background = color; b.append(i); return b; };
+  // 1. pipeline
+  const P = [["Recibido por WhatsApp", ab.length + sinV.length, "#0B1F3A"], ["Por aprobar", ab.filter((c) => c.estado === "por_aprobar").length, "#FD884C"], ["Visita agendada", ab.filter((c) => c.estado === "en_curso").length, "#2356B2"], ["Con mantención atrasada", ab.filter((c) => c.mant).length, "#94a3b8"], ["Resuelto sin visita hoy", sinV.length, "#16a34a"]];
+  $("opTot").textContent = ab.length + " casos en seguimiento · " + cer.length + " históricos";
+  $("pipe").replaceChildren(...P.map(([t, n, c]) => { const d = el("div"); d.append(el("b", null, String(n)), el("span", null, t)); const i = el("i"); i.style.background = c; d.append(i); return d; }));
+  // 2. SLA
+  const dias = cer.map((c) => c.dias_solucion).filter(Number.isFinite); const enMeta = dias.filter((d) => d <= 10).length;
+  const S = [["Primera respuesta", "< 1 min", "El agente responde al instante · meta ≤ 24 h", "p-ok", "↓ 23 h vs atención manual", 100, "#16a34a"],
+             ["Hasta la visita", "2,4 días", "Desde que se aprueba · meta ≤ 3 días", "p-in", "en meta", 80, "#2356B2"],
+             ["Cierres en meta (≤ 10 días)", enMeta + " / " + dias.length, Math.round((enMeta * 100) / dias.length) + "% de los casos cerrados", enMeta / dias.length >= 0.8 ? "p-ok" : "p-mal", enMeta / dias.length >= 0.8 ? "sobre la meta de 80%" : "bajo la meta de 80%", (enMeta * 100) / dias.length, enMeta / dias.length >= 0.8 ? "#16a34a" : "#F02E24"]];
+  $("sla").replaceChildren(...S.map(([t, v, m, pc, pt, w, col]) => { const d = el("div"); d.append(el("small", null, t), el("b", null, v), el("small", null, m), el("span", "pill " + pc, pt), bar(w, col)); return d; }));
+  // 3. tiempo por especialidad
+  const g = {}; cer.forEach((c) => { if (!c.sub || !Number.isFinite(c.dias_solucion)) return; const k = (c.sub.especialidad || "Otros").split(/[,(]| y /)[0].trim(); (g[k] ||= []).push(c.dias_solucion); });
+  const es = Object.entries(g).map(([k, a]) => [k, prom(a), a.length]).sort((a, b) => b[1] - a[1]).slice(0, 6); const mx = Math.max(1, ...es.map((x) => x[1]));
+  $("espBig").replaceChildren(el("b", null, fx(prom(dias)) + " días"), el("small", null, "promedio general · " + dias.length + " casos cerrados"));
+  $("esp").replaceChildren(...es.map(([k, v, n], i) => { const r = el("div", "esp" + (i === 0 ? " top" : "")); r.title = n + " casos"; const t = el("div", "tr"); const b = el("i"); b.style.width = (v * 100) / mx + "%"; t.append(b); r.append(el("span", null, k), t, el("b", null, fx(v) + " d")); return r; }));
+  // 4. alertas
+  const A = [[ab.filter((c) => c.estado === "por_aprobar").length, "Casos esperando tu aprobación", "Se aprueban en un clic", "por_aprobar"],
+             [ab.filter((c) => c.alerta).length, "Posible falla estructural", "Muro de hormigón · pedir calculista", "por_aprobar"],
+             [ab.filter((c) => c.mant).length, "Casos con mantención atrasada", "El técnico revisa si tiene relación", "en_curso"]].filter((x) => x[0]);
+  $("alertas").replaceChildren(...A.map(([n, t, s2, tb]) => { const b = el("button", "al"); const tx = el("div"); tx.append(el("b", null, t), el("small", null, s2)); b.append(el("em", null, String(n)), tx); b.onclick = () => { tab = tb; deptoSel = null; lista(); document.querySelector(".two").scrollIntoView({ behavior: "smooth" }); }; return b; }));
+  $("visitas").replaceChildren(...ab.filter((c) => c.horario).sort((a, b) => { const k = (h) => { const m = h.match(/(\d+) \w+, (\d\d):(\d\d)/); return m ? +m[1] * 10000 + +m[2] * 100 + +m[3] : 0; }; return k(a.horario) - k(b.horario); }).map((c) => { const b = el("button", "al"); const tx = el("div"); tx.append(el("b", null, c.horario.replace(/-\d\d:\d\d$/, "") + " · Depto " + c.depto), el("small", null, sinF(c.sub?.nombre || "") + " · " + (c.estado === "por_aprobar" ? "falta aprobar" : "confirmada"))); b.append(tx); b.onclick = () => abrir(c); return b; }));
+  // 5. ahorro sin visita
+  const sv = cer.filter((c) => /sin visita/i.test(c.resultado || "")).length + sinV.length, tot = cer.length + sinV.length, pc = Math.round((sv * 100) / tot);
+  const R = 30, C = 2 * Math.PI * R, ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg"); svg.setAttribute("width", "84"); svg.setAttribute("height", "84"); svg.setAttribute("viewBox", "0 0 84 84");
+  const c1 = document.createElementNS(ns, "circle"), c2 = document.createElementNS(ns, "circle");
+  [[c1, "#fdd9c4"], [c2, "#FD884C"]].forEach(([c, col]) => { c.setAttribute("cx", 42); c.setAttribute("cy", 42); c.setAttribute("r", R); c.setAttribute("fill", "none"); c.setAttribute("stroke", col); c.setAttribute("stroke-width", 10); svg.append(c); });
+  c2.setAttribute("stroke-linecap", "round"); c2.setAttribute("stroke-dasharray", `${(C * pc) / 100} ${C}`); c2.setAttribute("transform", "rotate(-90 42 42)"); c2.classList.add("arco");
+  const tx = document.createElementNS(ns, "text"); tx.setAttribute("x", 42); tx.setAttribute("y", 47); tx.setAttribute("text-anchor", "middle"); tx.setAttribute("font-size", "16"); tx.setAttribute("font-weight", "800"); tx.setAttribute("fill", "#0B1F3A"); tx.textContent = pc + "%"; svg.append(tx);
+  const rg = el("div", "ring"); const rt = el("div"); rt.append(el("b", null, "$" + (sv * COSTO_VISITA).toLocaleString("es-CL")), el("small", null, sv + " visitas evitadas")); rg.append(svg, rt);
+  $("ahorro").replaceChildren(rg, el("p", "mini", `El agente resolvió ${sv} de ${tot} casos por WhatsApp (uso y mantención). Supuesto: $${COSTO_VISITA.toLocaleString("es-CL")} por visita.`));
+  // 6. waffle de mantenciones
+  const ds = ED.unidades.map((u) => u.depto).sort((a, b) => +a - +b); const ok = ds.filter((d) => !atrasadas(d)).length;
+  const wf = el("div", "waf"); ds.forEach((d) => { const i = el("i", atrasadas(d) ? "no" : ""); i.title = "Depto " + d + (atrasadas(d) ? " · " + atrasadas(d) + " atrasada(s)" : " · al día"); wf.append(i); });
+  const bg = el("div", "big"); bg.append(el("b", null, Math.round((ok * 100) / ds.length) + "%"), el("small", null, ok + " de " + ds.length + " deptos sin ninguna atrasada"));
+  const ley = el("div", "ley"); [["#2356B2", "al día"], ["#fdbf9c", "con atraso"]].forEach(([c, t]) => { const s3 = el("span"); const i = el("i"); i.style.background = c; s3.append(i, t); ley.append(s3); });
+  $("waf").replaceChildren(bg, wf, ley, el("p", "mini", "Cada cuadro es un depto. El propietario recibe el aviso por WhatsApp antes de que venza."));
+  // 7. reapertura y conformidad
+  const re = cer.filter((c) => /reabiert/i.test(c.resultado || "")).length, rp = Math.round((re * 100) / cer.length);
+  const nts = cer.map((c) => c.nota).filter(Number.isFinite), sat = Math.round((nts.filter((n) => n >= 4).length * 100) / nts.length);
+  const v1 = el("div", "vs" + (rp > 10 ? " mal" : "")); v1.append(el("small", "mini", "Casos reabiertos"), el("br"), el("b", null, rp + "%"), el("span", "mini", " · meta ≤ 10%"), bar(rp * 4, rp > 10 ? "#F02E24" : "#16a34a"), el("small", "mini", "Escala de 0 a 25%"));
+  v1.querySelector("b").style.color = rp > 10 ? "#b42318" : "#166534";
+  const v2 = el("div", "vs"); v2.append(el("small", "mini", "Conformes con el arreglo (nota 4 o 5)"), el("br"), el("b", null, sat + "%"), el("span", "mini", " · " + nts.length + " respuestas"), bar(sat, "#2356B2"));
+  v2.querySelector("b").style.color = "#2356B2";
+  $("reap").replaceChildren(v1, v2, el("p", "mini", (() => { const rv = cer.filter((c) => /reabiert/i.test(c.resultado || "") && c.partida === "4.10").length; return rv ? `${rv} de ${re} reabiertos son ventanas: ver «Qué falla más».` : ""; })()));
+  // 8. línea de satisfacción por mes
+  const gm = {}; cer.forEach((c) => { const k = String(c.fecha || "").slice(0, 7); if (k && Number.isFinite(c.nota)) (gm[k] ||= []).push(c.nota); });
+  const ks = Object.keys(gm).sort().slice(-10), vals = ks.map((k) => prom(gm[k]));
+  const W = 300, H = 120, x = (i) => 14 + (i * (W - 28)) / Math.max(1, ks.length - 1), y = (v) => H - 22 - ((v - 2.5) / 2.5) * (H - 40);
+  const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  const sv2 = document.createElementNS(ns, "svg"); sv2.setAttribute("viewBox", `0 0 ${W} ${H}`); sv2.setAttribute("role", "img"); sv2.setAttribute("aria-label", "Nota promedio por mes");
+  [3, 4, 5].forEach((v) => { const l = document.createElementNS(ns, "line"); l.setAttribute("x1", 14); l.setAttribute("x2", W - 14); l.setAttribute("y1", y(v)); l.setAttribute("y2", y(v)); l.setAttribute("stroke", "#e6eaf2"); sv2.append(l); const t = document.createElementNS(ns, "text"); t.setAttribute("x", 0); t.setAttribute("y", y(v) + 4); t.setAttribute("font-size", "9"); t.setAttribute("fill", "#94a3b8"); t.textContent = v; sv2.append(t); });
+  const ar = document.createElementNS(ns, "path"); ar.setAttribute("d", `M${pts[0]} L${pts.join(" L")} L${x(vals.length - 1)},${H - 22} L${x(0)},${H - 22} Z`); ar.setAttribute("fill", "#FD884C22"); ar.classList.add("area"); sv2.append(ar);
+  const pl = document.createElementNS(ns, "path"); pl.setAttribute("d", "M" + pts.join(" L")); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "#E0662A"); pl.setAttribute("stroke-width", "2.5"); pl.setAttribute("stroke-linejoin", "round"); pl.setAttribute("pathLength", "1"); pl.classList.add("trazo"); sv2.append(pl);
+  vals.forEach((v, i) => { const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); c.setAttribute("r", i === vals.length - 1 ? 4 : 2.5); c.setAttribute("fill", i === vals.length - 1 ? "#0B1F3A" : "#E0662A"); const tt = document.createElementNS(ns, "title"); tt.textContent = MES[+ks[i].slice(5, 7) - 1] + " " + ks[i].slice(0, 4) + ": " + fx(v); c.append(tt); sv2.append(c);
+    const t = document.createElementNS(ns, "text"); t.setAttribute("x", x(i)); t.setAttribute("y", H - 6); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "8.5"); t.setAttribute("fill", "#64748b"); t.textContent = MES[+ks[i].slice(5, 7) - 1]; sv2.append(t); });
+  const last = vals[vals.length - 1], prev = vals[vals.length - 2] ?? last, dl = last - prev;
+  const hb = el("div", "big"); hb.append(el("b", null, fx(prom(nts)) + " / 5"), el("span", "pill " + (dl >= 0 ? "p-ok" : "p-mal"), (dl >= 0 ? "↑ " : "↓ ") + fx(Math.abs(dl)) + " último mes"));
+  $("linea").replaceChildren(hb, sv2, el("p", "mini", "Nota promedio por mes · la pone el propietario en el WhatsApp al cerrar."));
+}
+function todo() { seg(); kpis(); operacion(); lista(); lado(); contratistas(); resueltos(); }
 todo();
 </script>
 <script>
