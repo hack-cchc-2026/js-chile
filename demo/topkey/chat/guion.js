@@ -4,7 +4,7 @@ window.crearGuion = function () {
   const esperar = (ms, signal) => new Promise((r, x) => { const t = setTimeout(r, ms); signal?.addEventListener("abort", () => { clearTimeout(t); x(Object.assign(new Error("abort"), { name: "AbortError" })); }); });
   const RECINTOS = [[/lavaplatos|cocina|horno|encimera/i, "Cocina"], [/ba[nñ]o|ducha|tina|wc|inodoro|lavamanos/i, "Baño 1"], [/logia|calefont|lavadora/i, "Acceso/Logia"], [/living|estar|comedor/i, "Estar-Comedor"], [/dormitorio|pieza|ventana|closet/i, "Dorm. Principal"]];
   const nombre = () => String(vivienda?.propietario?.nombre || "").replace(/\s*\(ficticio\)/i, "").split(" ")[0] || "";
-  const hola = () => (nombre() ? `Hola ${nombre()} 👋 ` : "Hola 👋 ");
+  const hola = () => (nombre() ? `Hola ${nombre()} 👋 Soy Toki. ` : "Hola 👋 Soy Toki. ");
   async function pendiente(T, s) { const r = await T.mantenciones_del_depto.execute({}, s); const l = r.mantenciones || r.items || r.lista || []; return l.find((m) => m.estado === "por_vencer") || l.find((m) => m.estado === "atrasada") || l[0]; }
   const f = async function (input, opts = {}) {
     const s = { signal: opts.signal };

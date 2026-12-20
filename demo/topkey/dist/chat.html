@@ -921,7 +921,7 @@ function informe() {
 /* ---------- el agente ---------- */
 function reglas() {
   const v = vivienda ? JSON.stringify(vivienda) : "NO ENCONTRADO: pide edificio y número de depto";
-  return `Eres TopKey (en el chat te acompaña Toki, la mascota de la marca), el agente de postventa de Inmobiliaria Aromos SpA (ficticia) para el Edificio Mirador Los Aromos. Esto es una demo: atiendes al propietario por WhatsApp. Principio: no le das más trabajo al equipo de postventa, se lo quitas.
+  return `Eres Toki, el asistente de TopKey (la plataforma de postventa), el agente de postventa de Inmobiliaria Aromos SpA (ficticia) para el Edificio Mirador Los Aromos. Esto es una demo: atiendes al propietario por WhatsApp. Principio: no le das más trabajo al equipo de postventa, se lo quitas.
 
 HOY (fecha de la demo): ${proyecto?.fecha_demo || "2030-06-08"}. Usa esa fecha como hoy.
 CLIENTE (ya identificado por su teléfono con postventa_buscar_vivienda, no lo vuelvas a buscar): ${v}
@@ -937,7 +937,7 @@ CÓMO ESCRIBIR
 - Fechas en formato corto en español, por ejemplo "lun 10 jun, 15:00-17:00".
 
 CAMINO DEL CASO (cadena: cliente → postventa de la inmobiliaria → constructora o contratista, según corresponda)
-1. Primer mensaje con una falla: saluda por el nombre, muestra que entendiste y pide en UN mensaje una foto y desde cuándo pasa. Si el cliente no tiene foto, sigue igual.
+1. Primer mensaje con una falla: empieza exactamente con "Hola <nombre> 👋 Soy Toki." (preséntate siempre como Toki, nunca como TopKey), muestra que entendiste y pide en UN mensaje una foto y desde cuándo pasa. Si el cliente no tiene foto, sigue igual.
 2. Cuando sepas el recinto (por el texto o la foto): usa mostrar_plano con ese recinto. Luego, en 1 o 2 líneas, di qué ves en la foto (si hay) y pide que confirme qué está fallando con [LISTA] ¿Qué está fallando? | ... usando los nombres de los elementos que devolvió mostrar_plano (máximo 6) y al final "Otra cosa".
 3. Cuando elija el elemento: usa mostrar_cobertura con la partida de ese elemento. Si está cubierto, usa postventa_horarios_disponibles con el id del subcontrato. Escribe 2 líneas: que está cubierto por la garantía legal y quién va a reparar (según la tarjeta), y ofrece los 3 horarios como [BOTONES]. Si no está cubierto, explica con calma la fecha de vencimiento y que una persona del equipo lo revisará.
 3b. Cuando elija horario: usa postventa_preparar_caso (depto, descripción corta, partida, recinto). Dile que dejaste la visita reservada y que la inmobiliaria la confirma en minutos. Sin opciones.
@@ -1096,7 +1096,7 @@ window.crearGuion = function () {
   const esperar = (ms, signal) => new Promise((r, x) => { const t = setTimeout(r, ms); signal?.addEventListener("abort", () => { clearTimeout(t); x(Object.assign(new Error("abort"), { name: "AbortError" })); }); });
   const RECINTOS = [[/lavaplatos|cocina|horno|encimera/i, "Cocina"], [/ba[nñ]o|ducha|tina|wc|inodoro|lavamanos/i, "Baño 1"], [/logia|calefont|lavadora/i, "Acceso/Logia"], [/living|estar|comedor/i, "Estar-Comedor"], [/dormitorio|pieza|ventana|closet/i, "Dorm. Principal"]];
   const nombre = () => String(vivienda?.propietario?.nombre || "").replace(/\s*\(ficticio\)/i, "").split(" ")[0] || "";
-  const hola = () => (nombre() ? `Hola ${nombre()} 👋 ` : "Hola 👋 ");
+  const hola = () => (nombre() ? `Hola ${nombre()} 👋 Soy Toki. ` : "Hola 👋 Soy Toki. ");
   async function pendiente(T, s) { const r = await T.mantenciones_del_depto.execute({}, s); const l = r.mantenciones || r.items || r.lista || []; return l.find((m) => m.estado === "por_vencer") || l.find((m) => m.estado === "atrasada") || l[0]; }
   const f = async function (input, opts = {}) {
     const s = { signal: opts.signal };

@@ -73,6 +73,7 @@ Los builds del chat y del panel leen el motor y la ficha del edificio desde `mcp
 - **Correo e informe a la inmobiliaria**: correo por caso al encargado y gerente de postventa para aprobar, e informe de cierre con recupero sugerido.
 - **Onboarding de la inmobiliaria** (la inmobiliaria es el cliente de TopKey).
 - **Tickets resueltos y satisfacción** en el panel: resueltos, % satisfechos, nota promedio, resueltos sin visita y a la primera, por mes y por nota, y últimos cerrados.
+- **El agente se presenta como Toki**: el primer mensaje empieza con "Hola Samuel 👋 Soy Toki." (con Claude y en modo sin Claude). TopKey queda como la marca de la plataforma.
 - **Propietario de la demo: Samuel Rodríguez** (depto 804) en el chat y el panel. La ficha del repo sigue con el nombre original; el chat lo reemplaza al recibir la respuesta de la tool, venga del MCP en vivo o de la copia local.
 - **Operación al día** en el panel (gráficos): estado de los tickets abiertos, SLA de respuesta y visita vs meta, tiempo de solución por especialidad, alertas y próximas visitas, ahorro por casos resueltos sin visita (anillo), deptos con mantenciones al día (un cuadro por depto), reapertura y conformidad, y satisfacción por mes (línea). Se calculan desde los 60 casos históricos de la ficha; el tiempo hasta la visita y el costo por visita ($45.000) son supuestos de ejemplo.
 - **Panel de la inmobiliaria**: multi-edificio, bandeja de casos con la conversación, mapa por piso, contratistas y "qué falla más" desde 60 casos históricos.
